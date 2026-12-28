@@ -1,11 +1,11 @@
 // Quadre d'Honor: els campions de cada temporada i el quadre físic del club.
 // No s'hi posa mai cap nom a mà: surten de les competicions quan acaben. El que falta queda en blanc.
-import { oneNameHTML } from '../core/util.js';
-import { posLabel } from '../core/points.js';
-import { raceChampions, raceFinals, setTitles } from './race.js';
-import { mpChampions, mpReached } from './matchplay.js';
-import { SAMPLE } from './honor-sample.js';
-import { $$, icon } from './shared.js';
+import { oneNameHTML } from '../core/util.js?v=8b70a552';
+import { posLabel } from '../core/points.js?v=8b70a552';
+import { raceChampions, raceFinals, setTitles } from './race.js?v=8b70a552';
+import { mpChampions, mpReached } from './matchplay.js?v=8b70a552';
+import { SAMPLE } from './honor-sample.js?v=8b70a552';
+import { $$, icon } from './shared.js?v=8b70a552';
 
 const TRIAL = 2026, FIRST = 2027; // temporada de prova i primera d'oficial
 const ui = { view: String(TRIAL) };
@@ -61,11 +61,14 @@ function boardHTML(year) {
 // Una fila per temporada, amb la mateixa disposició que tindrà el quadre penjat al club: només campió i campiona scratch.
 function wallHTML() {
   const years = Array.from({ length: 10 }, (_, i) => TRIAL + i), show = (p) => nameOf(p) || '<i class="ln-e"></i>';
-  return `<div class="wall scroll"><div class="wall-in">
+  // Al mòbil en vertical no hi caben sis noms per fila: surt una taula per competició (.wall-v).
+  return `<div class="wall"><div class="wall-in">
     <div class="wall-t"><div><img src="assets/logo-hcp1.png" alt=""><b>Quadre d'Honor</b><small>Escola de Golf i Pitch &amp; Putt HCP1</small></div></div>
-    <table><thead><tr><th rowspan="2" aria-label="Temporada"></th>${season(FIRST).map((c) => `<th scope="colgroup" colspan="2"><span>${c.cup}<b>${c.title}</b></span></th>`).join('')}</tr>
+    <table class="wall-h"><thead><tr><th rowspan="2" aria-label="Temporada"></th>${season(FIRST).map((c) => `<th scope="colgroup" colspan="2"><span>${c.cup}<b>${c.title}</b></span></th>`).join('')}</tr>
       <tr class="wall-l">${season(FIRST).map((c) => c.main.map(([l]) => `<th scope="col">${l}</th>`).join('')).join('')}</tr></thead>
     <tbody>${years.map((y) => `<tr><th scope="row">${y}</th>${season(y).map((c) => c.main.map(([, p]) => `<td>${show(p)}</td>`).join('')).join('')}</tr>`).join('')}</tbody></table>
+    ${season(FIRST).map((c, i) => `<table class="wall-v"><thead><tr><th colspan="3"><span>${c.cup.replace(/(id="|url\(#)/g, '$1v-')}<b>${c.title}</b></span></th></tr><tr class="wall-l"><th aria-label="Temporada"></th>${c.main.map(([l]) => `<th scope="col">${l}</th>`).join('')}</tr></thead>
+    <tbody>${years.slice(0, 5).map((y) => `<tr><th scope="row">${y}</th>${season(y)[i].main.map(([, p]) => `<td>${show(p)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')}
   </div></div>`;
 }
 
@@ -73,7 +76,7 @@ function render() {
   const seg = (attr, now, list) => list.map(([v, l]) => `<button type="button" data-${attr}="${v}" aria-pressed="${String(v) === now}">${l}</button>`).join('');
   root.innerHTML = `
   <div class="top"><div class="wrap">
-    <div class="sec-head"><div class="kicker light">Campions del club</div><h1>Quadre d'Honor</h1><p>Els campions i campiones de cada temporada.</p></div>
+    <div class="sec-head"><div class="kicker light">Campions del club</div><h1>Quadre d'Honor</h1><p>Els campions de cada temporada.</p></div>
   </div></div>
   <div class="wrap">
     <div class="honor-bar">

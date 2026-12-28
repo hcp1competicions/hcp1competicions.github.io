@@ -1,19 +1,19 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js';
-import { posLabel } from '../core/points.js';
-import { rulesHTML } from './rules.js';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js';
-import { eventHTML, eventModalHTML, eventLink } from './event.js';
-import { seasonWinners, byMerit } from '../core/winners.js';
-import { signups, onSignups } from './signup.js';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=8b70a552';
+import { posLabel } from '../core/points.js?v=8b70a552';
+import { rulesHTML } from './rules.js?v=8b70a552';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=8b70a552';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=8b70a552';
+import { seasonWinners, byMerit } from '../core/winners.js?v=8b70a552';
+import { signups, onSignups } from './signup.js?v=8b70a552';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=8b70a552';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
   { id: 'femenina', label: 'Scratch femení', short: 'Scratch femení' },
   { id: 'handicap', label: 'Handicap indistint', short: 'Handicap' },
 ];
-const PAGE = 40;
+const PAGE = 40, FRESH = { cache: 'no-cache' }; // les dades, sempre l'última versió
 // S'obre la temporada 2027 quan ja té resultats.
 const ui = { year: '2026', cat: 'scratch', tab: 'taula', q: '', open: null, all: false, hash: null, player: null, event: null, pyear: null, pchosen: null, pcat: null };
 const sets = { 2026: null, 2027: null }; // null = carregant; 'error' = no s'ha pogut carregar
@@ -81,9 +81,9 @@ export function initRace(el) {
   root = el;
   render();
   document.fonts?.ready.then(() => renderTable()); // les mides dels noms depenen de la lletra
-  fetch('data/handicaps.json').then((r) => r.json()).then((d) => { live = d.hcp || {}; if (Object.keys(live).length) render(); }).catch(() => {});
-  fetch('data/fotos.json').then((r) => r.json()).then((d) => { photos = d; if (Object.keys(d).length) render(); }).catch(() => {});
-  Promise.all(Object.keys(sets).map((y) => fetch(`data/race${y}.json`).then((r) => r.json()).then((d) => { sets[y] = build(d); }).catch(() => { sets[y] = 'error'; })))
+  fetch('data/handicaps.json', FRESH).then((r) => r.json()).then((d) => { live = d.hcp || {}; if (Object.keys(live).length) render(); }).catch(() => {});
+  fetch('data/fotos.json', FRESH).then((r) => r.json()).then((d) => { photos = d; if (Object.keys(d).length) render(); }).catch(() => {});
+  Promise.all(Object.keys(sets).map((y) => fetch(`data/race${y}.json`, FRESH).then((r) => r.json()).then((d) => { sets[y] = build(d); }).catch(() => { sets[y] = 'error'; })))
     .then(() => { if (ok('2027')?.scratch.rows.length && ui.event == null) ui.year = ui.pyear = '2027'; addSurnames(); render(); window.dispatchEvent(new Event('mp-loaded')); });
   onSignups(() => { if (addSurnames()) (ui.player || ui.event != null ? render : renderTable)(); });
 }
