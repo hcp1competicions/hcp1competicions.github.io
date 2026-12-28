@@ -177,6 +177,7 @@ function render() {
   $$('[data-cat]', root).forEach((b) => (b.onclick = () => { ui.cat = b.dataset.cat; ui.open = null; ui.all = false; $$('[data-cat]', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTable(); }));
   $('#raceQ', root)?.addEventListener('input', (e) => { ui.q = e.target.value.trim(); ui.all = false; renderTable(); });
   renderTable();
+  fitTitles();
 }
 
 // Resultats reals d'una prova, per ordre de posició.
@@ -195,13 +196,33 @@ function oneName(p) {
   return `${nameHTML(shortName(p.name))}${twin && p.last2 ? ` <span class="ln">${h(p.last2[0])}.</span>` : ''}`;
 }
 
+// La preposició ("3-4 de gener") s'amaga al mòbil en vertical perquè la data càpiga en una fila.
+const dateHTML = (e) => fmtWeekend(e.start || e.date, e.date).replace(/ (de |d')/g, ' <i>$1</i>');
+
+// Al mòbil en vertical, el títol va sempre en una fila: si no hi cap, es fa una mica més petit.
+function fitTitles() {
+  $$('.sc-n').forEach((x) => {
+    x.style.fontSize = '';
+    for (let px = parseFloat(getComputedStyle(x).fontSize); px > 10 && x.scrollWidth > x.clientWidth; px -= 0.5) x.style.fontSize = `${px}px`;
+  });
+}
+// En girar el mòbil canvia l'amplada: es tornen a ajustar els títols i els noms.
+let lastWidth = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastWidth) return;
+  lastWidth = innerWidth;
+  fitTitles();
+  if ($('#raceTable')) renderTable();
+});
+document.fonts?.ready.then(fitTitles);
+
 function eventRow(e, isNext) {
   const champ = (c) => {
     const p = e.played && champion(e, c.id);
     return `<div class="sc-c"><small>${c.short}</small>${p ? `<a class="pl" href="${playerLink(p.id)}">${oneName(p)}</a>` : '<div class="pl"><span class="sc-no">–</span></div>'}</div>`;
   };
   return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}">
-    <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? fmtWeekend(e.start || e.date, e.date) : ''}</span>${e.played ? `<a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>` : `<b class="sc-n">${h(e.name)}</b>`}
+    <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? dateHTML(e) : ''}</span>${e.played ? `<a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>` : `<b class="sc-n">${h(e.name)}</b>`}
     ${CATS.map(champ).join('')}
     ${e.played ? `<button type="button" class="btn sc-b" data-ev="${e.i}" aria-label="Resultats de ${h(e.name)}">Resultats</button>` : `<span class="sc-b sc-st">${isNext ? 'Propera' : 'Pendent'}</span>`}</li>`;
 }
