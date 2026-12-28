@@ -1,0 +1,348 @@
+// Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
+import { h, fullNameHTML, nameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js';
+import { posLabel } from '../core/points.js';
+import { rulesHTML } from './rules.js';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js';
+import { eventHTML, eventModalHTML, eventLink } from './event.js';
+import { seasonWinners, byMerit } from '../core/winners.js';
+import { signups, onSignups } from './signup.js';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js';
+
+const CATS = [
+  { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
+  { id: 'femenina', label: 'Scratch femení', short: 'Scratch femení' },
+  { id: 'handicap', label: 'Handicap indistint', short: 'Handicap' },
+];
+const PAGE = 40;
+// S'obre la temporada 2027 quan ja té resultats.
+const ui = { year: '2026', cat: 'scratch', tab: 'taula', q: '', open: null, all: false, hash: null, player: null, event: null, pyear: null, pchosen: null, pcat: null };
+const sets = { 2026: null, 2027: null }; // null = carregant; 'error' = no s'ha pogut carregar
+let root, photos = {}, live = {};
+// Handicap actual de la federació, si l'hem consultat. És només per ensenyar-lo: els desempats van amb el de les proves (r.hcp).
+const hcpNow = (r) => live[r.id] ?? r.hcp;
+const ok = (y) => (sets[y] && sets[y] !== 'error' ? sets[y] : null);
+const cur = () => ok(ui.year);
+
+// Adreces de la Race: #jugador-<id> és un perfil, #prova-<any>-<número> els resultats d'una prova i #race la resta.
+export const isRaceHash = (hash) => /^#(race$|jugador-h\d+$|prova-\d{4}-\d+$)/.test(hash);
+export function showRace(hash) {
+  if (root.innerHTML && ui.hash === hash) return;
+  const ev = hash.match(/^#prova-(\d{4})-(\d+)$/);
+  Object.assign(ui, { hash, player: hash.match(/^#jugador-(h\d+)$/)?.[1] || null, event: ev ? +ev[2] - 1 : null, pyear: ui.year, pchosen: null, pcat: ui.cat });
+  if (ev) Object.assign(ui, { year: ev[1], tab: 'proves', open: null });
+  render();
+}
+
+function eventData(ev) {
+  const cats = CATS.filter((c) => cur()[c.id].events.some((e) => e.i === ev.i)), cat = (cats.find((c) => c.id === ui.cat) || cats[0]).id;
+  return { year: ui.year, ev, cats, cat, res: realResults(ev.i, cat) };
+}
+
+// El botó de tornar porta a la pestanya que diu, encara que l'última oberta fos una altra.
+const bindBack = () => { $('[data-back]', root).onclick = (e) => { ui.tab = e.currentTarget.dataset.back; }; };
+
+// Botó "Resultats" del calendari. La categoria triada aquí no canvia la de la classificació.
+function showResults(i) {
+  const keep = ui.cat, ev = cur().scratch.events[i];
+  const draw = (cat) => {
+    ui.cat = cat; const html = eventModalHTML(eventData(ev)); ui.cat = keep;
+    if ($('#modal .ev-modal')) $('#modalBody').innerHTML = html; else openModal(html);
+    fitNames($('#modal'));
+    $$('#modal [data-evcat]').forEach((b) => (b.onclick = () => { draw(b.dataset.evcat); $(`#modal [data-evcat="${b.dataset.evcat}"]`).focus(); }));
+  };
+  $('#modalBody').innerHTML = '';
+  draw(keep);
+}
+
+function renderEvent() {
+  const ev = cur()?.scratch.events[ui.event];
+  if (!ev?.played) { root.innerHTML = `<div class="wrap"><p class="empty">${cur() ? 'Aquesta prova encara no té resultats.' : emptyText()}<br><a href="#race">Torna al calendari</a></p></div>`; return; }
+  root.innerHTML = eventHTML(eventData(ev));
+  fitNames(root);
+  bindBack();
+  $$('[data-evcat]', root).forEach((b) => (b.onclick = () => { ui.cat = b.dataset.evcat; render(); }));
+}
+
+function renderPlayer() {
+  const loaded = Object.fromEntries(Object.keys(sets).filter(ok).map((y) => [y, sets[y]]));
+  const p = findPlayer(loaded, ui.player, ui.pyear, ui.pcat, ui.pchosen);
+  if (!p) { root.innerHTML = `<div class="wrap"><p class="empty">${Object.values(sets).includes(null) ? 'Carregant…' : 'No hem trobat aquest jugador.'}<br><a href="#race">Torna a la classificació</a></p></div>`; return; }
+  root.innerHTML = playerHTML({ ...p, who: { ...p.who, hcp: hcpNow(p.who) } }, loaded, photos);
+  bindBack();
+  $('#plYear', root).onchange = (e) => { ui.pchosen = e.target.value; render(); };
+  $$('[data-pcat]', root).forEach((b) => (b.onclick = () => { ui.pcat = b.dataset.pcat; render(); }));
+}
+
+export function initRace(el) {
+  root = el;
+  render();
+  document.fonts?.ready.then(() => renderTable()); // les mides dels noms depenen de la lletra
+  fetch('data/handicaps.json').then((r) => r.json()).then((d) => { live = d.hcp || {}; if (Object.keys(live).length) render(); }).catch(() => {});
+  fetch('data/fotos.json').then((r) => r.json()).then((d) => { photos = d; if (Object.keys(d).length) render(); }).catch(() => {});
+  Promise.all(Object.keys(sets).map((y) => fetch(`data/race${y}.json`).then((r) => r.json()).then((d) => { sets[y] = build(d); }).catch(() => { sets[y] = 'error'; })))
+    .then(() => { if (ok('2027')?.scratch.rows.length && ui.event == null) ui.year = ui.pyear = '2027'; addSurnames(); render(); window.dispatchEvent(new Event('mp-loaded')); });
+  onSignups(() => { if (addSurnames()) (ui.player || ui.event != null ? render : renderTable)(); });
+}
+
+// El segon cognom surt de les inscripcions o, si no, dels resultats de la federació.
+function addSurnames() {
+  const c2 = new Map(signups().map((r) => [r.id, r.c2]));
+  let changed = false;
+  Object.keys(sets).flatMap((y) => Object.values(ok(y) || {})).flatMap((c) => c.rows).forEach((r) => { const v = c2.get(r.id) || r.c2 || ''; if ((r.last2 || '') !== v) { r.last2 = v; changed = true; } });
+  return changed;
+}
+
+// Per a l'inici: la temporada 2027 si ja té resultats; si no, el rànquing del 2026.
+export function raceSummary() {
+  const evs = ok('2027')?.scratch.events || [], year = ok('2027')?.scratch.rows.length ? '2027' : '2026', rows = ok(year)?.scratch.rows || [];
+  return { next: evs.find((e) => !e.played), held: evs.filter((e) => e.played).length, total: evs.length, year, top: rows.slice(0, 5), count: rows.length };
+}
+
+// "played" marca les proves disputades; si no hi és, ho són totes. El femení i el handicap porten només les proves que en tenen resultats.
+function build(d) {
+  const events = d.events.map((name, i) => ({ i, name, start: d.dates?.[i]?.[0] || null, date: d.dates?.[i]?.[1] || null, played: d.played ? !!d.played[i] : true }));
+  const part = (c) => buildTable(d[c].events.map((i) => events[i]), d[c].players);
+  const out = { scratch: buildTable(events, d.players), femenina: part('femenina'), handicap: part('handicap') };
+  // Dins d'un empat a punts, primer qui passaria davant a final d'any.
+  Object.entries(out).forEach(([c, t]) => t.rows.sort((a, b) => a.rank - b.rank || byMerit(c)(a, b)));
+  // "official" es posa a les dades quan el club tanca la temporada.
+  return Object.defineProperty(out, 'official', { value: !!d.official });
+}
+
+function buildTable(events, players) {
+  const n = events.length, last = events.findLastIndex((e) => e.played);
+  const rows = players.map((p) => {
+    // Els acumulats es calculen enrere des del total, que és el que porta els decimals exactes.
+    let acc = p.total;
+    const cum = Array(n);
+    for (let i = n - 1; i >= 0; i--) { cum[i] = acc; acc -= p.events[i]?.pts || 0; }
+    const first = p.events.findIndex(Boolean);
+    const hist = events.map((ev, i) => {
+      const e = p.events[i];
+      return { ev, result: e ? { rank: e.rank, tied: e.pos.startsWith('T'), points: e.pts, score: e.score, h: e.h } : null, cum: i < first ? 0 : cum[i], overall: null };
+    });
+    const ranks = p.events.filter(Boolean).map((e) => e.rank);
+    return { id: p.id, name: p.name, c2: p.c2, hcp: hcpValue(p.hcp), pts: p.total, pj: p.played, first, hist,
+      wins: ranks.filter((x) => x === 1).length, seconds: ranks.filter((x) => x === 2).length, thirds: ranks.filter((x) => x === 3).length, top10: ranks.filter((x) => x <= 10).length };
+  });
+  // Posició després de cada prova: els empats a punts comparteixen lloc.
+  events.forEach((ev, i) => {
+    if (!ev.played) return;
+    const on = rows.filter((r) => r.first <= i).sort((a, b) => b.hist[i].cum - a.hist[i].cum);
+    let prev = null, rk = 0;
+    on.forEach((r, k) => { const v = r.hist[i].cum; if (prev === null || prev - v > 0.005) { rk = k + 1; prev = v; } r.hist[i].overall = rk; });
+  });
+  const size = new Map();
+  rows.forEach((r) => { r.rank = r.hist[last].overall; size.set(r.rank, (size.get(r.rank) || 0) + 1); });
+  rows.forEach((r) => { r.tied = size.get(r.rank) > 1; const prev = r.hist[last - 1]?.overall; r.move = prev == null ? null : prev - r.rank; });
+  rows.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'ca'));
+  return { events, rows };
+}
+
+function render() {
+  if (ui.player) { renderPlayer(); return; }
+  if (ui.event != null) { renderEvent(); return; }
+  const evs = cur()?.scratch.events || [], next = evs.find((e) => !e.played);
+  const TABS = [['taula', 'Classificació'], ['proves', 'Calendari'], ['regles', 'Reglament'], ['premis', 'Guanyadors']];
+  root.innerHTML = `
+  <div class="top"><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker light">Ordre de mèrit anual</div>
+      <h1>Race to Handicap 1</h1>
+      <p>Els punts de cada prova se sumen a la classificació general.</p>
+    </div>
+    <label class="year"><span>Temporada</span><select id="raceYear">${['2026', '2027'].map((y) => `<option${y === ui.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
+  </div></div>
+  <div class="wrap">
+    <div class="subtabs" role="tablist">
+      ${TABS.map(([k, l]) => `<button type="button" role="tab" data-rtab="${k}" aria-selected="${ui.tab === k}">${l}</button>`).join('')}
+    </div>
+    ${ui.tab === 'taula' ? `
+    <div class="panel race-panel">
+      <div class="panel-h">
+        <div class="seg" role="group" aria-label="Categoria">${CATS.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === ui.cat}">${c.label}</button>`).join('')}</div>
+        <label class="search"><span class="sr">Cerca jugador</span>${icon.search}<input id="raceQ" type="search" placeholder="Cerca jugador/a" autocomplete="off" value="${h(ui.q)}"></label>
+      </div>
+      <table class="rank race" id="raceTable"></table>
+    </div>
+    <div class="legend-box race-note" id="raceNote"></div>` : ui.tab === 'premis' ? winnersHTML() : ui.tab === 'regles' ? `<div class="panel rules-box"><h2>Reglament 2027</h2>${rulesHTML()}</div>` : !evs.length ? `<p class="empty">${cur() ? `El calendari del ${ui.year} es publicarà aviat.` : emptyText()}</p>` : `
+    <div class="sched">
+      <div class="sc-row sc-h" aria-hidden="true"><span>Prova</span><span>Data</span><span>Torneig</span>${CATS.map((c) => `<span>${c.short}</span>`).join('')}<span></span></div>
+      <ol id="raceCal">${evs.map((e) => eventRow(e, e === next)).join('')}</ol>
+    </div>`}
+  </div>`;
+  $('#raceYear', root).onchange = (e) => { Object.assign(ui, { year: e.target.value, open: null, all: false, q: '' }); render(); };
+  $$('[data-ev]', root).forEach((b) => (b.onclick = () => showResults(+b.dataset.ev)));
+  $$('[data-rtab]', root).forEach((b) => (b.onclick = () => { ui.tab = b.dataset.rtab; ui.open = null; render(); }));
+  $$('[data-cat]', root).forEach((b) => (b.onclick = () => { ui.cat = b.dataset.cat; ui.open = null; ui.all = false; $$('[data-cat]', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTable(); }));
+  $('#raceQ', root)?.addEventListener('input', (e) => { ui.q = e.target.value.trim(); ui.all = false; renderTable(); });
+  renderTable();
+}
+
+// Resultats reals d'una prova, per ordre de posició.
+const realResults = (i, cat = 'scratch') => cur()[cat].rows.map((r) => ({ p: r, ...r.hist.find((x) => x.ev.i === i)?.result })).filter((r) => r.rank).sort((a, b) => a.rank - b.rank || a.p.name.localeCompare(b.p.name, 'ca'));
+
+// Guanyador d'una prova. Si hi ha empat, al scratch el de handicap més alt i al handicap el de més baix.
+function champion(e, cat) {
+  const w = cur()[cat].events.some((x) => x.i === e.i) ? realResults(e.i, cat).filter((r) => r.rank === 1).map((r) => ({ p: r.p, h: r.h ?? 0 })) : [];
+  return w.sort((a, b) => (cat === 'handicap' ? a.h - b.h : b.h - a.h))[0]?.p;
+}
+
+// Nom i primer cognom; amb la inicial del segon si dues persones es dirien igual ("Albert ANDRES C.").
+function oneName(p) {
+  const all = Object.values(cur()).flatMap((t) => t.rows);
+  const twin = all.some((x) => x.id !== p.id && x.name === p.name);
+  return `${nameHTML(shortName(p.name))}${twin && p.last2 ? ` <span class="ln">${h(p.last2[0])}.</span>` : ''}`;
+}
+
+function eventRow(e, isNext) {
+  const champ = (c) => {
+    const p = e.played && champion(e, c.id);
+    return `<div class="sc-c"><small>${c.short}</small>${p ? `<a class="pl" href="${playerLink(p.id)}">${oneName(p)}</a>` : '<div class="pl"><span class="sc-no">–</span></div>'}</div>`;
+  };
+  return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}">
+    <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? fmtWeekend(e.start || e.date, e.date) : ''}</span>${e.played ? `<a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>` : `<b class="sc-n">${h(e.name)}</b>`}
+    ${CATS.map(champ).join('')}
+    ${e.played ? `<button type="button" class="btn sc-b" data-ev="${e.i}" aria-label="Resultats de ${h(e.name)}">Resultats</button>` : `<span class="sc-b sc-st">${isNext ? 'Propera' : 'Pendent'}</span>`}</li>`;
+}
+
+const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar les dades. Recarrega la pàgina.' : 'Carregant…');
+
+function winnersHTML() {
+  if (!cur()) return `<p class="empty">${emptyText()}</p>`;
+  if (!cur().scratch.rows.length) return `<div class="win-h"><span class="tag demo">Provisional</span></div><p class="empty">Els guanyadors del ${ui.year} sortiran aquí després de la primera prova.</p>`;
+  const w = seasonWinners(Object.fromEntries(CATS.map((c) => [c.id, cur()[c.id].rows])));
+  return `<div class="win-h"><span class="tag ${cur().official ? 'real' : 'demo'}">${cur().official ? 'Oficial' : 'Provisional'}</span></div>
+  <div class="wins">${CATS.map((c) => `<section class="panel win"><h2>${c.label}</h2><ol>${w[c.id].map((x) => `<li><span class="win-n p${x.place}">${x.place}</span><div><a class="win-p" href="${playerLink(x.p.id)}">${oneName(x.p)}</a><small>${x.prize.label}</small></div><span class="win-s">${fmtInt(x.p.pts)}</span></li>`).join('')}</ol></section>`).join('')}</div>
+  <div class="legend-box race-note"><b>Premis no acumulatius:</b> cada jugador rep només el millor premi.</div>`;
+}
+
+// Si els dos cognoms no hi caben, el segon es queda en inicial.
+function fitNames(box) {
+  $$('.pl .ln2', box).forEach((x) => {
+    const pl = x.closest('.pl');
+    if ([pl, ...pl.children].some((e) => e.clientWidth && e.scrollWidth > e.clientWidth)) x.textContent = secondInitial(x.textContent);
+  });
+}
+
+const plain = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function renderTable() {
+  const t = $('#raceTable', root), note = $('#raceNote', root);
+  if (!t) return;
+  const data = cur()?.[ui.cat];
+  note.hidden = !data?.rows.length;
+  if (!data) { t.innerHTML = `<tbody><tr><td class="empty">${emptyText()}</td></tr></tbody>`; return; }
+  if (!data.rows.length) { t.innerHTML = `<tbody><tr><td class="empty">La temporada ${ui.year} encara no té resultats. La classificació sortirà aquí després de la primera prova.</td></tr></tbody>`; return; }
+  let rows = data.rows;
+  if (ui.q) { const words = plain(ui.q).split(/\s+/); rows = rows.filter((r) => { const n = plain(`${r.name} ${r.last2 || ''}`); return words.every((w) => n.includes(w)); }); }
+  const shown = ui.all || ui.q ? rows : rows.slice(0, PAGE);
+  t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-hcp"><col class="c-pts"><col class="c-pj"></colgroup><thead><tr><th class="pos">POS</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">JUGADOR</th><th class="n">HCP</th><th class="n pts"><abbr title="Race to Handicap 1 points">R2H POINTS</abbr></th><th class="n pj">TORNEJOS JUGATS</th></tr></thead>
+  <tbody>${shown.map((r, i) => rowHTML(r, data, i)).join('')}
+  ${!ui.all && !ui.q && rows.length > PAGE ? `<tr class="more"><td colspan="6"><button class="btn" id="raceAll">Mostrar tota la classificació (${rows.length})</button></td></tr>` : ''}
+  ${!rows.length ? '<tr><td colspan="6" class="empty">Cap jugador coincideix amb la cerca.</td></tr>' : ''}</tbody>`;
+  note.innerHTML = `<b>Pujades i baixades:</b> respecte a la classificació abans de l'última prova, ${h(data.events.findLast((e) => e.played).name)}.`;
+  fitNames(t);
+  $('#raceAll', root)?.addEventListener('click', () => { ui.all = true; renderTable(); });
+  $$('tr.row', t).forEach((tr) => {
+    tr.onclick = () => toggle(tr.dataset.id);
+    tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(tr.dataset.id); } };
+  });
+  $('.prof-x', t)?.addEventListener('click', () => toggle(ui.open));
+  if (ui.open) drawChart(data.rows.find((r) => r.id === ui.open), data);
+}
+
+function rowHTML(r, data, i) {
+  const open = ui.open === r.id;
+  return `<tr class="row${i % 2 ? ' alt' : ''}${open ? ' open' : ''}" data-id="${r.id}" tabindex="0" aria-expanded="${open}">
+    <td class="pos">${r.tied ? 'T' : ''}${r.rank}</td><td class="mv">${moveHTML(r.move)}</td>
+    <td class="player"><div class="pl">${fullNameHTML({ ...r, name: shortName(r.name) })}</div></td><td class="n muted">${fmtHcp(hcpNow(r))}</td>
+    <td class="n pts">${fmtInt(r.pts)}</td><td class="n pj">${r.pj}</td></tr>
+    ${open ? `<tr class="detail"><td colspan="6">${profileHTML(r, data)}</td></tr>` : ''}`;
+}
+
+function toggle(id) {
+  ui.open = ui.open === id ? null : id;
+  renderTable();
+  $(`tr.row[data-id="${id}"]`, root)?.focus({ preventScroll: true });
+}
+
+function profileHTML(r, data) {
+  const boxes = [['Victòries', r.wins], ['Segons llocs', r.seconds], ['Tercers llocs', r.thirds], ['De 4t a 10è', r.top10 - r.wins - r.seconds - r.thirds]];
+  const cells = (l) => l.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  return `<div class="prof">
+    <button type="button" class="prof-x" aria-label="Tanca la fitxa">×</button>
+    <div class="prof-top">
+      <div class="prof-id">
+        ${avatarHTML(r, photos)}
+        <div><h3><a href="${playerLink(r.id)}">${fullNameHTML(r)}</a></h3><div class="meta">HCP ${fmtHcp(hcpNow(r))}</div></div>
+      </div>
+      <dl class="prof-stats">${cells(boxes)}</dl>
+      <dl class="prof-main">${cells([['Posició', posLabel(r.rank, r.tied)], ['R2H points', fmtInt(r.pts)]])}</dl>
+    </div>
+    <div class="part"><div class="bar" aria-hidden="true"><i style="width:${(r.pj / data.events.length) * 100}%"></i></div><b>${r.pj}/${data.events.length} proves</b></div>
+    <div class="chart" id="chart-${r.id}"><svg role="img" aria-label="Evolució de la posició de ${h(r.name)} a l'ordre de mèrit"></svg>
+      <div class="chart-k"><span><i class="dot g"></i>No disputada</span><span><i class="dot b"></i>Disputada</span></div></div>
+  </div>`;
+}
+
+function drawChart(r, data) {
+  if (!r) return;
+  const box = document.getElementById('chart-' + r.id);
+  if (!box) return;
+  const svg = box.querySelector('svg');
+  const draw = () => {
+    const W = box.clientWidth, H = 210, padL = 34, padR = 12, padT = 14, padB = 28;
+    const evs = data.events;
+    const pts = r.hist.map((x, i) => ({ i, x, rank: x.overall }));
+    const ranks = pts.filter((p) => p.rank != null).map((p) => p.rank);
+    if (!ranks.length) { svg.innerHTML = ''; return; }
+    // Tots els gràfics tenen les mateixes sis línies; només canvia el pas, sempre rodó.
+    const worst = Math.max(...ranks);
+    const step = [5, 10, 25, 50].find((s) => s * 5 >= worst) || 100;
+    const maxR = step * 5;
+    const X = (i) => padL + (evs.length === 1 ? 0 : (i * (W - padL - padR)) / (evs.length - 1));
+    const Y = (rk) => padT + ((rk - 1) / (maxR - 1)) * (H - padT - padB);
+    const ticks = [1]; for (let v = step; v <= maxR; v += step) ticks.push(v);
+    const valid = pts.filter((p) => p.rank != null);
+    const path = valid.map((p, k) => `${k ? 'L' : 'M'}${X(p.i).toFixed(1)},${Y(p.rank).toFixed(1)}`).join('');
+    const labelEvery = W < 420 ? 2 : 1;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.innerHTML = `
+      ${ticks.map((v) => `<line x1="${padL}" x2="${W - padR}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${padL - 8}" y="${Y(v) + 4}" class="yl">${v}</text>`).join('')}
+      ${evs.map((e, i) => `<text x="${X(i)}" y="${H - 8}" class="xl${e.played ? '' : ' pend'}">${i % labelEvery === 0 || i === evs.length - 1 ? i + 1 : ''}</text>`).join('')}
+      <path d="${path}" class="ln"/>
+      ${pts.map((p) => {
+        if (!p.x.ev.played) return `<circle cx="${X(p.i)}" cy="${H - padB}" r="2.5" class="pd"/>`;
+        if (p.rank == null) return '';
+        return `<circle cx="${X(p.i)}" cy="${Y(p.rank)}" r="${p.x.result ? 5.5 : 4}" class="${p.x.result ? 'pb' : 'pg'}" data-i="${p.i}" tabindex="0"/>`;
+      }).join('')}
+      <rect class="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+    const hit = svg.querySelector('.hit');
+    const near = (clientX) => {
+      const rect = svg.getBoundingClientRect(); const x = clientX - rect.left;
+      let best = null, bd = 1e9;
+      pts.forEach((p) => { if (!p.x.ev.played || p.rank == null) return; const d = Math.abs(X(p.i) - x); if (d < bd) { bd = d; best = p; } });
+      return best;
+    };
+    const tipFor = (p) => {
+      const x = p.x, rect = svg.getBoundingClientRect();
+      const res = x.result;
+      svg.querySelectorAll('circle.act').forEach((c) => c.classList.remove('act'));
+      svg.querySelector(`circle[data-i="${p.i}"]`)?.classList.add('act');
+      showTip(`<b>${h(x.ev.name)}</b>${x.ev.date ? `<span>${fmtRange(x.ev.start, x.ev.date, true)}</span><br>` : ''}
+        ${res ? `Posició a la prova: <strong>${posLabel(res.rank, res.tied)}</strong><br>Resultat: <strong>${h(res.score)}</strong><br>Punts obtinguts: <strong>${fmtInt(res.points)}</strong><br>` : '<span>No disputada</span><br>'}
+        Punts acumulats: <strong>${fmtInt(x.cum)}</strong><br>Posició a la Race: <strong>${p.rank}º</strong>`,
+        rect.left + X(p.i), rect.top + Y(p.rank));
+    };
+    hit.onpointermove = (e) => { const p = near(e.clientX); if (p) tipFor(p); };
+    hit.onpointerdown = (e) => { const p = near(e.clientX); if (p) tipFor(p); };
+    hit.onpointerleave = (e) => { if (e.pointerType === 'mouse') { hideTip(); svg.querySelectorAll('circle.act').forEach((c) => c.classList.remove('act')); } };
+    svg.querySelectorAll('circle[data-i]').forEach((c) => { c.onfocus = () => tipFor(pts[+c.dataset.i]); c.onblur = hideTip; });
+  };
+  draw();
+  if (box._ro) box._ro.disconnect();
+  box._ro = new ResizeObserver(draw);
+  box._ro.observe(box);
+}

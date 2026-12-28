@@ -1,0 +1,20 @@
+name: Actualitza handicaps
+on: workflow_dispatch
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: handicaps }
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/eines/handicaps.py
+        env: { LLICENCIES: '${{ secrets.LLICENCIES }}' }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/handicaps.json
+          git diff --cached --quiet || (git commit -m "Actualitza handicaps" && git pull --rebase && git push)
+  publica:
+    needs: consulta
+    uses: ./.github/workflows/web.yml
