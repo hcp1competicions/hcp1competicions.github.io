@@ -839,6 +839,7 @@ img.av { object-fit: cover; }
   .sc-n { grid-column: 1 / 3; } .sc-d { grid-column: 3; } .sc-b { grid-column: 4; grid-row: 1 / 3; }
 }
 @media (max-width: 700px) { .sc-row .sc-c { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; } .sc-c small { min-width: 84px; white-space: nowrap; } }
+@media (max-width: 700px) { .sc-row .sc-n { align-self: baseline; } }
 
 /* Versió pública: capçalera sense menú */
 .hdr .wrap { display: flex; flex-wrap: nowrap; align-items: center; min-height: 64px; height: auto; padding-top: 8px; padding-bottom: 8px; } .hdr-tools, .hdr .ext { display: flex; margin-left: auto; }
