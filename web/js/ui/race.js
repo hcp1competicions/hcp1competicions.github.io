@@ -149,7 +149,7 @@ function render() {
     <div class="sec-head">
       <div class="kicker light">Ordre de mèrit anual</div>
       <h1>Race to Handicap 1</h1>
-      <p>Els punts de cada prova se sumen a la classificació general.</p>
+      <p>${ui.year === TRIAL ? 'Temporada de prova, sense premis. La Race comença oficialment el gener del 2027.' : 'Els punts de cada prova se sumen a la classificació general.'}</p>
     </div>
     <label class="year"><span>Temporada</span><select id="raceYear">${['2026', '2027'].map((y) => `<option${y === ui.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
   </div></div>
@@ -228,8 +228,25 @@ function eventRow(e, isNext) {
 
 const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar les dades. Recarrega la pàgina.' : 'Carregant…');
 
+// El 2026 es va fer servir per provar la Race: es veu qui va quedar davant, però sense premis ni campions.
+const TRIAL = '2026';
+
+function trialHTML() {
+  return `<div class="legend-box trial"><b>El 2026 ha estat una temporada de prova.</b> No té premis ni guanyadors oficials: els punts s'han calculat a final d'any per posar la Race a punt. Els premis comencen amb la temporada 2027 i són al <button type="button" class="lnk" data-rtab="regles">Reglament</button>.</div>
+  <div class="wins">${CATS.map((c) => `<section class="panel win"><h2>${c.label}<small>Primers classificats</small></h2><ol>${cur()[c.id].rows.slice().sort(byMerit(c.id)).slice(0, 5).map((p, i) => `<li><span class="win-n">${i + 1}</span><div><a class="win-p" href="${playerLink(p.id)}">${oneName(p)}</a></div><span class="win-s">${fmtInt(p.pts)}</span></li>`).join('')}</ol></section>`).join('')}</div>`;
+}
+
+// Campions per al Quadre d'Honor: només quan el club tanca la temporada ("official" a les dades).
+export function raceChampions(year) {
+  const s = ok(year);
+  if (!s?.official) return null;
+  const w = seasonWinners(Object.fromEntries(CATS.map((c) => [c.id, s[c.id].rows])));
+  return Object.fromEntries(CATS.map((c) => [c.id, w[c.id][0]?.p || null]));
+}
+
 function winnersHTML() {
   if (!cur()) return `<p class="empty">${emptyText()}</p>`;
+  if (ui.year === TRIAL) return trialHTML();
   if (!cur().scratch.rows.length) return `<div class="win-h"><span class="tag demo">Provisional</span></div><p class="empty">Els guanyadors del ${ui.year} sortiran aquí després de la primera prova.</p>`;
   const w = seasonWinners(Object.fromEntries(CATS.map((c) => [c.id, cur()[c.id].rows])));
   return `<div class="win-h"><span class="tag ${cur().official ? 'real' : 'demo'}">${cur().official ? 'Oficial' : 'Provisional'}</span></div>
