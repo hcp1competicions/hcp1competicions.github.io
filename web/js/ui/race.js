@@ -19,6 +19,10 @@ const ui = { year: '2026', cat: 'scratch', tab: 'taula', q: '', open: null, all:
 const sets = { 2026: null, 2027: null }; // null = carregant; 'error' = no s'ha pogut carregar
 let root, photos = {}, live = {};
 // Handicap actual de la federació, si l'hem consultat. És només per ensenyar-lo: els desempats van amb el de les proves (r.hcp).
+// Títols de cada jugador (els dona el Quadre d'Honor): surten com a siluetes al costat del nom.
+let titles = () => ({}), palmares = () => null;
+export function setTitles(fn, pal) { titles = fn; palmares = pal; if (root?.innerHTML) (ui.player ? render : renderTable)(); }
+const titlesHTML = (list) => (list?.length ? `<span class="tits">${list.map((t) => `<span role="img" title="${t.label}" aria-label="${t.label}">${t.icon}</span>`).join('')}</span>` : '');
 const hcpNow = (r) => live[r.id] ?? r.hcp;
 const ok = (y) => (sets[y] && sets[y] !== 'error' ? sets[y] : null);
 const cur = () => ok(ui.year);
@@ -67,7 +71,7 @@ function renderPlayer() {
   const loaded = Object.fromEntries(Object.keys(sets).filter(ok).map((y) => [y, sets[y]]));
   const p = findPlayer(loaded, ui.player, ui.pyear, ui.pcat, ui.pchosen);
   if (!p) { root.innerHTML = `<div class="wrap"><p class="empty">${Object.values(sets).includes(null) ? 'Carregant…' : 'No hem trobat aquest jugador.'}<br><a href="#race">Torna a la classificació</a></p></div>`; return; }
-  root.innerHTML = playerHTML({ ...p, who: { ...p.who, hcp: hcpNow(p.who) } }, loaded, photos);
+  root.innerHTML = playerHTML({ ...p, who: { ...p.who, hcp: hcpNow(p.who) } }, loaded, photos, palmares(p.id));
   bindBack();
   $('#plYear', root).onchange = (e) => { ui.pchosen = e.target.value; render(); };
   $$('[data-pcat]', root).forEach((b) => (b.onclick = () => { ui.pcat = b.dataset.pcat; render(); }));
@@ -149,7 +153,7 @@ function render() {
     <div class="sec-head">
       <div class="kicker light">Ordre de mèrit anual</div>
       <h1>Race to Handicap 1</h1>
-      <p>${ui.year === TRIAL ? 'Temporada de prova, sense premis. La Race comença oficialment el gener del 2027.' : 'Els punts de cada prova se sumen a la classificació general.'}</p>
+      <p>${ui.year === TRIAL ? 'Temporada de prova, sense premis.' : 'Cada prova suma punts al rànquing anual.'}</p>
     </div>
     <label class="year"><span>Temporada</span><select id="raceYear">${['2026', '2027'].map((y) => `<option${y === ui.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
   </div></div>
@@ -232,14 +236,17 @@ const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar l
 const TRIAL = '2026';
 
 function trialHTML() {
-  return `<div class="legend-box trial"><b>El 2026 ha estat una temporada de prova.</b> No té premis ni guanyadors oficials: els punts s'han calculat a final d'any per posar la Race a punt. Els premis comencen amb la temporada 2027 i són al <button type="button" class="lnk" data-rtab="regles">Reglament</button>.</div>
+  return `<div class="legend-box trial"><b>El 2026 ha estat una temporada de prova.</b> No té premis: els punts s'han calculat a final d'any per posar la Race a punt. Els premis comencen amb la temporada 2027 i són al <button type="button" class="lnk" data-rtab="regles">Reglament</button>.</div>
   <div class="wins">${CATS.map((c) => `<section class="panel win"><h2>${c.label}<small>Primers classificats</small></h2><ol>${cur()[c.id].rows.slice().sort(byMerit(c.id)).slice(0, 5).map((p, i) => `<li><span class="win-n">${i + 1}</span><div><a class="win-p" href="${playerLink(p.id)}">${oneName(p)}</a></div><span class="win-s">${fmtInt(p.pts)}</span></li>`).join('')}</ol></section>`).join('')}</div>`;
 }
 
 // Campions per al Quadre d'Honor: el 2026 (acabat, confirmat pel club) i, després, quan el club tanca la temporada ("official" a les dades).
+const closed = (year) => { const s = ok(year); return s && (s.official || year === TRIAL) ? s : null; };
+// Posició final d'un jugador a l'scratch de cada temporada acabada.
+export const raceFinals = (id) => Object.keys(sets).flatMap((y) => { const s = closed(y), r = s && [s.scratch, s.femenina].map((c) => c.rows.find((x) => x.id === id)).find(Boolean); return r ? [{ y: +y, rank: r.rank, tied: r.tied }] : []; });
 export function raceChampions(year) {
-  const s = ok(year);
-  if (!s || !(s.official || year === TRIAL)) return null;
+  const s = closed(year);
+  if (!s) return null;
   const w = seasonWinners(Object.fromEntries(CATS.map((c) => [c.id, s[c.id].rows])));
   return Object.fromEntries(CATS.map((c) => [c.id, w[c.id][0]?.p || null]));
 }
@@ -272,9 +279,10 @@ function renderTable() {
   if (!data.rows.length) { t.innerHTML = `<tbody><tr><td class="empty">La temporada ${ui.year} encara no té resultats. La classificació sortirà aquí després de la primera prova.</td></tr></tbody>`; return; }
   let rows = data.rows;
   if (ui.q) { const words = plain(ui.q).split(/\s+/); rows = rows.filter((r) => { const n = plain(`${r.name} ${r.last2 || ''}`); return words.every((w) => n.includes(w)); }); }
+  const won = titles();
   const shown = ui.all || ui.q ? rows : rows.slice(0, PAGE);
   t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-hcp"><col class="c-pts"><col class="c-pj"></colgroup><thead><tr><th class="pos">POS</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">JUGADOR</th><th class="n">HCP</th><th class="n pts"><abbr title="Race to Handicap 1 points">R2H POINTS</abbr></th><th class="n pj">TORNEJOS JUGATS</th></tr></thead>
-  <tbody>${shown.map((r, i) => rowHTML(r, data, i)).join('')}
+  <tbody>${shown.map((r, i) => rowHTML(r, data, i, won[r.id])).join('')}
   ${!ui.all && !ui.q && rows.length > PAGE ? `<tr class="more"><td colspan="6"><button class="btn" id="raceAll">Mostrar tota la classificació (${rows.length})</button></td></tr>` : ''}
   ${!rows.length ? '<tr><td colspan="6" class="empty">Cap jugador coincideix amb la cerca.</td></tr>' : ''}</tbody>`;
   fitNames(t);
@@ -287,11 +295,11 @@ function renderTable() {
   if (ui.open) drawChart(data.rows.find((r) => r.id === ui.open), data);
 }
 
-function rowHTML(r, data, i) {
+function rowHTML(r, data, i, won) {
   const open = ui.open === r.id;
   return `<tr class="row${i % 2 ? ' alt' : ''}${open ? ' open' : ''}" data-id="${r.id}" tabindex="0" aria-expanded="${open}">
     <td class="pos">${r.tied ? 'T' : ''}${r.rank}</td><td class="mv">${moveHTML(r.move)}</td>
-    <td class="player"><div class="pl">${fullNameHTML({ ...r, name: shortName(r.name) })}</div></td><td class="n muted">${fmtHcp(hcpNow(r))}</td>
+    <td class="player"><div class="pl${won ? ' won' : ''}">${fullNameHTML({ ...r, name: shortName(r.name) })}${titlesHTML(won)}</div></td><td class="n muted">${fmtHcp(hcpNow(r))}</td>
     <td class="n pts">${fmtInt(r.pts)}</td><td class="n pj">${r.pj}</td></tr>
     ${open ? `<tr class="detail"><td colspan="6">${profileHTML(r, data)}</td></tr>` : ''}`;
 }

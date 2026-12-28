@@ -53,7 +53,11 @@ function seasonsHTML(p, sets) {
     + `<tr class="total">${line('Total', '–', sum((x) => x.r.pj), sum((x) => x.r.wins), sum((x) => x.r.seconds), sum((x) => x.r.thirds), sum((x) => x.top), every, sum((x) => x.r.pts))}</tr>`);
 }
 
-export function playerHTML(p, sets, photos) {
+// list: les tres competicions grans, del Quadre d'Honor. Sense quadre (web pública) no surt.
+const palmaresHTML = (list) => (list ? `<section><h2>Palmarès</h2><div class="pals">${list.map((c) => `<article class="pal${c.wins ? ' has' : ''}"><header>${c.cup}<h3>${c.title}</h3>${c.sample ? '<span>Exemple</span>' : ''}</header>
+    <dl><div><dt>Títols</dt><dd>${c.wins}</dd></div><div><dt>Millor actuació</dt><dd>${c.best ? `<span${/^[A-Z][a-z]/.test(c.best.v) ? ' class="rd"' : ''}>${c.best.v === 'MC' ? '<abbr title="Missed cut: no passa el tall">MC</abbr>' : c.best.v}</span><small>${[c.best.note, c.best.y.join(', ')].filter(Boolean).join(' · ')}</small>` : '<i>–</i>'}</dd></div></dl>${c.rest.length ? `<p>${c.rest.map(h).join(' · ')}</p>` : ''}</article>`).join('')}</div></section>` : '');
+
+export function playerHTML(p, sets, photos, palmares) {
   const r = p.row, held = p.table.events.filter((e) => e.played).length;
   const stats = r && [['Posició', posLabel(r.rank, r.tied)], ['R2H points', fmtInt(r.pts)], ['Victòries', r.wins], ['Podis', r.wins + r.seconds + r.thirds], ['Top 10', r.top10], ['Proves jugades', `${r.pj}<small>/${held}</small>`]];
   return `<div class="top ptop"><div class="wrap">
@@ -64,6 +68,7 @@ export function playerHTML(p, sets, photos) {
   <div class="wrap pwrap">
     ${p.cats.length > 1 ? `<div class="seg pcat" role="group" aria-label="Classificació">${p.cats.map((c) => `<button type="button" data-pcat="${c}" aria-pressed="${c === p.cat}">${LABEL[c]}</button>`).join('')}</div>` : ''}
     ${r ? `<dl class="pstats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p class="pnone">Encara no té resultats del ${p.year}.</p>`}
+    ${palmaresHTML(palmares)}
     ${bestHTML(p, sets)}
     ${seasonsHTML(p, sets)}
     ${r ? resultsHTML(`Resultats ${p.year}`, played(r).map((x) => ({ y: p.year, ...x })).sort((a, b) => b.ev.i - a.ev.i)) : ''}

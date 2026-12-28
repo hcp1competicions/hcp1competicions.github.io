@@ -881,6 +881,23 @@ img.av { object-fit: cover; }
 /* Resultats d'una prova: posició més discreta que el nom i els punts */
 :is(#v-race, #modal) .rank.evp td.pos, :is(#v-race, #modal) .rank.evp td.pos * { font-size: 13px; font-weight: 500; }
 @media (max-width: 999px) { :is(#v-race, #modal) .rank.evp td.pos, :is(#v-race, #modal) .rank.evp td.pos * { font-size: 12px; } }
-
-/* Versió pública: capçalera sense menú */
-.hdr .wrap { display: flex; flex-wrap: nowrap; align-items: center; min-height: 64px; height: auto; padding-top: 8px; padding-bottom: 8px; } .hdr-tools, .hdr .ext { display: flex; margin-left: auto; }
+/* Siluetes dels títols guanyats, al costat del nom */
+.tits { display: inline-flex; gap: 7px; margin-left: 18px; vertical-align: -3px; color: #a3aec8; } .tits > span { display: inline-flex; } .sil { height: 16px; width: auto; fill: currentColor; }
+@media (max-width: 600px) { #v-race .race .pl.won { display: grid; grid-template-columns: auto minmax(0, 1fr); } .won .tits { grid-area: 1 / 2; align-self: center; margin-left: 12px; gap: 6px; } #v-race .won .sn, #v-race .won .fn + .ln { grid-area: 2 / 1 / 3 / 3; } .won .sil { height: 14px; } }
+/* Palmarès al perfil: les tres competicions grans */
+.pals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pal { border: 1px solid var(--line-2); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
+.pal header { display: flex; align-items: center; gap: 12px; padding: 11px 18px; background: var(--navy); color: #fff; } .pal .cup { flex: none; width: 28px; height: 36px; } .pal h3 { margin: 0 auto 0 0; font: 700 16px/1.25 var(--display); color: #fff; } .pal header span { font-size: 11.5px; color: #c9d1ea; }
+.pal dl { display: grid; grid-template-columns: 2fr 3fr; margin: 0; padding: 14px 0; } .pal dl > div { padding: 0 18px; } .pal dl > div + div { border-left: 1px solid var(--line-2); }
+.pal dt { font-size: 12.5px; color: var(--ink-2); } .pal dd { margin: 3px 0 0; font: 700 25px/1.2 var(--display); color: var(--ink-3); } .pal dl > div + div dd, .pal.has dd { color: var(--navy); } .pal dd small { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.pal p { margin: 0; padding: 9px 18px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--navy); background: #f9fbfe; }
+@media (max-width: 860px) { .pals { grid-template-columns: minmax(0, 1fr); gap: 10px; } .pal header { padding: 8px 14px; } .pal dl { padding: 10px 0; } .pal dl > div { padding: 0 14px; } .pal dd { font-size: 21px; } }
+.pal dd i { font-style: normal; color: var(--ink-3); }
+.pal dd .rd { font-size: 17px; line-height: 30px; } .pal abbr { text-decoration: none; }
+/* Mòbil en vertical: lloc perquè "T259" no toqui la pujada o baixada */
+@media (max-width: 600px) and (orientation: portrait) {
+  #v-race .rank.race .c-pos { width: 48px; } #v-race .rank.race .c-mv { width: 30px; } #v-race .rank.race .c-pts { width: 78px; } #v-race .rank.race .c-pj { width: 66px; }
+  #v-race .rank.race tr.row td.pos { font-size: 13px; padding-left: 4px; padding-right: 4px; } #v-race .rank.race td.player, #v-race .rank.race th.player { padding-left: 6px; padding-right: 0; }
+  #v-race .rank.race .row .pts, #v-race .rank.race th.pts { padding-left: 6px; padding-right: 0; }
+}
+@media (max-width: 380px) and (orientation: portrait) { #v-race .rank.race .c-pos { width: 44px; } #v-race .rank.race .c-mv { width: 25px; } #v-race .rank.race .c-pts { width: 72px; } #v-race .rank.race .c-pj { width: 58px; } }
