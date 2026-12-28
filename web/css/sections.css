@@ -432,7 +432,7 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .hq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .hq-c { border: 1px solid var(--line-2); border-radius: var(--r-lg); background: #fff; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
 .hq-c header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 18px 20px; background: var(--navy); color: #fff; border-bottom: 3px solid var(--red); }
-.hq-c header .cup { grid-row: 1 / 3; height: 50px; }
+.hq-c header .cup { grid-row: 1 / 3; height: 44px; }
 .hq-c h2 { font: 700 18px/1.25 var(--display); color: #fff; } .hq-c header span { font-size: 12.5px; color: #c9d1ea; }
 .hq-m { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hq-m > div { padding: 22px 6px 24px; text-align: center; min-width: 0; } .hq-m > div + div { border-left: 1px solid var(--line); }
@@ -444,18 +444,16 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .hq dt { flex: none; font-size: 12px; color: var(--ink-2); } .hq dd { margin: 0; text-align: right; min-width: 0; }
 @media (max-width: 999px) { .hq { grid-template-columns: minmax(0, 1fr); } }
 .wall { border-radius: 14px; }
-.wall-in { min-width: 1200px; padding: 0 30px 32px; background: linear-gradient(180deg, #0d2a78 0, var(--navy) 260px); color: #fff; border-radius: 14px; border-top: 5px solid var(--red); }
-.wall-t { position: sticky; left: 30px; width: min(100%, 100vw - 90px); display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; align-items: center; gap: 0 26px; padding: 0 0 26px; text-align: center; }
-.wall-t img { grid-column: 1 / 4; height: 92px; padding: 14px 16px 12px; margin-bottom: 16px; border-radius: 0 0 14px 14px; background: #fff; }
-.wall-t::before, .wall-t::after { content: ''; grid-row: 2; width: 100%; height: 1px; background: rgba(255, 255, 255, .4); } .wall-t::before { grid-column: 1; } .wall-t::after { grid-column: 3; }
-.wall-t b { grid-column: 2; grid-row: 2; font: 700 clamp(27px, 3.4vw, 36px)/1.15 var(--display); white-space: nowrap; } .wall-t small { grid-column: 1 / 4; margin-top: 6px; font-size: 14px; color: #c9d1ea; }
+.wall-in { min-width: 1200px; padding-bottom: 28px; background: var(--navy); color: #fff; border-radius: 14px; overflow: clip; }
+.wall-t { background: #c9d5ef; border-bottom: 3px solid var(--red); } .wall-t div { position: sticky; left: 0; width: min(100%, 100vw - 30px); display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 0 16px; padding: 14px 0; }
+.wall-t img { grid-row: 1 / 3; height: 62px; padding: 4px 6px; border-radius: 7px; background: #fff; } .wall-t b { align-self: end; font: 700 27px/1.15 var(--display); color: var(--navy); white-space: nowrap; } .wall-t small { align-self: start; margin-top: 3px; font-size: 13px; color: #33457c; }
 .wall table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.wall thead th { padding: 14px 8px 22px; text-align: center; color: #fff; } .wall thead th:first-child { width: 84px; }
-.wall thead .cup { display: block; height: 74px; margin: 0 auto 14px; } .wall thead b { font: 700 21px/1.2 var(--display); }
-.wall thead .wall-l th { width: auto; padding: 12px 8px; font-size: 13px; font-weight: 500; color: #c9d5ef; border-bottom: 2px solid #c9d5ef; } .wall thead tr:first-child th:first-child { border-bottom: 2px solid #c9d5ef; }
-.wall tbody th { font: 700 19px/1 var(--display); color: #fff; text-align: left; } .wall tbody tr { border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.wall thead th { padding: 13px 8px; text-align: center; color: #fff; background: #1c3b93; } .wall thead th:first-child { width: 104px; }
+.wall thead span { display: inline-flex; align-items: center; gap: 12px; } .wall thead .cup { height: 42px; } .wall thead b { font: 700 18px/1.2 var(--display); }
+.wall thead .wall-l th { width: auto; padding: 9px 8px; font-size: 12.5px; font-weight: 500; color: #c9d5ef; background: #12297a; }
+.wall tbody th { padding: 0 0 0 28px; font: 700 18px/1 var(--display); color: #fff; text-align: left; } .wall tbody tr { border-bottom: 1px solid rgba(255, 255, 255, .16); }
 .wall td { height: 52px; padding: 0 8px; vertical-align: middle; text-align: center; font-size: 14px; white-space: nowrap; } .wall td .ln { font-weight: 700; }
-.wall td:nth-child(even), .wall-l th:nth-child(odd) { border-left: 1px solid rgba(255, 255, 255, .22); }
+.wall td:nth-child(even), .wall-l th:nth-child(odd), .wall thead th[colspan] { border-left: 1px solid rgba(255, 255, 255, .22); }
 .ln-e { display: block; width: 74%; margin: 12px auto 0; border-bottom: 1px dotted rgba(255, 255, 255, .4); }
 /* Race 2026, temporada de prova */
 .trial { margin-bottom: 16px; font-size: 14px; line-height: 1.55; } .lnk { padding: 0; border: 0; background: none; color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }

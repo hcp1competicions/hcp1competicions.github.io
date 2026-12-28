@@ -1,5 +1,5 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, nameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js';
 import { posLabel } from '../core/points.js';
 import { rulesHTML } from './rules.js';
 import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js';
@@ -188,11 +188,11 @@ function champion(e, cat) {
   return w.sort((a, b) => (cat === 'handicap' ? a.h - b.h : b.h - a.h))[0]?.p;
 }
 
-// Nom i primer cognom; amb la inicial del segon si dues persones es dirien igual ("Albert ANDRES C.").
+// Nom i primer cognom; amb la inicial del segon si dues persones es dirien igual (els dos Albert ANDRES es distingeixen amb JR).
 function oneName(p) {
   const all = Object.values(cur()).flatMap((t) => t.rows);
-  const twin = all.some((x) => x.id !== p.id && x.name === p.name);
-  return `${nameHTML(shortName(p.name))}${twin && p.last2 ? ` <span class="ln">${h(p.last2[0])}.</span>` : ''}`;
+  const twin = !isJr(p) && all.some((x) => x.id !== p.id && x.name === p.name && !isJr(x));
+  return `${oneNameHTML(p)}${twin && p.last2 ? ` <span class="ln">${h(p.last2[0])}.</span>` : ''}`;
 }
 
 // La preposició ("3-4 de gener") s'amaga al mòbil en vertical perquè la data càpiga en una fila.

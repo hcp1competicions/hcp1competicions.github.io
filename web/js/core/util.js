@@ -63,6 +63,10 @@ export function fullNameHTML(p) {
   return `<span class="fn">${h(first)}</span> <span class="sn"><span class="ln">${h(oneSurname(last).replace(/ JR$/, ''))}</span> <span class="ln2">${h(p.last2.toUpperCase())}</span>${last.endsWith(' JR') ? ' <span class="ln">JR</span>' : ''}</span>`;
 }
 
+// Un sol cognom: n'hi ha dos que es diuen Albert ANDRES; el CANAL és "Albert ANDRES JR". Amb els dos cognoms no cal JR.
+export const isJr = (p) => /^Albert ANDRES$/.test(p.name) && p.last2?.toUpperCase() === 'CANAL';
+export const oneNameHTML = (p) => nameHTML(shortName(p.name) + (isJr(p) ? ' JR' : ''));
+
 // Noms compostos: el primer sencer i del segon només la inicial ("Jose Manuel" → "Jose M.").
 export function shortName(full) {
   const { first, last } = splitName(full);
