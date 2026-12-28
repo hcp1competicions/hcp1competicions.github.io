@@ -164,8 +164,7 @@ function render() {
         <label class="search"><span class="sr">Cerca jugador</span>${icon.search}<input id="raceQ" type="search" placeholder="Cerca jugador/a" autocomplete="off" value="${h(ui.q)}"></label>
       </div>
       <table class="rank race" id="raceTable"></table>
-    </div>
-    <div class="legend-box race-note" id="raceNote"></div>` : ui.tab === 'premis' ? winnersHTML() : ui.tab === 'regles' ? `<div class="panel rules-box"><h2>Reglament 2027</h2>${rulesHTML()}</div>` : !evs.length ? `<p class="empty">${cur() ? `El calendari del ${ui.year} es publicarà aviat.` : emptyText()}</p>` : `
+    </div>` : ui.tab === 'premis' ? winnersHTML() : ui.tab === 'regles' ? `<div class="panel rules-box"><h2>Reglament 2027</h2>${rulesHTML()}</div>` : !evs.length ? `<p class="empty">${cur() ? `El calendari del ${ui.year} es publicarà aviat.` : emptyText()}</p>` : `
     <div class="sched">
       <div class="sc-row sc-h" aria-hidden="true"><span>Prova</span><span>Data</span><span>Torneig</span>${CATS.map((c) => `<span>${c.short}</span>`).join('')}<span></span></div>
       <ol id="raceCal">${evs.map((e) => eventRow(e, e === next)).join('')}</ol>
@@ -249,10 +248,9 @@ function fitNames(box) {
 const plain = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function renderTable() {
-  const t = $('#raceTable', root), note = $('#raceNote', root);
+  const t = $('#raceTable', root);
   if (!t) return;
   const data = cur()?.[ui.cat];
-  note.hidden = !data?.rows.length;
   if (!data) { t.innerHTML = `<tbody><tr><td class="empty">${emptyText()}</td></tr></tbody>`; return; }
   if (!data.rows.length) { t.innerHTML = `<tbody><tr><td class="empty">La temporada ${ui.year} encara no té resultats. La classificació sortirà aquí després de la primera prova.</td></tr></tbody>`; return; }
   let rows = data.rows;
@@ -262,7 +260,6 @@ function renderTable() {
   <tbody>${shown.map((r, i) => rowHTML(r, data, i)).join('')}
   ${!ui.all && !ui.q && rows.length > PAGE ? `<tr class="more"><td colspan="6"><button class="btn" id="raceAll">Mostrar tota la classificació (${rows.length})</button></td></tr>` : ''}
   ${!rows.length ? '<tr><td colspan="6" class="empty">Cap jugador coincideix amb la cerca.</td></tr>' : ''}</tbody>`;
-  note.innerHTML = `<b>Pujades i baixades:</b> respecte a la classificació abans de l'última prova, ${h(data.events.findLast((e) => e.played).name)}.`;
   fitNames(t);
   $('#raceAll', root)?.addEventListener('click', () => { ui.all = true; renderTable(); });
   $$('tr.row', t).forEach((tr) => {
