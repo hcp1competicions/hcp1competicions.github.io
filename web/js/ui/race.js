@@ -236,10 +236,10 @@ function trialHTML() {
   <div class="wins">${CATS.map((c) => `<section class="panel win"><h2>${c.label}<small>Primers classificats</small></h2><ol>${cur()[c.id].rows.slice().sort(byMerit(c.id)).slice(0, 5).map((p, i) => `<li><span class="win-n">${i + 1}</span><div><a class="win-p" href="${playerLink(p.id)}">${oneName(p)}</a></div><span class="win-s">${fmtInt(p.pts)}</span></li>`).join('')}</ol></section>`).join('')}</div>`;
 }
 
-// Campions per al Quadre d'Honor: només quan el club tanca la temporada ("official" a les dades).
+// Campions per al Quadre d'Honor: el 2026 (acabat, confirmat pel club) i, després, quan el club tanca la temporada ("official" a les dades).
 export function raceChampions(year) {
   const s = ok(year);
-  if (!s?.official) return null;
+  if (!s || !(s.official || year === TRIAL)) return null;
   const w = seasonWinners(Object.fromEntries(CATS.map((c) => [c.id, s[c.id].rows])));
   return Object.fromEntries(CATS.map((c) => [c.id, w[c.id][0]?.p || null]));
 }

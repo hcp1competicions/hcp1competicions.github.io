@@ -11,7 +11,7 @@ def same(text, name):
     if t:
         b = norm(t[1])
         return bool(b) and b[0] == a[0][0] and a[-1][0] in b[1:]
-    return a[-1] in norm(text) and a[0] in norm(text)
+    return a[-1] in norm(text) and any(w.startswith(a[0][:5]) for w in norm(text))  # només l'inici: a la web hi ha noms habituals (Puri)
 
 def ask(licence, name):
     body = urllib.parse.urlencode({'LOGIN': licence, 'action': 'consultar'}).encode()
