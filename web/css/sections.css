@@ -881,6 +881,9 @@ img.av { object-fit: cover; }
 /* Classificació amb més aire entre jugadors */
 #v-race .rank.race tr.row td { height: 51px; }
 @media (max-width: 600px) { #v-race .rank.race tr.row td { height: 56px; } #v-race .rank.race td.player { line-height: 1.35; } }
+/* Resultats d'una prova: posició més discreta que el nom i els punts */
+:is(#v-race, #modal) .rank.evp td.pos, :is(#v-race, #modal) .rank.evp td.pos * { font-size: 13px; font-weight: 500; }
+@media (max-width: 999px) { :is(#v-race, #modal) .rank.evp td.pos, :is(#v-race, #modal) .rank.evp td.pos * { font-size: 12px; } }
 
 /* Versió pública: capçalera sense menú */
 .hdr .wrap { display: flex; flex-wrap: nowrap; align-items: center; min-height: 64px; height: auto; padding-top: 8px; padding-bottom: 8px; } .hdr-tools, .hdr .ext { display: flex; margin-left: auto; }
