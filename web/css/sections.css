@@ -832,6 +832,13 @@ img.av { object-fit: cover; }
   #v-race .race .row .pts, #v-race .race th.pts { padding-left: 5vw; padding-right: 0; } #v-race .race th { letter-spacing: 0; } #v-race .race td.player { padding-right: 0; }
 }
 @media (max-width: 380px) and (orientation: portrait) { #v-race .race .c-pos { width: 34px; } #v-race .race .c-mv { width: 24px; } #v-race .race .c-pts { width: 74px; } #v-race .race .c-pj { width: 60px; } #v-race .race td.player { padding-right: 0; } }
+/* Calendari: data en blau; al mòbil, títol sencer i guanyadors separats de la categoria */
+.sc-row:not(.sc-h) .sc-d { color: #2b5fc0; font-weight: 600; }
+@media (min-width: 701px) and (max-width: 999px) {
+  .sc-row { grid-template-columns: repeat(3, minmax(0, 1fr)) 92px; }
+  .sc-n { grid-column: 1 / 3; } .sc-d { grid-column: 3; } .sc-b { grid-column: 4; grid-row: 1 / 3; }
+}
+@media (max-width: 700px) { .sc-row .sc-c { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; } .sc-c small { min-width: 84px; white-space: nowrap; } }
 
 /* Versió pública: capçalera sense menú */
 .hdr .wrap { display: flex; flex-wrap: nowrap; align-items: center; min-height: 64px; height: auto; padding-top: 8px; padding-bottom: 8px; } .hdr-tools, .hdr .ext { display: flex; margin-left: auto; }
