@@ -166,3 +166,5 @@ table.rank { width: 100%; border-collapse: collapse; }
 .foot .wrap { display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
 .foot img { height: 48px; }
 .foot b { color: var(--navy); }
+
+.hcp-upd { display: inline-block; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; }
