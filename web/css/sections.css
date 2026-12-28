@@ -876,6 +876,11 @@ img.av { object-fit: cover; }
 /* Vertical: guanyadors un pèl més petits que el títol i data un pèl més gran; el handicap no hi surt mai */
 @media (min-width: 381px) and (max-width: 600px) { .sc-row .sc-c .pl { font-size: 11.5px; } .sc-row:not(.sc-h) .sc-d { font-size: 12px; } }
 @media (max-width: 600px) and (orientation: portrait) { #v-race .race td.muted { font-size: 0; visibility: hidden; } }
+/* El nom del torneig, un pèl més separat de la data (els guanyadors no es mouen) */
+@media (min-width: 1100px) { .sc-row .sc-n, .sc-h span:nth-child(3) { padding-left: 12px; } .sc-row .sc-n { white-space: nowrap; } }
+/* Classificació amb més aire entre jugadors */
+#v-race .rank.race tr.row td { height: 51px; }
+@media (max-width: 600px) { #v-race .rank.race tr.row td { height: 56px; } #v-race .rank.race td.player { line-height: 1.35; } }
 
 /* Versió pública: capçalera sense menú */
 .hdr .wrap { display: flex; flex-wrap: nowrap; align-items: center; min-height: 64px; height: auto; padding-top: 8px; padding-bottom: 8px; } .hdr-tools, .hdr .ext { display: flex; margin-left: auto; }
