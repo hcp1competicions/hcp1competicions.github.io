@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=f70b7392';
-import { posLabel } from '../core/points.js?v=f70b7392';
-import { rulesHTML } from './rules.js?v=f70b7392';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=f70b7392';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=f70b7392';
-import { seasonWinners, byMerit } from '../core/winners.js?v=f70b7392';
-import { signups, onSignups } from './signup.js?v=f70b7392';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=f70b7392';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=b74edac6';
+import { posLabel } from '../core/points.js?v=b74edac6';
+import { rulesHTML } from './rules.js?v=b74edac6';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=b74edac6';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=b74edac6';
+import { seasonWinners, byMerit } from '../core/winners.js?v=b74edac6';
+import { signups, onSignups } from './signup.js?v=b74edac6';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=b74edac6';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -60,8 +60,7 @@ function showJoin(e) {
 let places = {};
 function placesHTML(e) {
   const x = places[e.start] || {}, slots = [['Dissabte', '9:30', x.ds], ['Dissabte', '15:00', x.tarda?.n], ['Diumenge', '9:30', x.dg]].filter(([, , n]) => Number.isInteger(n));
-  // El dia només s'escriu al primer torn; el segon queda alineat a sota.
-  return slots.map(([d, t, n], k) => `<span class="pl-d${slots[k - 1]?.[0] === d ? ' again' : ''}">${d}</span><span class="pl-h">${t}</span><span class="pl-n ${n === 0 ? 'no' : n < 10 ? 'few' : 'yes'}"><b>${n}</b> ${n === 1 ? 'lliure' : 'lliures'}</span>`).join('');
+  return slots.map(([d, t, n]) => `<span class="pl-c ${n === 0 ? 'no' : n < 10 ? 'few' : 'yes'}"><span class="pl-d"><abbr title="${d}">${d.slice(0, 3)}</abbr> ${t}</span><span class="pl-n"><b>${n}</b><span> ${n === 1 ? 'lliure' : 'lliures'}</span></span></span>`).join('');
 }
 function drawPlaces() {
   $$('[data-places]').forEach((b) => (b.innerHTML = placesHTML({ start: b.dataset.places })));
