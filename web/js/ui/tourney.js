@@ -1,9 +1,9 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=2ffc9de3';
-import { DRAFT } from '../core/seasons.js?v=2ffc9de3';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=aa6775ef';
+import { DRAFT } from '../core/seasons.js?v=aa6775ef';
 
-const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['cartell', 'Cartell'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
+const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
 const DAYS = ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'];
 const dayName = (d) => { const x = new Date(`${d}T12:00:00`); return `${DAYS[x.getDay()]} ${x.getDate()}`; };
@@ -100,9 +100,9 @@ function courseTab({ t }) {
   const c = CARDS[t.mides];
   if (!c) return `<div class="ti-box ti-none">${todo()}</div>`;
   const sum = (l) => l.reduce((n, [m]) => n + m, 0), total = sum(c).toLocaleString('de-DE', { useGrouping: 'always' });
-  const row = (cls, label, l, end) => `<tr class="${cls}"><th scope="row">${label}</th>${l.map((x) => `<td>${x}</td>`).join('')}<td class="tot">${end}</td></tr>`;
-  const nine = (from) => { const l = c.slice(from, from + 9); return `<table class="ti-card">${row('k-hole', 'Forat', l.map((_, i) => from + i + 1), 'Total')}${row('k-m', 'Metres', l.map(([m]) => m), sum(l))}${row('k-par', 'Par', l.map(() => 3), 27)}${row('k-hcp', 'HCP', l.map(([, x]) => x), '')}</table>`; };
-  return `<section class="ti-box ti-course"><h2><span>Targeta de joc</span><small>Mides ${t.mides}</small></h2>${nine(0)}${nine(9)}<p class="ti-sum"><span>Total 18 forats</span><span>${total} m</span><span>Par 54</span></p></section>`;
+  const long = Math.max(...c.map(([m]) => m));
+  const nine = (from) => { const l = c.slice(from, from + 9); return `<h2><span>Forats ${from + 1} a ${from + 9}</span><small>${sum(l)} m</small></h2><ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b><span class="ti-len" aria-hidden="true"><span style="width:${Math.round((m / long) * 100)}%"></span></span></li>`).join('')}</ol>`; };
+  return `<section class="ti-box ti-course">${nine(0)}${nine(9)}<p class="ti-sum"><span>18 forats, mides ${t.mides}</span><span>${total} m</span></p></section>`;
 }
 
 export function tourneyHTML(x) {
