@@ -1,0 +1,28 @@
+name: Previsió del temps
+on:
+  schedule: [{ cron: '23 4,10,16 * * *' }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/eines/temps.py', '.github/workflows/temps.yml']
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: temps }
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { canvi: '${{ steps.d.outputs.canvi }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 .github/eines/temps.py
+      - id: d
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/temps.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -m "Actualitza la previsió del temps" && git pull --rebase && git push && echo "canvi=si" >> "$GITHUB_OUTPUT"; fi
+  publica:
+    needs: consulta
+    if: needs.consulta.outputs.canvi == 'si'
+    uses: ./.github/workflows/web.yml
