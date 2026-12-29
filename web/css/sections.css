@@ -1034,3 +1034,6 @@ img.av { object-fit: cover; }
 @media (max-width: 350px) { .sc-join { padding: 0 9px; font-size: 10.5px; } }
 .sched.soon .sc-row .sc-join.sc-b { min-height: 0; padding: 0 13px; line-height: 25px; } .sched.soon .sc-row .sc-st.sc-b { min-height: 0; padding: 0; }
 @media (max-width: 350px) { .sched.soon .sc-row .sc-join.sc-b { padding: 0 9px; } }
+/* Classificació al mòbil: files una mica més juntes (l'ordinador es queda igual) */
+@media (max-width: 1000px) { #v-race .rank.race tr.row td { height: 44px; } }
+@media (max-width: 600px) and (orientation: portrait) { #v-race .rank.race tr.row td { height: 49px; } #v-race .rank.race td.player { line-height: 1.28; } }
