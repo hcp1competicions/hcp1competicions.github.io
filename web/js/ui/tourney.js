@@ -1,9 +1,9 @@
 // Pàgina d'un torneig, pendent o jugat (#prova-<any>-<número>[-<pestanya>]): informació, el camp, inscrits, live, resultats i palmarès (guanyadors de cada any).
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=32604eaa';
-import { backHTML } from './shared.js?v=32604eaa';
-import { resultsHTML } from './event.js?v=32604eaa';
-import { DRAFT } from '../core/seasons.js?v=32604eaa';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=fb84331c';
+import { backHTML } from './shared.js?v=fb84331c';
+import { resultsHTML } from './event.js?v=fb84331c';
+import { DRAFT } from '../core/seasons.js?v=fb84331c';
 
 const TABS = [['info', 'Info<span class="nv">rmació</span>'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['res', 'Resultats'], ['past', 'Palmarès']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';

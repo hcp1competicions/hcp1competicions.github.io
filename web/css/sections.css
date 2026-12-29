@@ -1193,3 +1193,53 @@ img.av { object-fit: cover; }
 @media (min-width: 1100px) { .sched.done .sc-row { grid-template-columns: 34px 132px minmax(0, 1fr) 190px 190px 144px; padding-right: 62px; } }
 @media (min-width: 781px) and (max-width: 1099px) { .sched.done .sc-row { grid-template-columns: 30px minmax(0, 1fr) 292px 116px; padding-right: 48px; } }
 @media (min-width: 601px) and (max-width: 780px) { .sched.done .sc-row { padding-right: 28px; } }
+/* Match Play amb l'estil de la Race: categories com a botons, classificació i partits a tota l'amplada */
+#v-matchplay .subtabs { margin-top: 0; } #v-matchplay .race-panel { margin-bottom: 14px; } #v-matchplay .race-panel .panel-h { justify-content: space-between; }
+.mp-range { font-size: 12.5px; color: #c9d1ea; white-space: nowrap; } .mp-empty.in { border: 0; border-radius: 0; }
+#v-matchplay .rank.mp .c-pos { width: 8%; } .rank.mp .c-pts { width: 9%; } .rank.mp .c-st { width: 6.5%; } .rank.mp .c-dif, .rank.mp col.c-dif { width: 8%; } .rank.mp col.c-rx:last-child { width: 14%; }
+#v-matchplay .rank.mp .row td { height: 48px; } #v-matchplay .rank.mp td.player { font-size: 15px; } #v-matchplay .rank.mp td.n { font-size: 14px; } #v-matchplay .rank.mp td.pts { font-size: 17px; }
+.rank.mp th.rx, .rank.mp .row td.rx { text-align: center; padding-left: 0; } .rank.mp th.rx { font-size: 11px; }
+.stk { display: inline-flex; gap: 5px; } .stk i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1; font-style: normal; }
+.k-V { --k: var(--green-ink); --kb: var(--green-soft); } .k-E { --k: #a86400; --kb: var(--amber-soft); } .k-D { --k: var(--red); --kb: var(--red-soft); }
+.stk i { color: var(--k, var(--ink-3)); background: var(--kb, transparent); } .stk .k-n { font-weight: 500; }
+/* Desplegable d'un jugador: els partits sencers */
+#v-matchplay .rivals { padding: 14px 18px 16px; gap: 0; } #v-matchplay .rv-h { margin-bottom: 8px; }
+#v-matchplay .rv { grid-template-columns: 92px minmax(0, 1fr); gap: 0; padding: 0 14px; border-radius: 0; border-top-width: 0; } #v-matchplay .rv:nth-child(2) { border-top-width: 1px; border-radius: var(--r) var(--r) 0 0; } #v-matchplay .rv:last-child { border-radius: 0 0 var(--r) var(--r); }
+.rv-j small { display: block; font-weight: 500; font-size: 11px; } #v-matchplay .rv .fx { border: 0; background: none; padding: 0; min-height: 46px; grid-template-columns: 52px minmax(0, 1fr) 40px minmax(0, 1fr) 52px; }
+.rv .fx em:not(:empty) { justify-self: start; padding: 4px 8px; border-radius: 6px; color: var(--k); background: var(--kb); font-size: 12.5px; line-height: 1.2; } .rv .fx em:last-child { justify-self: end; }
+/* Partits a tota l'amplada, amb els noms al centre */
+#v-matchplay .mp-cal .fx:not(.admin) { padding-inline: max(18px, calc(50% - 345px)); min-height: 44px; } #v-matchplay .mp-cal .fx.admin { padding-inline: max(6px, calc(50% - 420px)); }
+.mp-rd { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; } .mp-rd > span { font-size: 12.5px; color: var(--ink-2); }
+@media (max-width: 1000px) { #v-matchplay .rank.mp td.player { font-size: 13.5px; } #v-matchplay .rank.mp .row td { height: 44px; } #v-matchplay .rank.mp td.n { font-size: 13px; } #v-matchplay .rank.mp td.pts { font-size: 16px; } #v-matchplay .rank.mp .c-st { width: 5.5%; } #v-matchplay .rank.mp .c-dif { width: 7%; } .stk { gap: 4px; } .stk i { width: 22px; height: 22px; } }
+@media (max-width: 600px) {
+  #v-matchplay .rank.mp col.c-x { width: 0; } #v-matchplay .rank.mp .x { padding: 0; font-size: 0; overflow: hidden; }
+  #v-matchplay .rank.mp .c-pos { width: 48px; } #v-matchplay .rank.mp .c-pts { width: 32px; } #v-matchplay .rank.mp .c-st { width: 22px; } #v-matchplay .rank.mp .c-dif { width: 32px; } #v-matchplay .rank.mp col.c-rx:last-child { width: 72px; }
+  #v-matchplay .rank.mp .row td { height: 46px; } #v-matchplay .rank.mp td.player { font-size: 12.5px; } #v-matchplay .rank.mp td.n { font-size: 12.5px; } #v-matchplay .rank.mp td.pts { font-size: 15px; } .rank.mp th.rx { font-size: 10px; } .rank.mp th.rx, .rank.mp .row td.rx { padding-right: 8px; }
+  .stk { gap: 2px; } .stk i { width: 18px; height: 20px; border-radius: 5px; font-size: 11px; }
+  #v-matchplay .subtabs { flex-wrap: nowrap; justify-content: space-between; } #v-matchplay .race-panel .panel-h { justify-content: center; } #v-matchplay .race-panel .seg { flex: 1 1 100%; } .mp-range { display: none; }
+  .mp-rd .seg { flex: 1 1 100%; } #v-matchplay .rivals { padding: 10px 10px 12px; } #v-matchplay .rv { grid-template-columns: 1fr; padding: 7px 10px 2px; } .rv-j small { display: inline; margin-left: 6px; }
+  #v-matchplay .rv .fx { min-height: 40px; grid-template-columns: 44px minmax(0, 1fr) 20px minmax(0, 1fr) 44px; } .rv .fx em:not(:empty) { padding: 4px 5px; font-size: 11.5px; }
+}
+@media (max-width: 380px) { #v-matchplay .subtabs button { padding-left: 3px; padding-right: 3px; font-size: 12.5px; } #v-matchplay .subtabs .nv { display: none; } #v-matchplay .rank.mp .c-pos { width: 42px; } #v-matchplay .rank.mp td.player { font-size: 11.5px; } }
+@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top { padding: 0; margin-bottom: 12px; } #v-matchplay .top .sec-head { padding: 21px 0 22px; } #v-matchplay .top .kicker { margin-bottom: 7px; font-size: 11px; } #v-matchplay .top .sec-head h1 { font-size: 22px; } #v-matchplay .top .sec-head p { margin-top: 7px; font-size: 13px; line-height: 1.4; } }
+.mp-demo { margin-left: 10px; padding: 2px 8px; border-radius: 20px; background: rgba(255,255,255,.14); font-size: 11px; letter-spacing: 0; text-transform: none; }
+@media (max-width: 350px) { #v-matchplay .subtabs button { font-size: 11.5px; } #v-matchplay .rank.mp .c-pos { width: 38px; } #v-matchplay .rank.mp .row td:first-child, #v-matchplay .rank.mp th:first-child { padding-left: 8px; } #v-matchplay .rank.mp td.player { font-size: 11px; } #v-matchplay .rank.mp .c-dif { width: 28px; } #v-matchplay .rank.mp col.c-rx:last-child { width: 64px; } .stk i { width: 16px; } #v-matchplay .fx-a, #v-matchplay .fx-b { font-size: 11px; } }
+.stk .k-n { font-weight: 500; } .rv-t { display: none; } @media (max-width: 600px) { .rv-t { display: inline; } }
+@media (max-width: 350px) { #v-matchplay .fx:not(.admin) { padding-left: 8px; padding-right: 8px; grid-template-columns: 34px minmax(0, 1fr) 14px minmax(0, 1fr) 34px; } #v-matchplay .rv .fx { padding: 0; } #v-matchplay .fx-a, #v-matchplay .fx-b { font-size: 10.5px; } .fx em { font-size: 11px; } }
+@media (orientation: landscape) and (max-height: 500px) { #v-matchplay .top { padding: 0; margin-bottom: 10px; } #v-matchplay .top .sec-head { padding: 14px 0 15px; } #v-matchplay .top .sec-head h1 { font-size: 25px; } #v-matchplay .top .sec-head p { margin-top: 4px; font-size: 13px; } }
+@media (min-width: 601px) { #v-matchplay .rv .fx { grid-template-columns: 58px minmax(0, 215px) 36px minmax(0, 215px) 58px; justify-content: center; } }
+/* Classificació: eliminats en vermell; ratxa, només la lletra amb color */
+.zb.z-out { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 1px #f0c4c8; } .legend .z-out { background: #e8a0a6; }
+.stk i { background: none; font-size: 14px; } @media (max-width: 1000px) { .stk i { font-size: 13px; } } @media (max-width: 600px) { .stk i { font-size: 12.5px; } }
+.rv-0 { padding: 10px 14px; font-size: 13px; color: var(--ink-2); }
+/* Partits: tres columnes, una per jornada. Cada partit, un jugador sobre l'altre amb el resultat a la dreta */
+#v-matchplay .mp-cal { display: block; } .mp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .mp-col + .mp-col { border-left: 1px solid #c9d2e8; } .mp-rd { display: none; }
+#v-matchplay .mp-cols .fix-j { position: static; height: 38px; }
+#v-matchplay .mp-cols .fx, #v-matchplay .mp-cols .fx:not(.admin) { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-content: center; min-height: 58px; padding: 8px 16px; }
+#v-matchplay .mp-cols .fx-a { grid-area: 1 / 1; text-align: left; } #v-matchplay .mp-cols .fx-b { grid-area: 2 / 1; text-align: left; } .mp-cols .fx em:first-child { grid-area: 1 / 2; } .mp-cols .fx em:last-child { grid-area: 2 / 2; } .mp-cols .fx:not(.admin) .fx-c { display: none; }
+#v-matchplay .mp-cols .fx .fn, #v-matchplay .mp-cols .fx .ln, #v-matchplay .mp-cols .fx .sn { display: inline; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 14px; line-height: 1.35; }
+#v-matchplay .mp-cols .fx.admin { grid-template-columns: minmax(0, 1fr) 78px; padding: 6px 10px; } .mp-cols .fx.admin .fx-c { grid-area: 1 / 2 / 3 / 3; } .mp-cols .fx.admin button:is(.fx-a, .fx-b) { min-height: 32px; }
+@media (max-width: 1000px) { #v-matchplay .mp-cols .fx:not(.admin) { padding: 7px 10px; min-height: 52px; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 12.5px; } .mp-cols .fx em { font-size: 12px; } #v-matchplay .mp-cols .fix-j { padding: 0 10px; } }
+@media (max-width: 760px) { #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 11.5px; } #v-matchplay .mp-cols .fx:not(.admin) { gap: 2px 4px; padding: 7px 8px; } .mp-cols .fx em { font-size: 11px; } }
+@media (max-width: 600px) { .mp-cols { grid-template-columns: 1fr; } .mp-col:not(.on) { display: none; } .mp-rd { display: flex; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 13.5px; } #v-matchplay .mp-cols .fx:not(.admin) { padding: 8px 14px; min-height: 56px; } .mp-cols .fx em { font-size: 13px; } }
+@media (min-width: 601px) and (max-width: 1000px) { .mp-cols:has(.admin) { grid-template-columns: 1fr; } .mp-cols:has(.admin) .mp-col:not(.on) { display: none; } .mp-cal:has(.admin) .mp-rd { display: flex; } }

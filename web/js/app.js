@@ -1,18 +1,20 @@
 // Race to HCP1, versió pública. Les adreces, a race.js.
-import { initRace, showRace, isRaceHash } from './ui/race.js?v=32604eaa';
-import { initHonor, refreshHonor } from './ui/honor.js?v=32604eaa';
-import { hideTip } from './ui/shared.js?v=32604eaa';
+import { initRace, showRace, isRaceHash } from './ui/race.js?v=fb84331c';
+import { initMatchPlay, openMatchPlay } from './ui/matchplay.js?v=fb84331c';
+import { initHonor, refreshHonor } from './ui/honor.js?v=fb84331c';
+import { hideTip } from './ui/shared.js?v=fb84331c';
 
 const el = (v) => document.getElementById('v-' + v);
 function go() {
-  const v = location.hash === '#honor' ? 'honor' : 'race';
+  const v = ['matchplay', 'honor'].find((x) => location.hash === '#' + x) || 'race';
   hideTip();
-  if (v === 'honor') refreshHonor(); else showRace(isRaceHash(location.hash) ? location.hash : '#race');
-  ['race', 'honor'].forEach((x) => el(x).classList.toggle('on', x === v));
+  if (v === 'honor') refreshHonor(); else if (v === 'matchplay') openMatchPlay(); else showRace(isRaceHash(location.hash) ? location.hash : '#race');
+  ['race', 'matchplay', 'honor'].forEach((x) => el(x).classList.toggle('on', x === v));
   document.querySelectorAll('.nav a').forEach((a) => { if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
 }
 initRace(el('race'));
+initMatchPlay(el('matchplay'));
 initHonor(el('honor'));
 window.addEventListener('mp-loaded', refreshHonor);
 window.addEventListener('hashchange', go);
