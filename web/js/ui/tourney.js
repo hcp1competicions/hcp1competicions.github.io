@@ -1,10 +1,11 @@
-// Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, el camp, inscrits, live i palmarès (guanyadors d'altres anys).
+// Pàgina d'un torneig, pendent o jugat (#prova-<any>-<número>[-<pestanya>]): informació, el camp, inscrits, live, resultats i palmarès (guanyadors de cada any).
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=42a85628';
-import { backHTML } from './shared.js?v=42a85628';
-import { DRAFT } from '../core/seasons.js?v=42a85628';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=3f15b359';
+import { backHTML } from './shared.js?v=3f15b359';
+import { resultsHTML } from './event.js?v=3f15b359';
+import { DRAFT } from '../core/seasons.js?v=3f15b359';
 
-const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['past', 'Palmarès']];
+const TABS = [['info', 'Info<span class="nv">rmació</span>'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['res', 'Resultats'], ['past', 'Palmarès']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
 const DAYS = ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'];
 const dayName = (d) => { const x = new Date(`${d}T12:00:00`); return `${DAYS[x.getDay()]} ${x.getDate()}`; };
@@ -47,14 +48,14 @@ const longDates = (a, b) => (!a || a === b ? `${+b.slice(8)} ${deMonth(b)}` : a.
 // Capçalera de tots els requadres, igual a cada pestanya: títol a l'esquerra i, si cal, una dada a la dreta.
 const head = (title, side = '') => `<h2><span>${title}</span>${side ? `<small>${side}</small>` : ''}</h2>`;
 
-function infoTab({ ev, t, weather }) {
+function infoTab({ ev, t, weather, over }) {
   const days = [...new Set([ev.start, ev.date])].filter(Boolean).map((d) => {
     const x = new Date(`${d}T12:00:00`), name = DAYS[x.getDay()], hs = (t.hores || []).find(([k]) => k === name)?.[1];
-    return `<div class="ti-dt"><div class="ti-date"><b>${x.getDate()}</b><span>${MONTHS[x.getMonth()]}</span></div><div><h3>${name}</h3>${hs ? `<p>${hs.map((k) => `<span>${k} h</span>`).join('')}</p>` : '<em>Hores per confirmar</em>'}</div></div>`;
+    return `<div class="ti-dt"><div class="ti-date"><b>${x.getDate()}</b><span>${MONTHS[x.getMonth()]}</span></div><div><h3>${name}</h3>${hs ? `<p>${hs.map((k) => `<span>${k} h</span>`).join('')}</p>` : over ? '' : '<em>Hores per confirmar</em>'}</div></div>`;
   }).join('');
   // Sis caselles iguals: títol i un parell de línies, cada una amb el nom a l'esquerra i la dada al costat.
   const rows = (l) => l.map(([k, v, note]) => `<p><span>${k}</span>${v ? `<span>${v}${note ? ` <small>${note}</small>` : ''}</span>` : ''}</p>`).join('');
-  const tile = (k, label, l) => `<div class="ti-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${l?.length ? rows(l) : '<p><span>Per confirmar</span></p>'}</div></div>`;
+  const tile = (k, label, l) => (over && !l?.length ? '' : `<div class="ti-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${l?.length ? rows(l) : '<p><span>Per confirmar</span></p>'}</div></div>`);
   const text = (l) => l?.map((x) => x.map(h));
   const cards = [
     tile('preu', 'Preu', t.preu && [['Abonats', h(t.preu.abonats)], ['No abonats', h(t.preu.general)]]),
@@ -64,7 +65,7 @@ function infoTab({ ev, t, weather }) {
     tile('aproximacions', 'Aproximacions', t.aproximacions?.length && [['Forats', `<span class="ti-holes">${t.aproximacions.map((n) => `<i>${n}</i>`).join('')}</span>`]]),
     tile('camp', 'Camp', [[`HCP1, 18 forats${CARDS[t.mides] ? `, mides ${t.mides}` : ''}`], [`<a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`]]),
   ].join('');
-  const w = weatherHTML(ev, weather);
+  const w = over ? '' : weatherHTML(ev, weather); // la previsió, només fins que es juga
   return `<div class="ti-grid${w ? '' : ' one'}"><div class="ti-stack"><section class="ti-box">${head('Dies i hores de sortida')}<div class="ti-when">${days || todo()}</div></section>
     <section class="ti-box">${head('El torneig')}<div class="ti-cards">
     ${cards}
@@ -85,8 +86,9 @@ function pastTab({ past }) {
 
 // Inscrits en els tres torns de sempre, un al costat de l'altre; l'hora surt de les hores de sortida del torneig.
 const TURNS = [['Dissabte matí', 'Dissabte', 0], ['Dissabte tarda', 'Dissabte', 1], ['Diumenge matí', 'Diumenge', 0]];
-function fieldTab({ ev, t, hcp }) {
+function fieldTab({ ev, t, hcp, over }) {
   const all = t.inscrits || [];
+  if (over && !all.length) return '<p class="ti-none">D\'aquest torneig no hi ha la llista d\'inscrits.</p>';
   return `<div class="ti-turns">${TURNS.map(([name, day, i]) => {
     const l = all.filter((p) => p.dia === name).sort((a, b) => (hcp(a) ?? 99) - (hcp(b) ?? 99) || a.name.localeCompare(b.name, 'ca')), hour = (t.hores || []).find(([d]) => d === day)?.[1][i], date = day === 'Dissabte' ? ev.start : ev.date;
     return `<section class="ti-box">${head(hour ? `${day} ${hour} h` : name, date && `${+date.slice(8)} ${deMonth(date)}`)}
@@ -113,11 +115,15 @@ function courseTab({ t }) {
 // altes: s'hi deixa un 15 % de marge.
 // scrolling="no" és per a la nitidesa: el Safari pinta a part els iframes que es poden moure i, en ampliar-los, surten borrosos.
 const LV = { x: 8, y: 218, w: 665, slack: 1.15 };
-function liveTab({ ev, t }) {
-  if (!t.live?.length) return '<p class="ti-none">La classificació en directe sortirà aquí quan comenci el torneig.</p>';
-  return `<div class="ti-stack">${t.live.map((l) => `<section class="ti-box">${head(h(l.nom || ev.name), '<i class="lv-dot"></i>En directe')}
-    <p class="ti-count"><span>Resultats provisionals</span><a href="${h(l.web)}" target="_blank" rel="noopener">pitch.cat ↗</a></p>
-    <div class="lv" data-lv="${h(l.url)}" data-alt="${+l.alt}"></div></section>`).join('')}</div>`;
+// Abans de tenir l'enllaç, un missatge; amb l'enllaç, punt vermell i es refresca sola; quan s'acaba (diumenge a les 20 h, o quan ja hi ha
+// els resultats, o amb "acabat": true a tornejos.json) queda la classificació final de la federació, sense punt ni refresc.
+const nowMadrid = () => new Date().toLocaleString('sv', { timeZone: 'Europe/Madrid' }).slice(0, 16);
+const isOver = (ev, t) => ev.played || !!t.acabat || (!!ev.date && nowMadrid() >= `${ev.date} 20:00`);
+function liveTab({ ev, t, over }) {
+  if (!t.live?.length) return `<p class="ti-none">${over ? 'D\'aquest torneig no hi ha classificació en directe.' : 'El live estarà disponible quan comenci el torneig.'}</p>`;
+  return `<div class="ti-stack">${t.live.map((l) => `<section class="ti-box">${head(h(l.nom || ev.name), over ? 'Acabat' : '<i class="lv-dot"></i>En directe')}
+    <p class="ti-count"><span>${over ? 'Classificació final de la federació' : 'Resultats provisionals'}</span><a href="${h(l.web)}" target="_blank" rel="noopener">pitch.cat ↗</a></p>
+    <div class="lv"${over ? '' : ' data-on'} data-lv="${h(l.url)}" data-alt="${+l.alt}"></div></section>`).join('')}</div>`;
 }
 let lvStop = null;
 export function mountLive(root) {
@@ -127,22 +133,29 @@ export function mountLive(root) {
   const draw = (box) => {
     // Amplada sencera al mòbil vertical; ampliada fins a 1,1 en horitzontal i 1,35 a l'ordinador.
     const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.1 : 1.35), H = Math.round(box.dataset.alt * LV.slack);
-    if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació en directe" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
+    if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació de la federació" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
     const d = box.firstChild;
     d.style.cssText = `width:${LV.w * k}px;height:${H * k}px`;
     d.firstChild.style.cssText = `width:${LV.w + 2 * LV.x}px;height:${H + LV.y}px;transform:scale(${k}) translate(${-LV.x}px,${-LV.y}px)`;
   };
   const ro = new ResizeObserver(() => boxes.forEach(draw));
   boxes.forEach((b) => { draw(b); ro.observe(b); });
-  // Es recarrega cada 2 minuts mentre es mira.
-  const id = setInterval(() => { if (!document.hidden) boxes.forEach((b) => { b.querySelector('iframe').src = b.dataset.lv; }); }, 120000);
+  // Es recarrega cada 2 minuts mentre es mira i el torneig no s'ha acabat.
+  const on = boxes.filter((b) => 'on' in b.dataset);
+  const id = on.length && setInterval(() => { if (!document.hidden) on.forEach((b) => { b.querySelector('iframe').src = b.dataset.lv; }); }, 120000);
   lvStop = () => { ro.disconnect(); clearInterval(id); };
 }
 
-export function tourneyHTML(x) {
-  const tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';
+// Resultats oficials (els que compten per a la Race), quan el torneig s'ha jugat. x.results el prepara race.js.
+function resTab({ results }) {
+  if (!results) return '<p class="ti-none">Els resultats oficials estaran disponibles quan s\'acabi el torneig.</p>';
+  return `<section class="ti-box ti-res">${head('Resultats oficials', `${results.res.length} ${{ femenina: 'jugadores', handicap: 'participants' }[results.cat] || 'jugadors'}`)}${resultsHTML(results)}</section>`;
+}
+
+export function tourneyHTML(y) {
+  const x = { ...y, over: isOver(y.ev, y.t) }, tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';
   return `<div class="top"><div class="wrap ti-top">${backHTML('proves', `Calendari ${x.year}`)}<div class="sec-head"><p class="ti-n">${x.ev.i + 1}<sup>a</sup> prova · Race to HCP1</p><h1>${h(x.ev.name)}</h1>${x.ev.date ? `<p class="ti-d">${longDates(x.ev.start, x.ev.date)}</p>` : ''}</div>
     ${x.open ? '<button type="button" class="ti-join" data-tjoin>Inscriure-m\'hi</button>' : ''}</div></div>
-  <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${k === 'live' && x.t.live?.length ? '<i class="lv-dot"></i>' : ''}${l}</button>`).join('')}</div>` : ''}
-    ${{ info: infoTab, camp: courseTab, past: pastTab, field: fieldTab, live: liveTab }[tab](x)}</div>`;
+  <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${k === 'live' && x.t.live?.length && !x.over ? '<i class="lv-dot"></i>' : ''}${l}</button>`).join('')}</div>` : ''}
+    ${{ info: infoTab, camp: courseTab, past: pastTab, field: fieldTab, live: liveTab, res: resTab }[tab](x)}</div>`;
 }

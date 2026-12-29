@@ -1,9 +1,9 @@
 // Perfil d'un jugador: xifres de la temporada, millors resultats, desglossament per temporades i historial.
 // sets: { any: { scratch, femenina, handicap } }, tal com els construeix race.js.
-import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=42a85628';
-import { backHTML } from './shared.js?v=42a85628';
-import { posLabel } from '../core/points.js?v=42a85628';
-import { eventLink } from './event.js?v=42a85628';
+import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=3f15b359';
+import { backHTML } from './shared.js?v=3f15b359';
+import { posLabel } from '../core/points.js?v=3f15b359';
+import { eventLink } from './event.js?v=3f15b359';
 
 const LABEL = { scratch: 'Scratch masculí', femenina: 'Scratch femení', handicap: 'HCP indistint' };
 const BEST = 10; // files de "Millors resultats"
@@ -35,7 +35,7 @@ const score = (r) => `<span class="${parClass(parNum(r.score))}">${h(r.score)}</
 
 // Una fila per prova, amb les mateixes columnes a "Millors resultats" i als de la temporada. list: { y, ev, result }.
 const resultsHTML = (title, list) => table(title, 'results', '<tr><th class="d">DATA</th><th class="t">TORNEIG</th><th class="n">POSICIÓ</th><th class="n">PAR</th><th class="n"><span class="lg">STABLEFORD</span><span class="sm">STB</span></th><th class="n">R2H <span class="lg">POINTS</span></th></tr>'.replace('POSICIÓ', '<span class="lg">POSICIÓ</span><span class="sm">POS</span>'),
-  list.map(({ y, ev, result: r }) => `<tr><td class="d">${when(ev, y)}</td><td class="t"><a href="${eventLink(y, ev.i)}">${h(ev.name)}</a><small>${when(ev, y)}</small></td><td class="n"><b>${posLabel(r.rank, r.tied)}</b></td><td class="n">${score(r)}</td><td class="n">${stableford(r.score)}</td><td class="n"><b>${fmtInt(r.points)}</b></td></tr>`).join(''));
+  list.map(({ y, ev, result: r }) => `<tr><td class="d">${when(ev, y)}</td><td class="t"><a href="${eventLink(y, ev.i, 'res')}">${h(ev.name)}</a><small>${when(ev, y)}</small></td><td class="n"><b>${posLabel(r.rank, r.tied)}</b></td><td class="n">${score(r)}</td><td class="n">${stableford(r.score)}</td><td class="n"><b>${fmtInt(r.points)}</b></td></tr>`).join(''));
 
 // Els millors resultats van pel par; a igual resultat, la millor posició i el més recent.
 function bestHTML(p, sets) {

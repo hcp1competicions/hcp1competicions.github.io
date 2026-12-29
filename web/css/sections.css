@@ -1147,3 +1147,16 @@ img.av { object-fit: cover; }
 @media (min-width: 800px) and (max-width: 1099px) { #v-race .ti-past td { padding: 0 4px; font-size: 12.5px; } #v-race .ti-past td:nth-child(n + 3) { width: 56px; font-size: 13px; } #v-race .ti-past .yr { width: 50px; padding-left: 14px; padding-right: 0; } #v-race .ti-past th { padding-left: 4px; padding-right: 4px; font-size: 11.5px; } #v-race .ti-past th.yr { padding-left: 14px; } }
 @media (max-width: 400px) { #v-race .ti-past td { font-size: 12px; } #v-race .ti-past td:nth-child(n + 3) { width: 46px; } #v-race .ti-past .yr { width: 42px; } }
 @media (max-width: 350px) { #v-race .top .ti-top .sec-head h1 { font-size: 17px; } #v-race .top .ti-top .sec-head .ti-d { font-size: 12px; } }
+/* Pàgina del torneig amb sis pestanyes, i pestanya Resultats amb el mateix requadre que les altres */
+@media (min-width: 601px) { #v-race .ti .subtabs .nv { display: inline; } }
+.ti-seg { padding: 10px 20px; background: #eef2fb; } .ti-seg .seg { background: #fff; } .ti-seg .seg button[aria-pressed=true] { background: var(--navy); color: #fff; }
+#v-race .ti-res .rank.evp th { background: #eef2fb; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); height: 34px; }
+@media (max-width: 600px) { .ti-seg { padding: 9px 14px; } .ti-seg .seg { display: flex; flex-wrap: nowrap; } .ti-seg .seg button { flex: 1 1 auto; padding: 7px 4px; font-size: 11.5px; white-space: nowrap; } }
+/* Jugats, amb les mateixes mides que Pròxims: nom del torneig, data, botó i alçada de fila */
+.sched.done .sc-row:not(.sc-h) .sc-n { font-size: 16px; } .sched.done .sc-row:not(.sc-h) .sc-d { font-size: 13px; } #v-race .sched.done .sc-row .btn.sc-b { text-decoration: none; }
+@media (min-width: 601px) and (max-width: 1099px) { .sched.done .sc-row:not(.sc-h) .sc-n { font-size: 16.5px; } }
+@media (min-width: 1100px) { .sched.done .sc-row:not(.sc-h) { min-height: 66px; } #v-race .sched.done .sc-row .btn.sc-b { font-size: 12.5px; } }
+@media (max-width: 380px) { .ti-seg { padding: 8px 10px; } .ti-seg .seg button { padding: 7px 2px; font-size: 10.5px; } } @media (max-width: 350px) { .ti-seg .seg button { padding: 7px 0; font-size: 9.8px; } }
+/* Resultats al mòbil en vertical: també l'HCP */
+@media (max-width: 600px) { #v-race .ti-res .rank.evp .hc { display: table-cell; width: 13%; padding: 0; font-size: 11px; } #v-race .ti-res .rank.evp th:is(.hc, .player, .pos, .n) { font-size: 10px; } #v-race .ti-res .rank.evp .pos { width: 10%; } #v-race .ti-res .rank.evp .player { width: 41%; font-size: 12px; } #v-race .ti-res .rank.evp td { height: 44px; } }
+@media (max-width: 350px) { #v-race .ti-res .rank.evp td.player { font-size: 11px; } }
