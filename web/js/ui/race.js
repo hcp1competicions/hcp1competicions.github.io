@@ -1,14 +1,14 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=0912c4ab';
-import { posLabel } from '../core/points.js?v=0912c4ab';
-import { YEARS } from '../core/seasons.js?v=0912c4ab';
-import { rulesHTML } from './rules.js?v=0912c4ab';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=0912c4ab';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=0912c4ab';
-import { tourneyHTML } from './tourney.js?v=0912c4ab';
-import { seasonWinners, byMerit } from '../core/winners.js?v=0912c4ab';
-import { signups, onSignups } from './signup.js?v=0912c4ab';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=0912c4ab';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=650f79c9';
+import { posLabel } from '../core/points.js?v=650f79c9';
+import { YEARS } from '../core/seasons.js?v=650f79c9';
+import { rulesHTML } from './rules.js?v=650f79c9';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=650f79c9';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=650f79c9';
+import { tourneyHTML } from './tourney.js?v=650f79c9';
+import { seasonWinners, byMerit } from '../core/winners.js?v=650f79c9';
+import { signups, onSignups } from './signup.js?v=650f79c9';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=650f79c9';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -85,15 +85,21 @@ function showResults(i) {
 }
 
 // Guanyadors del mateix torneig els altres anys, del més recent al més antic.
+// "Nom COGNOM COGNOM": els cognoms, escrits en majúscules, en negreta.
+const typedName = (n) => n.split(' ').map((w) => (w === w.toUpperCase() ? `<span class="ln">${h(w)}</span>` : h(w))).join(' ');
+
 function pastWinners(name) {
-  const keep = ui.year;
-  const out = Object.keys(sets).filter((y) => y < keep && ok(y)).reverse().flatMap((y) => {
+  const keep = ui.year, typed = tourneys.guanyadors?.[name] || {};
+  // Escrits a mà a tornejos.json: "guanyadors": { torneig: { any: [[categoria, "Nom COGNOMS", "-3"]] } }. Manen sobre els que surten sols.
+  const out = Object.entries(typed).map(([year, cats]) => ({ year, cats: cats.map(([c, n, r]) => [c, n && typedName(n), r]) }));
+  // En un torneig no hi ha una categoria única de handicap: dels anys carregats només surten els campions scratch.
+  Object.keys(sets).filter((y) => y < keep && ok(y) && !typed[y]).forEach((y) => {
     ui.year = y;
     const e = cur().scratch.events.find((x) => x.played && x.name === name);
-    return e ? [{ year: y, cats: CATS.map((c) => { const p = champion(e, c.id); return [c.short, p && `<a class="pl" href="${playerLink(p.id)}">${fullNameHTML(p)}</a>`]; }) }] : [];
+    if (e) out.push({ year: y, cats: CATS.filter((c) => c.id !== 'handicap').map((c) => { const p = champion(e, c.id); return [c.short, p && `<a class="pl" href="${playerLink(p.id)}">${fullNameHTML(p)}</a>`, p && realResults(e.i, c.id).find((r) => r.p.id === p.id)?.score]; }) });
   });
   ui.year = keep;
-  return out;
+  return out.sort((a, b) => b.year - a.year);
 }
 
 const nextEvent = (evs) => evs.find((e) => !e.played && (!e.date || e.date >= today()));
