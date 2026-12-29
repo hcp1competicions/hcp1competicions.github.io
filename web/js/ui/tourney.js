@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=d789b30b';
-import { DRAFT } from '../core/seasons.js?v=d789b30b';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=001c3ac5';
+import { DRAFT } from '../core/seasons.js?v=001c3ac5';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -103,8 +103,8 @@ function courseTab({ t }) {
   const c = CARDS[t.mides];
   if (!c) return `<div class="ti-box ti-none">${todo()}</div>`;
   const sum = (l) => l.reduce((n, [m]) => n + m, 0), total = sum(c).toLocaleString('de-DE', { useGrouping: 'always' });
-  const nine = (from) => { const l = c.slice(from, from + 9); return `<section class="ti-box">${head(from ? 'Tornada' : 'Anada', `${sum(l)} m`)}<ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b></li>`).join('')}</ol>${from ? `<p class="ti-sum"><span>18 forats, mides ${t.mides}</span><span>${total} m</span></p>` : ''}</section>`; };
-  return `<div class="ti-stack">${nine(0)}${nine(9)}</div>`;
+  const nine = (from) => { const l = c.slice(from, from + 9); return `<p class="ti-count"><span>${from ? 'Tornada' : 'Anada'}</span><span>${sum(l)} m</span></p><ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b></li>`).join('')}</ol>`; };
+  return `<section class="ti-box ti-course">${head(`Mides ${t.mides}`, `${total} m`)}${nine(0)}${nine(9)}</section>`;
 }
 
 export function tourneyHTML(x) {
