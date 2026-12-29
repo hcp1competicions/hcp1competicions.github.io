@@ -27,7 +27,292 @@
    "general": "25 €",
    "abonats": "21 €"
   },
-  "menjar": "Aperitiu",
+  "menjar": {
+   "que": "Aperitiu",
+   "quan": "En acabar el torneig"
+  },
   "benefic": false
+ },
+ "guanyadors": {
+  "Trofeu de Reis": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Pau ANDRES CANAL",
+     "-2"
+    ],
+    [
+     "Scratch femení",
+     "Alejandra COLODRON MARTINEZ",
+     "+9"
+    ]
+   ]
+  },
+  "Lots de Vermut": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Sergio HERMOSO SANCHEZ",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Angels LARIO CASABAYO",
+     "+15"
+    ]
+   ]
+  },
+  "18 Aproximacions x 18 Forats": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Pau ANDRES CANAL",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Yolanda SANCHEZ MUÑOZ",
+     "+19"
+    ]
+   ]
+  },
+  "Lots d'Embotit": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Isidre RODENAS CASAS",
+     "-1"
+    ],
+    [
+     "Scratch femení",
+     "Puri MONTAÑA DE LACRUZ",
+     "+11"
+    ]
+   ]
+  },
+  "Srixon - Cleveland": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Pablo FOSALBA VELA",
+     "-2"
+    ],
+    [
+     "Scratch femení",
+     "Angels LARIO CASABAYO",
+     "+14"
+    ]
+   ]
+  },
+  "Trofeu Primavera": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Albert ANDRES CANAL",
+     "-6"
+    ],
+    [
+     "Scratch femení",
+     "Laura BELTRAN PEREZ",
+     "+4"
+    ]
+   ]
+  },
+  "Ecco - Bridgestone": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Sergio HERMOSO SANCHEZ",
+     "-2"
+    ],
+    [
+     "Scratch femení",
+     "Rosa Mª IGLESIAS BARTROLI",
+     "+10"
+    ]
+   ]
+  },
+  "Festa Major de la Minerva": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Jose Ramon GALVEZ LEIVA",
+     "-2"
+    ],
+    [
+     "Scratch femení",
+     "Isabel LUQUE CANO",
+     "+11"
+    ]
+   ]
+  },
+  "Titleist - Footjoy": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Eduard SANCHEZ BOU",
+     "-5"
+    ],
+    [
+     "Scratch femení",
+     "Puri MONTAÑA DE LACRUZ",
+     "+10"
+    ]
+   ]
+  },
+  "Trofeu d'Estiu": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Pau ANDRES CANAL",
+     "-5"
+    ],
+    [
+     "Scratch femení",
+     "Angels LARIO CASABAYO",
+     "+5"
+    ]
+   ]
+  },
+  "Vals de Botiga": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Albert ANDRES CANAL",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Puri MONTAÑA DE LACRUZ",
+     "+4"
+    ]
+   ]
+  },
+  "CicaPitch": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Raul CARRILLO SEGURA",
+     "-2"
+    ],
+    [
+     "Scratch femení",
+     "Puri MONTAÑA DE LACRUZ",
+     "+3"
+    ]
+   ]
+  },
+  "Trofeu dels Pernils": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "David ROJO RIUS",
+     "-5"
+    ],
+    [
+     "Scratch femení",
+     "Isabel LUQUE CANO",
+     "+4"
+    ]
+   ]
+  },
+  "Oktober Fest": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Ignasi FARRES FALCO",
+     "+1"
+    ],
+    [
+     "Scratch femení",
+     "Puri MONTAÑA DE LACRUZ",
+     "+3"
+    ]
+   ]
+  },
+  "Mulligan Fortux": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Albert ANDRES CANAL",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Rosa Mª IGLESIAS BARTROLI",
+     "+2"
+    ]
+   ]
+  },
+  "Trofeu de Tardor": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Dilan Mateu MERCADER QUIMBITA",
+     "-3"
+    ],
+    [
+     "Scratch femení",
+     "Puri MONTAÑA DE LACRUZ",
+     "+3"
+    ]
+   ]
+  },
+  "Trofeu d'Hivern": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Luis GARCIA CARPINTERO",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Rosa Mari OTERO RUIBAL",
+     "+8"
+    ]
+   ]
+  },
+  "Lluita contra Càncer": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Ignasi FARRES FALCO",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Marta CUCURULL SOLE",
+     "+1"
+    ]
+   ]
+  },
+  "Xocolates Torras": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Pau ANDRES CANAL",
+     "-5"
+    ],
+    [
+     "Scratch femení",
+     "Montse MURCIA GARRIGO",
+     "+6"
+    ]
+   ]
+  },
+  "Sant Esteve": {
+   "2026": [
+    [
+     "Scratch masculí",
+     "Albert ANDRES CANAL",
+     "-4"
+    ],
+    [
+     "Scratch femení",
+     "Anna SANCHEZ CANAL",
+     "+2"
+    ]
+   ]
+  }
  }
 }

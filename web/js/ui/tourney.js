@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=650f79c9';
-import { DRAFT } from '../core/seasons.js?v=650f79c9';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=efcda220';
+import { DRAFT } from '../core/seasons.js?v=efcda220';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['past', 'Guanyadors anteriors'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -44,16 +44,16 @@ function infoTab({ ev, t, weather }) {
     const x = new Date(`${d}T12:00:00`), name = DAYS[x.getDay()], hs = (t.hores || []).find(([k]) => k === name)?.[1];
     return `<div class="ti-dt"><div class="ti-date"><b>${x.getDate()}</b><span>${MONTHS[x.getMonth()]}</span></div><div><h3>${name}</h3>${hs ? `<p>${hs.map((k) => `<span>${k} h</span>`).join('')}</p>` : '<em>Hores per confirmar</em>'}</div></div>`;
   }).join('');
-  const tile = (k, label, v, wide) => (v || DRAFT ? `<div class="ti-c${wide ? ' wide' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${v || todo()}</div></div>` : '');
+  const tile = (k, label, v) => (v || DRAFT ? `<div class="ti-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${v || todo()}</div></div>` : '');
   const w = weatherHTML(ev, weather);
-  return `<div class="ti-grid${w ? '' : ' one'}"><section class="ti-main"><h2>Dies i hores de sortida</h2><div class="ti-when">${days || todo()}</div>
+  return `<div class="ti-grid${w ? '' : ' one'}"><section class="ti-box"><h2>Dies i hores de sortida</h2><div class="ti-when">${days || todo()}</div>
     <h2>El torneig</h2><div class="ti-cards">
-    ${tile('preu', 'Preu', t.preu && `<div class="ti-price"><p><b>${h(t.preu.general)}</b></p>${t.preu.abonats ? `<p><b>${h(t.preu.abonats)}</b> abonats</p>` : ''}</div>`)}
-    ${tile('menjar', 'Per menjar', t.menjar && `<p>${h(t.menjar)}</p>`)}
+    ${tile('preu', 'Preu', t.preu && `<div class="ti-price">${t.preu.abonats ? `<p><span>Abonats</span><b>${h(t.preu.abonats)}</b></p><p><span>No abonats</span><b>${h(t.preu.general)}</b></p>` : `<p><b>${h(t.preu.general)}</b></p>`}</div>`)}
+    ${tile('menjar', t.menjar ? h(t.menjar.que) : 'Aperitiu o esmorzar', t.menjar && `<p>${h(t.menjar.quan)}</p>`)}
     ${tile('premis', 'Premis', t.benefic === true ? '<p>Torneig benèfic, sense entrega de premis</p>' : t.benefic === false ? '<p>Entrega de premis i sorteig</p>' : '')}
-    ${tile('aproximacions', 'Aproximacions', t.aproximacions?.length && `<p class="ti-holes">Forats ${t.aproximacions.map((n) => `<span>${n}</span>`).join('')}</p>`)}
-    ${tile('modalitats', 'Modalitats', t.modalitats && `<p>${h(t.modalitats)}</p><small>Per a la Race to Handicap 1 compten els resultats individuals.</small>`, 1)}
-    ${tile('camp', 'Camp', `<p>Escola de Golf HCP1, 18 forats</p><small>Carretera de Cornellà a Fogars de Tordera, km 7, Sant Vicenç de Montalt</small> <a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`, 1)}
+    ${tile('aproximacions', 'Aproximacions', t.aproximacions?.length && `<p>Forats ${t.aproximacions.length > 1 ? `${t.aproximacions.slice(0, -1).join(', ')} i ${t.aproximacions.at(-1)}` : t.aproximacions[0]}</p>`)}
+    ${tile('modalitats', 'Modalitats', t.modalitats && `<p>${h(t.modalitats)}</p><small>Per a la Race to Handicap 1 compten els resultats individuals.</small>`)}
+    ${tile('camp', 'Camp', `<p>Escola de Golf HCP1, 18 forats</p><small>Carretera de Cornellà a Fogars de Tordera, km 7, Sant Vicenç de Montalt</small> <a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`)}
     </div></section>${w}</div>`;
 }
 
@@ -62,16 +62,16 @@ const posterTab = ({ ev, t }) => (t.cartell ? `<img class="ti-poster" src="${h(t
 // past: [{ year, cats: [[categoria, nom en HTML, resultat ("-3", "E", "+2")]] }], del més recent al més antic. L'últim any és qui defensa el títol.
 // Resultat en vermell sota par, verd al par i blau sobre par, amb els punts stableford al costat.
 const score = (r) => { const n = r == null || r === '' ? NaN : parNum(r); return Number.isNaN(n) ? '' : `<p class="ti-r"><b class="${parClass(n)}">${toPar(n)}</b> <span>${stableford(r)} punts stableford</span></p>`; };
-const pastTab = ({ past }) => (past.length ? `<div class="ti-past">${past.map((x, i) => `<section><header><h2>${x.year}</h2>${i ? '' : '<span>Defensen el títol</span>'}</header><dl>${x.cats.map(([l, n, r]) => `<div><dt>${h(l)}</dt><dd>${n || '–'}${score(r)}</dd></div>`).join('')}</dl></section>`).join('')}</div>` : '<p class="ti-none">Els guanyadors dels altres anys sortiran aquí.</p>');
+const pastTab = ({ past }) => (past.length ? `<div class="ti-past">${past.map((x, i) => `<section class="ti-box"><header><h2>${x.year}</h2>${i ? '' : '<span>Defensen el títol</span>'}</header><dl>${x.cats.map(([l, n, r]) => `<div><dt>${h(l)}</dt><dd>${n || '–'}${score(r)}</dd></div>`).join('')}</dl></section>`).join('')}</div>` : '<p class="ti-none">Els guanyadors dels altres anys sortiran aquí.</p>');
 
 const fieldTab = ({ t, hcp }) => (t.inscrits?.length ? `<p class="ti-count"><b>${t.inscrits.length}</b> ${t.inscrits.length === 1 ? 'inscrit' : 'inscrits'} a la modalitat individual</p>
-  <ol class="ti-field">${t.inscrits.slice().sort((a, b) => a.name.localeCompare(b.name, 'ca')).map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : '<p class="ti-none">La llista d\'inscrits a la modalitat individual sortirà aquí.</p>');
+  <ol class="ti-box ti-field">${t.inscrits.slice().sort((a, b) => a.name.localeCompare(b.name, 'ca')).map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : '<p class="ti-none">La llista d\'inscrits a la modalitat individual sortirà aquí.</p>');
 
 export function tourneyHTML(x) {
   const tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';
   return `<div class="crumb"><div class="wrap"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a></div></div>
   <div class="top"><div class="wrap ti-top"><div class="sec-head"><h1>${h(x.ev.name)}</h1><p>${x.ev.i + 1}<sup>a</sup> prova${x.ev.date ? ` · ${fmtWeekend(x.ev.start, x.ev.date)} de ${x.ev.date.slice(0, 4)}` : ''}</p></div>
     ${x.open ? '<button type="button" class="ti-join" data-tjoin>Inscriure-m\'hi</button>' : ''}</div></div>
-  <div class="ti-bg"><div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>` : ''}
-    ${{ info: infoTab, cartell: posterTab, past: pastTab, field: fieldTab }[tab](x)}</div></div>`;
+  <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>` : ''}
+    ${{ info: infoTab, cartell: posterTab, past: pastTab, field: fieldTab }[tab](x)}</div>`;
 }

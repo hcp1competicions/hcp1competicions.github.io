@@ -1,14 +1,14 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=650f79c9';
-import { posLabel } from '../core/points.js?v=650f79c9';
-import { YEARS } from '../core/seasons.js?v=650f79c9';
-import { rulesHTML } from './rules.js?v=650f79c9';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=650f79c9';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=650f79c9';
-import { tourneyHTML } from './tourney.js?v=650f79c9';
-import { seasonWinners, byMerit } from '../core/winners.js?v=650f79c9';
-import { signups, onSignups } from './signup.js?v=650f79c9';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=650f79c9';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=efcda220';
+import { posLabel } from '../core/points.js?v=efcda220';
+import { YEARS } from '../core/seasons.js?v=efcda220';
+import { rulesHTML } from './rules.js?v=efcda220';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=efcda220';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=efcda220';
+import { tourneyHTML } from './tourney.js?v=efcda220';
+import { seasonWinners, byMerit } from '../core/winners.js?v=efcda220';
+import { signups, onSignups } from './signup.js?v=efcda220';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=efcda220';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -86,7 +86,7 @@ function showResults(i) {
 
 // Guanyadors del mateix torneig els altres anys, del més recent al més antic.
 // "Nom COGNOM COGNOM": els cognoms, escrits en majúscules, en negreta.
-const typedName = (n) => n.split(' ').map((w) => (w === w.toUpperCase() ? `<span class="ln">${h(w)}</span>` : h(w))).join(' ');
+const typedName = (n) => n.split(' ').map((w) => (/^[A-ZÀ-Ý·'-]{2,}$/.test(w) ? `<span class="ln">${h(w)}</span>` : h(w))).join(' ');
 
 function pastWinners(name) {
   const keep = ui.year, typed = tourneys.guanyadors?.[name] || {};
