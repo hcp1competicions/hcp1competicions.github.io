@@ -1,6 +1,15 @@
 {
  "tots": {
-  "modalitats": "Individual i per parelles",
+  "modalitats": [
+   [
+    "Individual",
+    "puntua a la Race"
+   ],
+   [
+    "Per parelles",
+    "no puntua"
+   ]
+  ],
   "aproximacions": [
    1,
    9,
@@ -37,11 +46,10 @@
    "general": "25 €",
    "abonats": "21 €"
   },
-  "menjar": {
-   "que": "Aperitiu",
-   "quan": "En acabar el torneig"
-  },
-  "benefic": false
+  "acabar": [
+   "Sorteig de premis",
+   "Aperitiu"
+  ]
  },
  "guanyadors": {
   "Trofeu de Reis": {

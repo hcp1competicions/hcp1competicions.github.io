@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=46378563';
-import { DRAFT } from '../core/seasons.js?v=46378563';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=b9307fb8';
+import { DRAFT } from '../core/seasons.js?v=b9307fb8';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['past', 'Guanyadors anteriors'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -44,20 +44,22 @@ function infoTab({ ev, t, weather }) {
     const x = new Date(`${d}T12:00:00`), name = DAYS[x.getDay()], hs = (t.hores || []).find(([k]) => k === name)?.[1];
     return `<div class="ti-dt"><div class="ti-date"><b>${x.getDate()}</b><span>${MONTHS[x.getMonth()]}</span></div><div><h3>${name}</h3>${hs ? `<p>${hs.map((k) => `<span>${k} h</span>`).join('')}</p>` : '<em>Hores per confirmar</em>'}</div></div>`;
   }).join('');
-  const tiles = [];
-  const tile = (k, label, v, wide) => { if (v || DRAFT) tiles.push([wide, `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${v || todo()}</div>`]); };
-  // De dues en dues; una dada que quedaria sola a la fila l'ocupa tota.
-  const cards = () => { let col = 0; return tiles.map(([wide, html], i) => { const full = wide || (!col && (!tiles[i + 1] || tiles[i + 1][0])); col = full ? 0 : 1 - col; return `<div class="ti-c${full ? ' wide' : ''}">${html}</div>`; }).join(''); };
+  // Sis caselles iguals: títol i un parell de línies, cada una amb el nom a l'esquerra i la dada al costat.
+  const rows = (l) => l.map(([k, v]) => `<p><span>${k}</span>${v ? `<b>${v}</b>` : ''}</p>`).join('');
+  const tile = (k, label, l) => `<div class="ti-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${l?.length ? rows(l) : '<p><span>Per confirmar</span></p>'}</div></div>`;
+  const text = (l) => l?.map((x) => x.map(h));
+  const cards = [
+    tile('preu', 'Preu', t.preu && [['Abonats', h(t.preu.abonats)], ['No abonats', h(t.preu.general)]]),
+    tile('modalitats', 'Modalitats', text(t.modalitats)),
+    tile('premis', 'Categories', text(t.categories)),
+    tile('menjar', 'En acabar el torneig', t.acabar?.map((x) => [h(x)])),
+    tile('aproximacions', 'Aproximacions', t.aproximacions?.length && [['Forats', `<span class="ti-holes">${t.aproximacions.map((n) => `<i>${n}</i>`).join('')}</span>`]]),
+    tile('camp', 'Camp', [['Escola de Golf HCP1, 18 forats'], [`<a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`]]),
+  ].join('');
   const w = weatherHTML(ev, weather);
-  tile('preu', 'Preu', t.preu && `<div class="ti-price">${t.preu.abonats ? `<p><span>Abonats</span><b>${h(t.preu.abonats)}</b></p><p><span>No abonats</span><b>${h(t.preu.general)}</b></p>` : `<p><b>${h(t.preu.general)}</b></p>`}</div>`);
-  tile('premis', t.benefic == null ? 'Categories' : 'Premis', `${t.benefic === true ? '<p>Torneig benèfic, sense entrega de premis</p>' : t.benefic === false ? '<p>Entrega de premis i sorteig</p>' : ''}${(t.categories || []).map(([k, v]) => `<p class="ti-cat"><b>${h(k)}:</b> ${h(v)}</p>`).join('')}`);
-  tile('modalitats', 'Modalitats', t.modalitats && `<p>${h(t.modalitats)}</p><small>Per a la Race to Handicap 1 compten els resultats individuals.</small>`, 1);
-  tile('aproximacions', 'Aproximacions', t.aproximacions?.length && `<p class="ti-holes">Forats ${t.aproximacions.map((n) => `<span>${n}</span>`).join(' ')}</p>`);
-  tile('menjar', t.menjar ? h(t.menjar.que) : 'Aperitiu o esmorzar', t.menjar && `<p>${h(t.menjar.quan)}</p>`);
-  tile('camp', 'Camp', `<p>Escola de Golf HCP1, 18 forats</p><small>Carretera de Cornellà a Fogars de Tordera, km 7, Sant Vicenç de Montalt</small> <a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`, 1);
   return `<div class="ti-grid${w ? '' : ' one'}"><section class="ti-box"><h2>Dies i hores de sortida</h2><div class="ti-when">${days || todo()}</div>
     <h2>El torneig</h2><div class="ti-cards">
-    ${cards()}
+    ${cards}
     </div></section>${w}</div>`;
 }
 
@@ -74,8 +76,16 @@ function pastTab({ past }) {
   }).join('')}</tbody></table>`).join('')}</div>`;
 }
 
-const fieldTab = ({ t, hcp }) => (t.inscrits?.length ? `<p class="ti-count"><b>${t.inscrits.length}</b> ${t.inscrits.length === 1 ? 'inscrit' : 'inscrits'} a la modalitat individual</p>
-  <ol class="ti-box ti-field">${t.inscrits.slice().sort((a, b) => a.name.localeCompare(b.name, 'ca')).map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : '<p class="ti-none">La llista d\'inscrits a la modalitat individual sortirà aquí.</p>');
+// Inscrits separats pel dia i l'hora en què juguen ("Dissabte 9:30"); si encara no se sap, a "Dia per confirmar".
+function fieldTab({ ev, t, hcp }) {
+  if (!t.inscrits?.length) return '<p class="ti-none">La llista d\'inscrits a la modalitat individual sortirà aquí.</p>';
+  const order = (d) => (d ? (/^diu/i.test(d) ? 1e4 : 0) + (+(d.match(/(\d+):/) || [])[1] || 0) : 1e5), num = { Dissabte: ev.start, Diumenge: ev.date };
+  const label = (d) => { const [, day, hour] = d.match(/^(\S+)\s*(.*)$/); return `${day}${num[day] ? ` ${+num[day].slice(8)}` : ''}${hour ? ` · ${hour} h` : ''}`; };
+  return [...new Set(t.inscrits.map((p) => p.dia || ''))].sort((a, b) => order(a) - order(b)).map((d) => {
+    const l = t.inscrits.filter((p) => (p.dia || '') === d).sort((a, b) => a.name.localeCompare(b.name, 'ca'));
+    return `<section class="ti-box ti-turn"><h2>${d ? h(label(d)) : 'Dia per confirmar'}<span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}</span></h2><ol class="ti-field">${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol></section>`;
+  }).join('');
+}
 
 export function tourneyHTML(x) {
   const tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';

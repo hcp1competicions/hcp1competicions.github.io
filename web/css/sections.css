@@ -1092,3 +1092,8 @@ img.av { object-fit: cover; }
 @media (max-width: 799px) { .ti-past { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .ti-past th { padding: 0 4px; font-size: 11.5px; line-height: 33px; } .ti-past th:first-child, .ti-past .yr { padding-left: 14px; } .ti-past td { height: 42px; padding: 4px; font-size: 13px; line-height: 1.3; } .ti-past td:nth-child(n + 3) { width: 62px; } .ti-past .yr { width: 52px; font-size: 12.5px; } }
 @media (max-width: 600px) { .ti-past td { font-size: 12.5px; } .ti-past td:nth-child(n + 3) { width: 52px; font-size: 13px; } .ti-past th { padding: 0 2px; font-size: 11px; } .ti-past th:first-child { font-size: 13px; } .ti-past .yr { width: 48px; padding-right: 0; } }
+/* Sis caselles iguals i inscrits per dia */
+#v-race .ti-cards { grid-auto-rows: 1fr; } .ti-c .ti-go { margin: 0; } .ti-c p { display: flex; align-items: center; gap: 10px; min-height: 24px; } .ti-c p > span:first-child { flex: 0 0 auto; min-width: 84px; } .ti-c p > b { color: var(--navy); font-weight: 700; line-height: 1.3; } .ti-c .ti-holes { display: flex; gap: 6px; } .ti-holes i { min-width: 24px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-style: normal; line-height: 24px; text-align: center; } .ti-c .ti-holes { min-width: 0; background: none; }
+.ti-turn > h2 { display: flex; justify-content: space-between; font-size: 13.5px; } .ti-turn > h2 span { font-size: 12px; font-weight: 600; } .ti .ti-turn + .ti-turn { margin-top: 14px; } .ti-turn .ti-field { box-shadow: none; }
+@media (max-width: 600px) { #v-race .ti-cards { grid-auto-rows: auto; } }
+.ti-c p { align-items: baseline; }
