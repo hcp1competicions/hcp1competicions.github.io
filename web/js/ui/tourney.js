@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=846f4c17';
-import { DRAFT } from '../core/seasons.js?v=846f4c17';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=d789b30b';
+import { DRAFT } from '../core/seasons.js?v=d789b30b';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -17,7 +17,7 @@ const DRAW = { sun: RAYS(16, 16, 6.5), part: RAYS(12, 12, 4.5) + CLOUD, cloud: C
 const WIND = ['del nord', 'del nord-est', 'de l\'est', 'del sud-est', 'del sud', 'del sud-oest', 'de l\'oest', 'del nord-oest'];
 
 function weatherHTML(ev, w) {
-  const card = (body) => `<aside class="ti-w"><h2>Previsió del temps</h2>${body}</aside>`;
+  const card = (body) => `<aside class="ti-w">${head('Previsió del temps')}${body}</aside>`;
   if (!w?.dies) return DRAFT ? card('<p>La previsió només surt a la web pública.</p>') : '';
   const days = [...new Set([ev.start, ev.date])].filter((d) => w.dies[d]).map((d) => [d, w.dies[d]]);
   if (!days.length) return card('<p>Sortirà aquí una setmana abans del torneig.</p>');
@@ -43,6 +43,9 @@ const deMonth = (d) => { const m = MONTHS[d.slice(5, 7) - 1]; return /^[ao]/.tes
 // "2 i 3 de gener de 2027", o el format curt si el cap de setmana canvia de mes.
 const longDates = (a, b) => (!a || a === b ? `${+b.slice(8)} ${deMonth(b)}` : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} i ${+b.slice(8)} ${deMonth(b)}` : fmtWeekend(a, b)) + ` de ${b.slice(0, 4)}`;
 
+// Capçalera de tots els requadres, igual a cada pestanya: títol a l'esquerra i, si cal, una dada a la dreta.
+const head = (title, side = '') => `<h2><span>${title}</span>${side ? `<small>${side}</small>` : ''}</h2>`;
+
 function infoTab({ ev, t, weather }) {
   const days = [...new Set([ev.start, ev.date])].filter(Boolean).map((d) => {
     const x = new Date(`${d}T12:00:00`), name = DAYS[x.getDay()], hs = (t.hores || []).find(([k]) => k === name)?.[1];
@@ -61,10 +64,10 @@ function infoTab({ ev, t, weather }) {
     tile('camp', 'Camp', [[`HCP1, 18 forats${CARDS[t.mides] ? `, mides ${t.mides}` : ''}`], [`<a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`]]),
   ].join('');
   const w = weatherHTML(ev, weather);
-  return `<div class="ti-grid${w ? '' : ' one'}"><section class="ti-box"><h2>Dies i hores de sortida</h2><div class="ti-when">${days || todo()}</div>
-    <h2>El torneig</h2><div class="ti-cards">
+  return `<div class="ti-grid${w ? '' : ' one'}"><div class="ti-stack"><section class="ti-box">${head('Dies i hores de sortida')}<div class="ti-when">${days || todo()}</div></section>
+    <section class="ti-box">${head('El torneig')}<div class="ti-cards">
     ${cards}
-    </div></section>${w}</div>`;
+    </div></section></div>${w}</div>`;
 }
 
 const posterTab = ({ ev, t }) => (t.cartell ? `<img class="ti-poster" src="${h(t.cartell)}" alt="Cartell del ${h(ev.name)}">` : `<p class="ti-none">El cartell sortirà aquí quan estigui fet.</p>`);
@@ -74,20 +77,20 @@ const posterTab = ({ ev, t }) => (t.cartell ? `<img class="ti-poster" src="${h(t
 function pastTab({ past }) {
   if (!past.length) return '<p class="ti-none">Els guanyadors dels altres anys sortiran aquí.</p>';
   const years = past.slice().reverse(), cats = [...new Set(past.flatMap((x) => x.cats.map(([c]) => c)))];
-  return `<div class="ti-past">${cats.map((c) => `<table class="ti-box"><thead><tr><th colspan="2" scope="colgroup">${h(c)}</th><th scope="col">Resultat</th><th scope="col">Punts</th></tr></thead><tbody>${years.map((x) => {
+  return `<div class="ti-past">${cats.map((c) => `<section class="ti-box">${head(h(c))}<table><thead><tr><th scope="col" class="yr">Any</th><th scope="col">Guanyador${/femen/i.test(c) ? 'a' : ''}</th><th scope="col">Resultat</th><th scope="col">Punts</th></tr></thead><tbody>${years.map((x) => {
     const [, name, r] = x.cats.find(([k]) => k === c) || [], n = r ? parNum(r) : NaN, ok = !Number.isNaN(n);
     return name ? `<tr><td class="yr">${x.year}</td><td>${name}</td><td class="${ok ? parClass(n) : ''}">${ok ? toPar(n) : '–'}</td><td>${ok ? stableford(r) : '–'}</td></tr>` : '';
-  }).join('')}</tbody></table>`).join('')}</div>`;
+  }).join('')}</tbody></table></section>`).join('')}</div>`;
 }
 
 // Inscrits en els tres torns de sempre, un al costat de l'altre; l'hora surt de les hores de sortida del torneig.
 const TURNS = [['Dissabte matí', 'Dissabte', 0], ['Dissabte tarda', 'Dissabte', 1], ['Diumenge matí', 'Diumenge', 0]];
 function fieldTab({ ev, t, hcp }) {
   const all = t.inscrits || [];
-  return `${t.prova ? '<p class="ti-test">Llista de prova</p>' : ''}<div class="ti-turns">${TURNS.map(([name, day, i]) => {
+  return `<div class="ti-turns">${TURNS.map(([name, day, i]) => {
     const l = all.filter((p) => p.dia === name).sort((a, b) => (hcp(a) ?? 99) - (hcp(b) ?? 99) || a.name.localeCompare(b.name, 'ca')), hour = (t.hores || []).find(([d]) => d === day)?.[1][i], date = day === 'Dissabte' ? ev.start : ev.date;
-    return `<section class="ti-box"><h2><span>${hour ? `${day} <i>${hour} h</i>` : name}</span><small>${date ? `${+date.slice(8)} ${deMonth(date)}` : ''}</small></h2>
-      <p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}</span>${l.length ? '<span>HCP</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : ''}</section>`;
+    return `<section class="ti-box">${head(hour ? `${day} ${hour} h` : name, date && `${+date.slice(8)} ${deMonth(date)}`)}
+      <p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}${t.prova && l.length ? ' de prova' : ''}</span>${l.length ? '<span>HCP</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : ''}</section>`;
   }).join('')}</div>`;
 }
 
@@ -100,8 +103,8 @@ function courseTab({ t }) {
   const c = CARDS[t.mides];
   if (!c) return `<div class="ti-box ti-none">${todo()}</div>`;
   const sum = (l) => l.reduce((n, [m]) => n + m, 0), total = sum(c).toLocaleString('de-DE', { useGrouping: 'always' });
-  const nine = (from) => { const l = c.slice(from, from + 9); return `<h2><span>${from ? 'Tornada' : 'Anada'}</span><small>${sum(l)} m</small></h2><ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b></li>`).join('')}</ol>`; };
-  return `<section class="ti-box ti-course">${nine(0)}${nine(9)}<p class="ti-sum"><span>18 forats, mides ${t.mides}</span><span>${total} m</span></p></section>`;
+  const nine = (from) => { const l = c.slice(from, from + 9); return `<section class="ti-box">${head(from ? 'Tornada' : 'Anada', `${sum(l)} m`)}<ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b></li>`).join('')}</ol>${from ? `<p class="ti-sum"><span>18 forats, mides ${t.mides}</span><span>${total} m</span></p>` : ''}</section>`; };
+  return `<div class="ti-stack">${nine(0)}${nine(9)}</div>`;
 }
 
 export function tourneyHTML(x) {
