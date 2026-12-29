@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=c5f255cd';
-import { DRAFT } from '../core/seasons.js?v=c5f255cd';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=82fb270c';
+import { DRAFT } from '../core/seasons.js?v=82fb270c';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['past', 'Guanyadors anteriors'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -38,6 +38,10 @@ const ICON = {
   aproximacions: '<path d="M9 19V4l9 3.500L9 11"/><ellipse cx="10" cy="19.5" rx="6" ry="1.5"/>',
 };
 const MONTHS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
+
+const deMonth = (d) => { const m = MONTHS[d.slice(5, 7) - 1]; return /^[ao]/.test(m) ? `d'${m}` : `de ${m}`; };
+// "2 i 3 de gener de 2027", o el format curt si el cap de setmana canvia de mes.
+const longDates = (a, b) => (!a || a === b ? `${+b.slice(8)} ${deMonth(b)}` : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} i ${+b.slice(8)} ${deMonth(b)}` : fmtWeekend(a, b)) + ` de ${b.slice(0, 4)}`;
 
 function infoTab({ ev, t, weather }) {
   const days = [...new Set([ev.start, ev.date])].filter(Boolean).map((d) => {
@@ -81,16 +85,16 @@ const TURNS = [['Dissabte matí', 'Dissabte', 0], ['Dissabte tarda', 'Dissabte',
 function fieldTab({ ev, t, hcp }) {
   const all = t.inscrits || [];
   return `${t.prova ? '<p class="ti-test">Llista de prova</p>' : ''}<div class="ti-turns">${TURNS.map(([name, day, i]) => {
-    const l = all.filter((p) => p.dia === name).sort((a, b) => a.name.localeCompare(b.name, 'ca')), hour = (t.hores || []).find(([d]) => d === day)?.[1][i], date = day === 'Dissabte' ? ev.start : ev.date;
-    return `<section class="ti-box"><h2><span>${name}</span><small>${[date && `${+date.slice(8)} de ${MONTHS[date.slice(5, 7) - 1]}`.replace(/ de (?=[ao])/, " d'"), hour && `${hour} h`].filter(Boolean).join(' · ')}</small></h2>
-      <p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}</span>${l.length ? '<span>Handicap</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : ''}</section>`;
+    const l = all.filter((p) => p.dia === name).sort((a, b) => (hcp(a) ?? 99) - (hcp(b) ?? 99) || a.name.localeCompare(b.name, 'ca')), hour = (t.hores || []).find(([d]) => d === day)?.[1][i], date = day === 'Dissabte' ? ev.start : ev.date;
+    return `<section class="ti-box"><h2><span>${hour ? `${day} <i>${hour} h</i>` : name}</span><small>${date ? `${+date.slice(8)} ${deMonth(date)}` : ''}</small></h2>
+      <p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}</span>${l.length ? '<span>HCP</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : ''}</section>`;
   }).join('')}</div>`;
 }
 
 export function tourneyHTML(x) {
   const tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';
   return `<div class="crumb"><div class="wrap"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a></div></div>
-  <div class="top"><div class="wrap ti-top"><div class="sec-head"><h1>${h(x.ev.name)}</h1><p>${x.ev.i + 1}<sup>a</sup> prova${x.ev.date ? ` · ${fmtWeekend(x.ev.start, x.ev.date)} de ${x.ev.date.slice(0, 4)}` : ''}</p></div>
+  <div class="top"><div class="wrap ti-top"><div class="sec-head"><p class="ti-n">${x.ev.i + 1}<sup>a</sup> prova · Race to HCP1</p><h1>${h(x.ev.name)}</h1>${x.ev.date ? `<p class="ti-d">${longDates(x.ev.start, x.ev.date)}</p>` : ''}</div>
     ${x.open ? '<button type="button" class="ti-join" data-tjoin>Inscriure-m\'hi</button>' : ''}</div></div>
   <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>` : ''}
     ${{ info: infoTab, cartell: posterTab, past: pastTab, field: fieldTab }[tab](x)}</div>`;

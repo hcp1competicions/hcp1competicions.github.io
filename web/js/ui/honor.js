@@ -1,12 +1,12 @@
 // Quadre d'Honor: els campions de cada temporada i el quadre físic del club.
 // No s'hi posa mai cap nom a mà: surten de les competicions quan acaben. El que falta queda en blanc.
-import { oneNameHTML } from '../core/util.js?v=c5f255cd';
-import { posLabel } from '../core/points.js?v=c5f255cd';
-import { YEARS } from '../core/seasons.js?v=c5f255cd';
-import { raceChampions, raceFinals, setTitles } from './race.js?v=c5f255cd';
-import { mpChampions, mpReached } from './matchplay.js?v=c5f255cd';
-import { SAMPLE } from './honor-sample.js?v=c5f255cd';
-import { $$, icon } from './shared.js?v=c5f255cd';
+import { oneNameHTML } from '../core/util.js?v=82fb270c';
+import { posLabel } from '../core/points.js?v=82fb270c';
+import { YEARS } from '../core/seasons.js?v=82fb270c';
+import { raceChampions, raceFinals, setTitles } from './race.js?v=82fb270c';
+import { mpChampions, mpReached } from './matchplay.js?v=82fb270c';
+import { SAMPLE } from './honor-sample.js?v=82fb270c';
+import { $$, icon } from './shared.js?v=82fb270c';
 
 const TRIAL = 2026, FIRST = 2027, START = +YEARS[0]; // temporada de prova, primera d'oficial i primera que es veu
 const ui = { view: String(START) };
@@ -45,7 +45,7 @@ function season(year) {
   const race = raceChampions(String(year)) || {}, trial = year === TRIAL && !!SAMPLE, mp = trial ? SAMPLE.mp : year === FIRST ? mpChampions() : {};
   const cc = trial ? SAMPLE.cc : {}; // el Club Championship encara és una simulació: no dona noms
   return [
-    { title: 'Race to Handicap 1', cup: icon.cupRace, sil: icon.silRace, sub: 'Ordre de mèrit anual', main: [['Campió', race.scratch], ['Campiona', race.femenina]], rest: [['Campió handicap', race.handicap]] },
+    { title: 'Race to HCP1', cup: icon.cupRace, sil: icon.silRace, sub: 'Ordre de mèrit anual', main: [['Campió', race.scratch], ['Campiona', race.femenina]], rest: [['Campió HCP', race.handicap]] },
     { title: 'Match Play', cup: icon.cupMatch, sil: icon.silMatch, sub: 'Torneig per eliminatòries', sample: trial, main: [['Campió', mp.absoluta?.champion], ['Campiona', mp.femenina?.champion]], rest: [['Campió segona', mp.segona?.champion], ['Campió tercera', mp.tercera?.champion]] },
     { title: 'Club Championship', cup: icon.cupClub, sil: icon.silClub, sub: 'Campionat del club · Stroke play', sample: trial, main: [['Campió', cc.absoluta], ['Campiona', cc.femenina]], rest: [['Campió segona', cc.segona], ['Campió tercera', cc.tercera]] },
   ];

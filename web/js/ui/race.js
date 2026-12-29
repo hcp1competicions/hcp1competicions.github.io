@@ -1,19 +1,19 @@
-// Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=c5f255cd';
-import { posLabel } from '../core/points.js?v=c5f255cd';
-import { YEARS } from '../core/seasons.js?v=c5f255cd';
-import { rulesHTML } from './rules.js?v=c5f255cd';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=c5f255cd';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=c5f255cd';
-import { tourneyHTML } from './tourney.js?v=c5f255cd';
-import { seasonWinners, byMerit } from '../core/winners.js?v=c5f255cd';
-import { signups, onSignups } from './signup.js?v=c5f255cd';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=c5f255cd';
+// Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=82fb270c';
+import { posLabel } from '../core/points.js?v=82fb270c';
+import { YEARS } from '../core/seasons.js?v=82fb270c';
+import { rulesHTML } from './rules.js?v=82fb270c';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=82fb270c';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=82fb270c';
+import { tourneyHTML } from './tourney.js?v=82fb270c';
+import { seasonWinners, byMerit } from '../core/winners.js?v=82fb270c';
+import { signups, onSignups } from './signup.js?v=82fb270c';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=82fb270c';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
   { id: 'femenina', label: 'Scratch femení', short: 'Scratch femení' },
-  { id: 'handicap', label: 'Handicap indistint', short: 'Handicap' },
+  { id: 'handicap', label: 'HCP indistint', short: 'HCP' },
 ];
 const PAGE = 40, FRESH = { cache: 'no-cache' }; // les dades, sempre l'última versió
 // S'obre la temporada 2027 quan ja té resultats.
@@ -209,7 +209,7 @@ function render() {
   <div class="top"><div class="wrap">
     <div class="sec-head">
       <div class="kicker light">Ordre de mèrit anual</div>
-      <h1>Race to Handicap 1</h1>
+      <h1>Race to HCP1</h1>
       <p>${ui.year === TRIAL ? 'Temporada de prova, sense premis.' : 'Cada prova suma punts al rànquing anual.'}</p>
     </div>
     <label class="year"><span>Temporada</span><select id="raceYear">${YEARS.map((y) => `<option${y === ui.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
@@ -352,7 +352,7 @@ function renderTable() {
   if (ui.q) { const words = plain(ui.q).split(/\s+/); rows = rows.filter((r) => { const n = plain(`${r.name} ${r.last2 || ''}`); return words.every((w) => n.includes(w)); }); }
   const won = titles();
   const shown = ui.all || ui.q ? rows : rows.slice(0, PAGE);
-  t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-hcp"><col class="c-pts"><col class="c-pj"></colgroup><thead><tr><th class="pos">POS</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">JUGADOR</th><th class="n">HCP</th><th class="n pts"><abbr title="Race to Handicap 1 points">R2H POINTS</abbr></th><th class="n pj">TORNEJOS JUGATS</th></tr></thead>
+  t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-hcp"><col class="c-pts"><col class="c-pj"></colgroup><thead><tr><th class="pos">POS</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">JUGADOR</th><th class="n">HCP</th><th class="n pts"><abbr title="Race to HCP1 points">R2H POINTS</abbr></th><th class="n pj">TORNEJOS JUGATS</th></tr></thead>
   <tbody>${shown.map((r, i) => rowHTML(r, data, i, won[r.id])).join('')}
   ${!ui.all && !ui.q && rows.length > PAGE ? `<tr class="more"><td colspan="6"><button class="btn" id="raceAll">Mostrar tota la classificació (${rows.length})</button></td></tr>` : ''}
   ${!rows.length ? '<tr><td colspan="6" class="empty">Cap jugador coincideix amb la cerca.</td></tr>' : ''}</tbody>`;

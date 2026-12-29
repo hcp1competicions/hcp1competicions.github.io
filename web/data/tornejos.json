@@ -4,11 +4,11 @@
    [
     "Individual",
     "Stableford",
-    "(Race to Handicap 1)"
+    "(Race to HCP1)"
    ],
    [
-    "Per parelles",
-    "Fourball stableford"
+    "Fourball",
+    "Stableford"
    ]
   ],
   "aproximacions": [
@@ -22,7 +22,7 @@
     "Masculí i femení"
    ],
    [
-    "Handicap",
+    "HCP",
     "Inferior, superior, sènior i femení"
    ]
   ]

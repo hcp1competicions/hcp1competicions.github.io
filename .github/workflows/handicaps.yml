@@ -1,4 +1,4 @@
-name: Actualitza handicaps
+name: Actualitza HCP
 on: workflow_dispatch
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: handicaps }
@@ -14,7 +14,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/data/handicaps.json
-          git diff --cached --quiet || (git commit -m "Actualitza handicaps" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Actualitza HCP" && git pull --rebase && git push)
   publica:
     needs: consulta
     uses: ./.github/workflows/web.yml
