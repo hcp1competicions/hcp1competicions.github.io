@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=004134b9';
-import { posLabel } from '../core/points.js?v=004134b9';
-import { rulesHTML } from './rules.js?v=004134b9';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=004134b9';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=004134b9';
-import { seasonWinners, byMerit } from '../core/winners.js?v=004134b9';
-import { signups, onSignups } from './signup.js?v=004134b9';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=004134b9';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=fb99b87b';
+import { posLabel } from '../core/points.js?v=fb99b87b';
+import { rulesHTML } from './rules.js?v=fb99b87b';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=fb99b87b';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=fb99b87b';
+import { seasonWinners, byMerit } from '../core/winners.js?v=fb99b87b';
+import { signups, onSignups } from './signup.js?v=fb99b87b';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=fb99b87b';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -164,7 +164,7 @@ function render() {
     ${ui.tab === 'taula' ? `
     <div class="panel race-panel">
       <div class="panel-h">
-        <div class="seg" role="group" aria-label="Categoria">${CATS.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === ui.cat}">${c.label}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="Categoria">${CATS.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === ui.cat}">${c.label.replace(' indistint', '<span class="sg-x"> indistint</span>')}</button>`).join('')}</div>
         <label class="search"><span class="sr">Cerca jugador</span>${icon.search}<input id="raceQ" type="search" placeholder="Cerca jugador/a" autocomplete="off" value="${h(ui.q)}"></label>
       </div>
       <table class="rank race" id="raceTable"></table>
