@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, el camp, inscrits, live i guanyadors anteriors.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=dc630658';
-import { DRAFT } from '../core/seasons.js?v=dc630658';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=5f1ee388';
+import { DRAFT } from '../core/seasons.js?v=5f1ee388';
 
 const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['past', 'Guanyadors<span class="nv"> anteriors</span>']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -123,8 +123,8 @@ export function mountLive(root) {
   const boxes = [...root.querySelectorAll('.lv')];
   if (!boxes.length) return;
   const draw = (box) => {
-    // Amplada sencera al mòbil vertical; una mica reduïda en horitzontal i mida natural a l'ordinador.
-    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 0.85 : 1), H = Math.round(box.dataset.alt * LV.slack);
+    // Amplada sencera al mòbil vertical; una mica ampliada en horitzontal i més a l'ordinador.
+    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.05 : 1.25), H = Math.round(box.dataset.alt * LV.slack);
     if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació en directe" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
     const d = box.firstChild;
     d.style.cssText = `width:${LV.w * k}px;height:${H * k}px`;

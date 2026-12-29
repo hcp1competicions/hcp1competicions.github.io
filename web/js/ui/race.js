@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=dc630658';
-import { posLabel } from '../core/points.js?v=dc630658';
-import { YEARS } from '../core/seasons.js?v=dc630658';
-import { rulesHTML } from './rules.js?v=dc630658';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=dc630658';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=dc630658';
-import { tourneyHTML, mountLive } from './tourney.js?v=dc630658';
-import { seasonWinners, byMerit } from '../core/winners.js?v=dc630658';
-import { signups, onSignups } from './signup.js?v=dc630658';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=dc630658';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=5f1ee388';
+import { posLabel } from '../core/points.js?v=5f1ee388';
+import { YEARS } from '../core/seasons.js?v=5f1ee388';
+import { rulesHTML } from './rules.js?v=5f1ee388';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=5f1ee388';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=5f1ee388';
+import { tourneyHTML, mountLive } from './tourney.js?v=5f1ee388';
+import { seasonWinners, byMerit } from '../core/winners.js?v=5f1ee388';
+import { signups, onSignups } from './signup.js?v=5f1ee388';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=5f1ee388';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
