@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, el camp, inscrits, live i guanyadors anteriors.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=d9be5933';
-import { DRAFT } from '../core/seasons.js?v=d9be5933';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=ca4e1731';
+import { DRAFT } from '../core/seasons.js?v=ca4e1731';
 
 const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['past', 'Guanyadors<span class="nv"> anteriors</span>']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
