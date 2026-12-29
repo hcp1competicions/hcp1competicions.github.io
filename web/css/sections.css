@@ -996,3 +996,16 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) { .pal { grid-template-columns: minmax(0, 1fr) 168px; } .pal h3 { font-size: 13px; } .pal dl { grid-template-columns: 46px 122px; } .pal dl > div { padding: 0 5px; } .pal dd .rd { font-size: 11.5px; } .pal dd .rd + small { margin-left: 4px; font-size: 10.5px; } .ptab.results .t { width: 48%; } .ptab.results td.t a { font-size: 12.5px; } .ptab.results td.t small { font-size: 11.5px; } }
 @media (max-width: 350px) { .pal { grid-template-columns: minmax(0, 1fr) 150px; } .pal h3 { font-size: 11.5px; } .pal dl { grid-template-columns: 38px 112px; } .pal dl > div { padding: 0 2px; } }
 @media (max-width: 600px) { .pal header span { flex-basis: calc(100% - 29px); } .pal dd .rd { font-size: 10.5px; } .pal dd .rd + small { margin-left: 3px; font-size: 10px; } }
+/* Calendari: Pròxims i Jugats */
+.cal-seg { margin-bottom: 14px; } .cal-seg button { padding: 7px 18px; } .cal-seg button[aria-pressed=true] { background: var(--navy); color: #fff; }
+.sc-st { white-space: nowrap; }
+@media (min-width: 1100px) { .sched.soon .sc-row { grid-template-columns: 34px 150px minmax(0, 1fr) 130px; } }
+/* Horitzontal: files més baixes, perquè hi càpiguen més tornejos */
+@media (min-width: 601px) and (max-width: 1099px) {
+  .sched.done .sc-row { padding-top: 5px; padding-bottom: 5px; min-height: 0; } .sched.done .sc-row .sc-c .pl { line-height: 15px; font-size: 12px; } .sched.done .sc-row .sc-c small { line-height: 15px; }
+  .sched.done .sc-row :is(.sc-p, .sc-n) { line-height: 19px; } .sched.done .sc-row .sc-n { font-size: 15.5px; } .sched.done .sc-row .sc-d { font-size: 12px; line-height: 16px; } .sched.done .sc-row .btn.sc-b { min-height: 30px; padding: 4px 9px; }
+  .sched.done .sc-row:not(.pend) :is(.sc-p, .sc-n, .sc-d) { top: -4px; }
+  .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) 110px; padding-top: 8px; padding-bottom: 8px; min-height: 0; } .sched.soon .sc-row .sc-b { grid-column: 3; }
+}
+@media (max-width: 1000px) { .cal-seg { margin-bottom: 10px; } .cal-seg button { padding: 5px 16px; font-size: 12.5px; } }
+@media (max-width: 350px) { .sched .sc-row { padding-right: 10px; } .sched.done .sc-row .sc-c { grid-template-columns: 74px minmax(0, 1fr); column-gap: 4px; grid-column: 1 / 4; padding-right: 64px; } .sched.done .sc-row .sc-c .pl { font-size: 10.5px; } .sched.done .sc-row .btn.sc-b { padding: 4px 6px; font-size: 10.5px; } .sched.done .sc-c:nth-of-type(1) { grid-row: 2; } .sched.done .sc-c:nth-of-type(2) { grid-row: 3; } .sched.done .sc-c:nth-of-type(3) { grid-row: 4; } }
