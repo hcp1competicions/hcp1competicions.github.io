@@ -963,7 +963,7 @@ img.av { object-fit: cover; }
 .pstats { gap: 0; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; }
 .pstats div { padding: 13px 6px 14px; border-left: 1px solid var(--line); text-align: center; } .pstats div:first-child { border-left: 0; }
 .pstats dt { font-size: 12px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; } .pstats dd { margin-top: 4px; font-size: 20px; } .pstats dd small { font-size: 12.5px; font-weight: 500; }
-.pstats div:nth-child(-n+2) { background: var(--navy-soft); }
+.pstats div:nth-child(-n+3) { background: var(--navy-soft); }
 @media (max-width: 860px) { .ptop .pid { padding: 13px 0; gap: 14px; } .ptop .av { width: 54px; height: 54px; font-size: 18px; } .ptop p { font-size: 13.5px; } .pctl { padding: 12px 0; } .pstats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pstats div { padding: 9px 4px 10px; } .pstats dt { font-size: 11.5px; } .pstats dd { margin-top: 2px; font-size: 17px; } .pstats dd small { font-size: 11.5px; } .pwrap section { margin-top: 22px; } }
 @media (max-width: 600px) {
   .pctl { justify-content: space-between; gap: 10px; } .pyear span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pyear select { font-size: 14px; padding: 7px 30px 7px 12px; } .pcat { flex: 1; flex-wrap: nowrap; } .pcat button { flex: 1 1 auto; padding: 6px; font-size: 12px; white-space: nowrap; }
@@ -971,3 +971,28 @@ img.av { object-fit: cover; }
 }
 @media (max-width: 350px) { #v-race .top .sec-head h1 { font-size: 20px; } .pcat button { padding: 6px 4px; font-size: 11px; } .sc-row { padding-right: 12px; } .btn.sc-b { padding: 5px 5px; font-size: 10.5px; } .sc-row .sc-c { grid-template-columns: 74px minmax(0, 1fr); column-gap: 4px; } }
 @media (max-width: 350px) { .sc-row .sc-c { column-gap: 5px; } .sc-row .sc-c small { font-size: 9.2px; } .sc-row .sc-c .pl { font-size: 10.2px; } }
+/* Tornar enrere: el mateix botó a tota la web */
+.crumb { background: #fff; } .crumb .wrap { padding-top: 9px; padding-bottom: 9px; }
+.crumb .pback { padding: 6px 15px 6px 12px; border: 1.5px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy); font-size: 13px; line-height: 18px; } .crumb .pback:hover { background: var(--navy); color: #fff; text-decoration: none; }
+/* Temporada del perfil: caixa marcada, amb l'etiqueta a dins */
+.pyear { position: relative; display: block; } .pyear span, .pyear span:first-child { position: absolute; left: 13px; top: 5px; width: auto; height: auto; clip: auto; overflow: visible; font-size: 10.5px; line-height: 13px; color: var(--ink-2); pointer-events: none; }
+.pyear select { height: 44px; min-width: 112px; padding: 17px 34px 3px 12px; border: 1.5px solid var(--navy); font-size: 16px; line-height: 20px; } .pcat { height: 44px; } .pcat button { padding-top: 0; padding-bottom: 0; }
+/* Perfil compacte al mòbil */
+@media (max-width: 1000px) {
+  .pwrap section { margin-top: 18px; } .pwrap h2 { font-size: 16px; margin-bottom: 8px; } .ptab { font-size: 13px; } .ptab td { padding-top: 7px; padding-bottom: 7px; } .ptab th { padding-top: 7px; padding-bottom: 7px; font-size: 10.5px; }
+  .pyear select { height: 40px; min-width: 96px; padding: 16px 30px 2px 11px; } .pyear span, .pyear span:first-child { left: 12px; top: 4px; font-size: 10px; } .pcat { height: 40px; }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .pals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .pal header { padding: 6px 10px; gap: 8px; } .pal .cup { width: 20px; height: 26px; } .pal h3 { font-size: 13px; } .pal header span { font-size: 10px; }
+  .pal dl { padding: 8px 0; } .pal dl > div { padding: 0 10px; } .pal dt { font-size: 11px; } .pal dd { font-size: 17px; margin-top: 1px; } .pal dd small { font-size: 11px; margin-left: 5px; } .pal dd .rd { font-size: 13px; line-height: 20px; } .pal p { padding: 6px 10px; font-size: 11.5px; }
+}
+@media (max-width: 600px) {
+  .pals { gap: 0; border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; } .pal { display: grid; grid-template-columns: minmax(0, 1fr) 178px; align-items: center; border: 0; border-radius: 0; } .pal + .pal { border-top: 1px solid var(--line); }
+  .pal header { padding: 8px 4px 8px 12px; gap: 9px; background: none; flex-wrap: wrap; } .pal .cup { width: 20px; height: 26px; } .pal h3 { flex: 1; margin: 0; font-size: 13.5px; color: var(--navy); } .pal header span { flex: 0 0 100%; margin: -8px 0 0 29px; font-size: 10.5px; color: var(--ink-3); }
+  .pal dl { grid-template-columns: 52px 126px; padding: 7px 0; } .pal dl > div { padding: 0 8px; text-align: center; } .pal dt { font-size: 10.5px; white-space: nowrap; } .pal dd { font-size: 16px; margin-top: 1px; white-space: nowrap; } .pal dd small { font-size: 11px; margin-left: 5px; } .pal dd .rd { font-size: 12.5px; line-height: 19px; }
+  .pal p { grid-column: 1 / -1; padding: 5px 12px; font-size: 11.5px; }
+}
+@media (max-width: 350px) { .pal { grid-template-columns: minmax(0, 1fr) 152px; } .pal dl { grid-template-columns: 46px 106px; } .pal dl > div { padding: 0 5px; } .pal h3 { font-size: 12px; } .pyear select { min-width: 84px; padding-right: 26px; } }
+@media (max-width: 600px) { .pal { grid-template-columns: minmax(0, 1fr) 168px; } .pal h3 { font-size: 13px; } .pal dl { grid-template-columns: 46px 122px; } .pal dl > div { padding: 0 5px; } .pal dd .rd { font-size: 11.5px; } .pal dd .rd + small { margin-left: 4px; font-size: 10.5px; } .ptab.results .t { width: 48%; } .ptab.results td.t a { font-size: 12.5px; } .ptab.results td.t small { font-size: 11.5px; } }
+@media (max-width: 350px) { .pal { grid-template-columns: minmax(0, 1fr) 150px; } .pal h3 { font-size: 11.5px; } .pal dl { grid-template-columns: 38px 112px; } .pal dl > div { padding: 0 2px; } }
+@media (max-width: 600px) { .pal header span { flex-basis: calc(100% - 29px); } .pal dd .rd { font-size: 10.5px; } .pal dd .rd + small { margin-left: 3px; font-size: 10px; } }
