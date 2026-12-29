@@ -1125,3 +1125,10 @@ img.av { object-fit: cover; }
 .lv-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #d22f3a; animation: lv 1.6s ease-in-out infinite; } @keyframes lv { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .lv-dot { animation: none; } }
 @media (max-width: 350px) { #v-race .ti .subtabs button { font-size: 10.5px; } }
 #v-race .ti h2 > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #v-race .ti h2 small { flex: none; }
+/* Inscrits: nom, HCP al costat i tee de sortida a la dreta, amb columnes compartides per tota la llista */
+#v-race .ti-list { display: grid; grid-template-columns: minmax(0, auto) auto 1fr; } #v-race .ti-list > *, #v-race .ti-list li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 14px; }
+#v-race .ti-list li { align-items: center; min-height: 34px; padding-top: 2px; padding-bottom: 2px; font-size: 12.5px; } #v-race .ti-list li small { font-size: 12px; } #v-race .ti-list em { color: var(--ink-2); font-size: 12px; font-style: normal; text-align: right; } #v-race .ti-list .ti-count span:nth-child(3) { text-align: right; }
+/* Reglament: lletra un punt més petita; taules de punts en cinc columnes, o tres en vertical (1-35, 36-70, 71-100) */
+.rules { font-size: 14px; } .rules h3, .annex { font-size: 15px; } .rules-box h2 { font-size: 18px; } .ptsall h4 { font-size: 13px; }
+.ptg { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--n), auto); grid-auto-columns: minmax(0, 1fr); column-gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 12px; font-variant-numeric: tabular-nums; } .ptg li { display: flex; justify-content: space-between; padding: 3px 8px; border-bottom: 1px solid var(--line); } .ptg b { color: var(--navy); }
+@media (max-width: 600px) { .rules { font-size: 13px; } .rules h3, .annex { font-size: 14px; } .rules-box h2 { font-size: 16px; } .ptg { grid-template-rows: repeat(var(--m), auto); column-gap: 10px; } }

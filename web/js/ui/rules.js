@@ -1,6 +1,6 @@
 // Reglament de la Race 2027. El mateix text surt a la web i al PDF del club.
-import { SCALE, SCALE_FEM } from '../core/points.js?v=5f1ee388';
-import { PRIZES } from '../core/winners.js?v=5f1ee388';
+import { SCALE, SCALE_FEM } from '../core/points.js?v=d9be5933';
+import { PRIZES } from '../core/winners.js?v=d9be5933';
 
 const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal'];
 
@@ -24,10 +24,10 @@ function prizesHTML() {
   return `<table class="prizes"><thead><tr><th></th><th>Scratch masculí</th><th>Scratch femení</th><th>HCP indistint</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-// Les dues taules, en columnes de 20 posicions.
+// Les dues taules: cinc columnes, i tres al mòbil en vertical (n i m són les files per columna).
 export function pointsHTML() {
-  const table = (title, S, n = 20) => `<h4>${title}</h4><div class="ptcols">${Array.from({ length: Math.ceil(S.length / n) }, (_, c) => `<table class="pts">${S.slice(c * n, c * n + n).map((v, i) => `<tr><td>${c * n + i + 1}º</td><td>${v}</td></tr>`).join('')}</table>`).join('')}</div>`;
-  return `<div class="ptsall">${table('Taula general: scratch masculí i HCP', SCALE)}${table('Taula del scratch femení', SCALE_FEM, 8)}<p>A partir del ${SCALE.length + 1}è a la taula general i del ${SCALE_FEM.length + 1}è al femení, 0 punts.</p></div>`;
+  const table = (title, S, n, m) => `<h4>${title}</h4><ol class="ptg" style="--n:${n};--m:${m}">${S.map((v, i) => `<li><span>${i + 1}º</span><b>${v}</b></li>`).join('')}</ol>`;
+  return `<div class="ptsall">${table('Taula general: scratch masculí i HCP', SCALE, 20, 35)}${table('Taula del scratch femení', SCALE_FEM, 8, 15)}<p>A partir del ${SCALE.length + 1}è a la taula general i del ${SCALE_FEM.length + 1}è al femení, 0 punts.</p></div>`;
 }
 
 export const rulesHTML = () => `<ol class="rules">${RULES.map((r) => `<li><h3>${r.t}</h3>${r.p.map((x) => `<p>${x}</p>`).join('')}${r.l ? `<ul>${r.l.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${r.n ? `<ol class="rn">${r.n.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}${r.html ? r.html() : ''}${r.end ? `<p>${r.end}</p>` : ''}</li>`).join('')}</ol><h3 class="annex">Annex. Taules de punts</h3>${pointsHTML()}`;

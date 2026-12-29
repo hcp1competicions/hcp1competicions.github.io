@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, el camp, inscrits, live i guanyadors anteriors.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=5f1ee388';
-import { DRAFT } from '../core/seasons.js?v=5f1ee388';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=d9be5933';
+import { DRAFT } from '../core/seasons.js?v=d9be5933';
 
 const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['past', 'Guanyadors<span class="nv"> anteriors</span>']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -89,7 +89,7 @@ function fieldTab({ ev, t, hcp }) {
   return `<div class="ti-turns">${TURNS.map(([name, day, i]) => {
     const l = all.filter((p) => p.dia === name).sort((a, b) => (hcp(a) ?? 99) - (hcp(b) ?? 99) || a.name.localeCompare(b.name, 'ca')), hour = (t.hores || []).find(([d]) => d === day)?.[1][i], date = day === 'Dissabte' ? ev.start : ev.date;
     return `<section class="ti-box">${head(hour ? `${day} ${hour} h` : name, date && `${+date.slice(8)} ${deMonth(date)}`)}
-      <p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}${t.prova && l.length ? ' de prova' : ''}</span>${l.length ? '<span>HCP</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : ''}</section>`;
+      <div class="ti-list"><p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}${t.prova && l.length ? ' de prova' : ''}</span>${l.length ? '<span>HCP</span><span>Tee</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small><em>${h(p.tee || '–')}</em></li>`).join('')}</ol>` : ''}</div></section>`;
   }).join('')}</div>`;
 }
 
@@ -123,8 +123,8 @@ export function mountLive(root) {
   const boxes = [...root.querySelectorAll('.lv')];
   if (!boxes.length) return;
   const draw = (box) => {
-    // Amplada sencera al mòbil vertical; una mica ampliada en horitzontal i més a l'ordinador.
-    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.05 : 1.25), H = Math.round(box.dataset.alt * LV.slack);
+    // Amplada sencera al mòbil vertical; ampliada fins a 1,25 en horitzontal i 1,5 a l'ordinador.
+    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.25 : 1.5), H = Math.round(box.dataset.alt * LV.slack);
     if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació en directe" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
     const d = box.firstChild;
     d.style.cssText = `width:${LV.w * k}px;height:${H * k}px`;
