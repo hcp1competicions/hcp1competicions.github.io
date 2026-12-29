@@ -1005,25 +1005,32 @@ img.av { object-fit: cover; }
   .sched.done .sc-row { padding-top: 5px; padding-bottom: 5px; min-height: 0; } .sched.done .sc-row .sc-c .pl { line-height: 17px; font-size: 12px; } .sched.done .sc-row .sc-c small { line-height: 17px; }
   .sched.done .sc-row :is(.sc-p, .sc-n) { line-height: 19px; } .sched.done .sc-row .sc-n { font-size: 15.5px; } .sched.done .sc-row .sc-d { font-size: 12px; line-height: 16px; } .sched.done .sc-row .btn.sc-b { min-height: 30px; padding: 4px 9px; }
   .sched.done .sc-row:not(.pend) :is(.sc-p, .sc-n, .sc-d) { top: -4px; }
-  .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) auto; padding-top: 8px; padding-bottom: 8px; min-height: 0; } .sched.soon .sc-row .sc-b { grid-column: 3; } .sched.soon .sc-row .sc-n { font-size: 15.5px; line-height: 20px; } .sched.soon .sc-row .sc-d { font-size: 12px; line-height: 16px; } .sched.soon .sc-row .btn.sc-b { min-height: 30px; padding: 4px 11px; font-size: 11.5px; }
+  .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) auto; padding-top: 8px; padding-bottom: 8px; min-height: 0; } .sched.soon .sc-row .sc-b { grid-column: 3; } .sched.soon .sc-row .sc-n { font-size: 15.5px; line-height: 20px; } .sched.soon .sc-row .sc-d { font-size: 12px; line-height: 16px; } .sched.soon .sc-row .sc-b { min-height: 30px; padding: 4px 11px; font-size: 11.5px; }
 }
 @media (max-width: 1000px) { .cal-seg { margin-bottom: 10px; } .cal-seg button { padding: 5px 16px; font-size: 12.5px; } }
 @media (max-width: 350px) { .sched .sc-row { padding-right: 10px; } .sched.done .sc-row .sc-c { grid-template-columns: 74px minmax(0, 1fr); column-gap: 4px; grid-column: 1 / 4; padding-right: 64px; } .sched.done .sc-row .sc-c .pl { font-size: 10.5px; } .sched.done .sc-row .btn.sc-b { padding: 4px 6px; font-size: 10.5px; } .sched.done .sc-c:nth-of-type(1) { grid-row: 2; } .sched.done .sc-c:nth-of-type(2) { grid-row: 3; } .sched.done .sc-c:nth-of-type(3) { grid-row: 4; } }
 /* Inscriure-m'hi */
-.sched.soon .btn.sc-b { white-space: nowrap; }
 .join { text-align: center; } .join p { margin: 6px 0; }
 .join-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .join-b .btn { flex-direction: column; gap: 1px; height: 58px; padding: 0 8px; font-size: 17px; font-weight: 700; } .join-b small { font-size: 11.5px; font-weight: 500; opacity: .85; }
 .join-b .wa { background: var(--green-ink); border-color: var(--green-ink); color: #fff; } .join-b .wa:hover { filter: brightness(1.1); }
 .join .join-h { margin: 0 0 12px; font-size: 11.5px; color: var(--ink-3); }
 @media (max-width: 600px) { #modal:has(.join) { padding: 24px 16px; align-items: center; } #modal .modal-box:has(.join) { min-height: 0; border-radius: 14px; } }
-@media (max-width: 600px) { .sched.soon .sc-row .btn.sc-b { grid-column: 2 / 4; justify-self: end; margin-top: 4px; } }
+@media (max-width: 600px) { .sched.soon .sc-row .sc-b { grid-column: 2 / 4; justify-self: end; margin-top: 4px; } }
 /* Places lliures de cada torn, un al costat de l'altre i només amb text */
 .pl-box { display: flex; align-items: baseline; gap: 14px; color: var(--ink-2); font-size: 11px; line-height: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; } .pl-box abbr { text-decoration: none; }
 .pl-c { display: flex; flex-direction: column; } .pl-n { font-size: 10.5px; } .pl-n b { font-size: 12.5px; font-weight: 700; }
 .pl-c.no .pl-n { color: var(--red); } .pl-c.few .pl-n { color: #a86d00; } .pl-c.yes .pl-n { color: var(--green-ink); }
-@media (min-width: 1100px) { .sched.soon .sc-row { grid-template-columns: 34px 132px minmax(0, 1fr) 300px 130px; } .sched.soon .pl-box { gap: 22px; font-size: 12px; } .sched.soon .pl-c { flex-direction: row; align-items: baseline; gap: 7px; } .sched.soon .pl-n > span { display: none; } .sched.soon .pl-n b { font-size: 13px; } }
-@media (min-width: 601px) and (max-width: 1099px) { .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) 186px 104px; } .sched.soon .sc-row .pl-box { grid-column: 3; grid-row: 1 / 4; align-self: center; gap: 16px; line-height: 16px; } .sched.soon .sc-row .sc-b { grid-column: 4; } }
-@media (max-width: 600px) { .sched.soon .sc-row .pl-box { grid-column: 2 / 4; grid-row: 2; align-self: center; margin-top: 4px; gap: 12px; } .sched.soon .sc-row .btn.sc-b { grid-row: 2; align-self: center; } }
+@media (min-width: 1100px) { .sched.soon .sc-row { grid-template-columns: 34px 132px minmax(0, 1fr) 380px 130px; } .sched.soon .pl-box { gap: 30px; font-size: 12px; line-height: 17px; } .sched.soon .pl-n { font-size: 11.5px; } .sched.soon .pl-n b { font-size: 13.5px; } }
+@media (min-width: 601px) and (max-width: 1099px) { .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) 186px 126px; } .sched.soon .sc-row .pl-box { grid-column: 3; grid-row: 1 / 4; align-self: center; gap: 16px; line-height: 16px; } .sched.soon .sc-row .sc-b { grid-column: 4; } }
+@media (max-width: 600px) { .sched.soon .sc-row .pl-box { grid-column: 2 / 4; grid-row: 2; align-self: center; margin-top: 4px; gap: 12px; } .sched.soon .sc-row .sc-b { grid-row: 2; align-self: center; } }
 @media (max-width: 385px) { .sched.soon .sc-row .pl-box { grid-column: 1 / 4; gap: 10px; } }
 @media (max-width: 350px) { .sched.soon .sc-row .pl-box { gap: 8px; font-size: 10.5px; } .sched.soon .pl-n { font-size: 10px; } }
 .join .pl-box { justify-content: center; gap: 26px; margin: 16px 0 10px; font-size: 13px; line-height: 20px; } .join .pl-c { align-items: center; } .join .pl-n { font-size: 12.5px; } .join .pl-n b { font-size: 18px; }
+@media (min-width: 781px) and (max-width: 1099px) { .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) 200px 170px; } .sched.soon .sc-row .pl-box { gap: 20px; } }
+/* Botó d'inscripció: píndola fina en blau marí. La zona per tocar és més gran que el dibuix. */
+.sc-join { position: relative; justify-self: end; padding: 0 13px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: inherit; font-size: 11.5px; font-weight: 600; line-height: 26px; white-space: nowrap; cursor: pointer; }
+.sc-join::after { content: ''; position: absolute; inset: -9px -6px; } .sc-join:hover { background: var(--navy-2); } .sc-join:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.sched.soon .sc-st { justify-self: end; font-size: 11.5px; }
+@media (max-width: 350px) { .sc-join { padding: 0 9px; font-size: 10.5px; } }
+.sched.soon .sc-row .sc-join.sc-b { min-height: 0; padding: 0 13px; line-height: 25px; } .sched.soon .sc-row .sc-st.sc-b { min-height: 0; padding: 0; }
+@media (max-width: 350px) { .sched.soon .sc-row .sc-join.sc-b { padding: 0 9px; } }

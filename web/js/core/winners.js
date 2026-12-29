@@ -1,5 +1,5 @@
 // Guanyadors de la temporada: desempats i premis no acumulatius.
-import { hcpValue } from './util.js?v=b74edac6';
+import { hcpValue } from './util.js?v=abdfa691';
 
 // Premis per lloc. "months" ordena quin premi és millor.
 const year = { months: 12, label: 'Abonament anual' }, half = { months: 6, label: 'Semestre gratuït' }, quarter = { months: 3, label: 'Trimestre gratuït' }, two = { months: 2, label: '2 mesos gratuïts' }, one = { months: 1, label: '1 mes gratuït' };
