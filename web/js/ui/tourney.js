@@ -1,9 +1,9 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=82fb270c';
-import { DRAFT } from '../core/seasons.js?v=82fb270c';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=2ffc9de3';
+import { DRAFT } from '../core/seasons.js?v=2ffc9de3';
 
-const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['past', 'Guanyadors anteriors'], ['field', 'Inscrits']];
+const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['cartell', 'Cartell'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
 const DAYS = ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'];
 const dayName = (d) => { const x = new Date(`${d}T12:00:00`); return `${DAYS[x.getDay()]} ${x.getDate()}`; };
@@ -58,7 +58,7 @@ function infoTab({ ev, t, weather }) {
     tile('premis', 'Categories', text(t.categories)),
     tile('menjar', 'En acabar el torneig', t.acabar?.map((x) => [h(x)])),
     tile('aproximacions', 'Aproximacions', t.aproximacions?.length && [['Forats', `<span class="ti-holes">${t.aproximacions.map((n) => `<i>${n}</i>`).join('')}</span>`]]),
-    tile('camp', 'Camp', [['Escola de Golf HCP1, 18 forats'], [`<a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`]]),
+    tile('camp', 'Camp', [[`HCP1, 18 forats${CARDS[t.mides] ? `, mides ${t.mides}` : ''}`], [`<a href="${CAMP}" target="_blank" rel="noopener" class="ti-go">Com arribar-hi</a>`]]),
   ].join('');
   const w = weatherHTML(ev, weather);
   return `<div class="ti-grid${w ? '' : ' one'}"><section class="ti-box"><h2>Dies i hores de sortida</h2><div class="ti-when">${days || todo()}</div>
@@ -91,11 +91,25 @@ function fieldTab({ ev, t, hcp }) {
   }).join('')}</div>`;
 }
 
+// Targeta de joc de l'HCP1: [metres, HCP] de cada forat. FCPP, 1.465 m; EPPA, 1.199 m (totals de hcp1.es; forats de la targeta de pitchputt.es).
+const CARDS = {
+  FCPP: [[60, 16], [66, 18], [69, 5], [79, 10], [72, 13], [94, 4], [79, 14], [70, 9], [64, 17], [62, 12], [71, 15], [94, 8], [70, 11], [83, 3], [90, 6], [108, 2], [116, 7], [118, 1]],
+  EPPA: [[60, 16], [66, 15], [57, 8], [61, 17], [72, 9], [57, 13], [79, 3], [70, 2], [64, 14], [62, 4], [67, 11], [75, 10], [70, 7], [55, 6], [66, 12], [85, 1], [60, 18], [73, 5]],
+};
+function courseTab({ t }) {
+  const c = CARDS[t.mides];
+  if (!c) return `<div class="ti-box ti-none">${todo()}</div>`;
+  const sum = (l) => l.reduce((n, [m]) => n + m, 0), total = sum(c).toLocaleString('de-DE', { useGrouping: 'always' });
+  const row = (cls, label, l, end) => `<tr class="${cls}"><th scope="row">${label}</th>${l.map((x) => `<td>${x}</td>`).join('')}<td class="tot">${end}</td></tr>`;
+  const nine = (from) => { const l = c.slice(from, from + 9); return `<table class="ti-card">${row('k-hole', 'Forat', l.map((_, i) => from + i + 1), 'Total')}${row('k-m', 'Metres', l.map(([m]) => m), sum(l))}${row('k-par', 'Par', l.map(() => 3), 27)}${row('k-hcp', 'HCP', l.map(([, x]) => x), '')}</table>`; };
+  return `<section class="ti-box ti-course"><h2><span>Targeta de joc</span><small>Mides ${t.mides}</small></h2>${nine(0)}${nine(9)}<p class="ti-sum"><span>Total 18 forats</span><span>${total} m</span><span>Par 54</span></p></section>`;
+}
+
 export function tourneyHTML(x) {
   const tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';
   return `<div class="crumb"><div class="wrap"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a></div></div>
   <div class="top"><div class="wrap ti-top"><div class="sec-head"><p class="ti-n">${x.ev.i + 1}<sup>a</sup> prova · Race to HCP1</p><h1>${h(x.ev.name)}</h1>${x.ev.date ? `<p class="ti-d">${longDates(x.ev.start, x.ev.date)}</p>` : ''}</div>
     ${x.open ? '<button type="button" class="ti-join" data-tjoin>Inscriure-m\'hi</button>' : ''}</div></div>
   <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>` : ''}
-    ${{ info: infoTab, cartell: posterTab, past: pastTab, field: fieldTab }[tab](x)}</div>`;
+    ${{ info: infoTab, camp: courseTab, cartell: posterTab, past: pastTab, field: fieldTab }[tab](x)}</div>`;
 }
