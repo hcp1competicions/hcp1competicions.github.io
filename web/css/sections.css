@@ -929,3 +929,9 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) { .sc-row { padding-left: 14px; padding-right: 26px; } }
 @media (max-width: 380px) { .sc-row { padding-left: 10px; padding-right: 20px; } }
 .hq-c header { align-content: center; } .hq dl > div { align-content: center; }
+/* Cercador al mòbil: 30 px d'alt i lletra de 13. L'input és de 16 px reduït, perquè l'iPhone no ampliï la pàgina en tocar-lo */
+@media (max-width: 699px), (max-width: 1000px) and (pointer: coarse) {
+  .race-panel .search { display: block; height: 30px; overflow: hidden; } .race-panel .search svg { left: 10px; top: 8px; width: 14px; height: 14px; z-index: 1; }
+  .race-panel .search input { width: 123.08%; height: 36.9px; padding: 0 12px 0 38px; font-size: 16px; transform: scale(.8125); transform-origin: 0 0; }
+}
+@media (min-width: 601px) and (max-width: 1000px) and (pointer: coarse) { .race-panel .search { width: 200px; } }

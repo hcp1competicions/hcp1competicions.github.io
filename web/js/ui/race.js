@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=27625e98';
-import { posLabel } from '../core/points.js?v=27625e98';
-import { rulesHTML } from './rules.js?v=27625e98';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=27625e98';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=27625e98';
-import { seasonWinners, byMerit } from '../core/winners.js?v=27625e98';
-import { signups, onSignups } from './signup.js?v=27625e98';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=27625e98';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=004134b9';
+import { posLabel } from '../core/points.js?v=004134b9';
+import { rulesHTML } from './rules.js?v=004134b9';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=004134b9';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=004134b9';
+import { seasonWinners, byMerit } from '../core/winners.js?v=004134b9';
+import { signups, onSignups } from './signup.js?v=004134b9';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=004134b9';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -235,9 +235,11 @@ const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar l
 // El 2026 es va fer servir per provar la Race: es veu qui va quedar davant, però sense premis ni campions.
 const TRIAL = '2026';
 
+// Mateixos llocs (5, 3 i 5) i mateix repartiment que una temporada amb premis: així quadra amb el Quadre d'Honor.
 function trialHTML() {
-  return `<div class="legend-box trial"><b>El 2026 ha estat una temporada de prova.</b> No té premis: els punts s'han calculat a final d'any per posar la Race a punt. Els premis comencen amb la temporada 2027 i són al <button type="button" class="lnk" data-rtab="regles">Reglament</button>.</div>
-  <div class="wins">${CATS.map((c) => `<section class="panel win"><h2>${c.label}<small>Primers classificats</small></h2><ol>${cur()[c.id].rows.slice().sort(byMerit(c.id)).slice(0, 5).map((p, i) => `<li><span class="win-n">${i + 1}</span><div><a class="win-p" href="${playerLink(p.id)}">${oneName(p)}</a></div><span class="win-s">${fmtInt(p.pts)}</span></li>`).join('')}</ol></section>`).join('')}</div>`;
+  const w = seasonWinners(Object.fromEntries(CATS.map((c) => [c.id, cur()[c.id].rows])));
+  return `<div class="legend-box trial"><b>El 2026 ha estat una temporada de prova.</b> No té premis: els punts s'han calculat a final d'any per posar la Race a punt. Els premis comencen amb la temporada 2027 i són al <button type="button" class="lnk" data-rtab="regles">Reglament</button>. Cada jugador surt només en una categoria.</div>
+  <div class="wins">${CATS.map((c) => `<section class="panel win"><h2>${c.label}</h2><ol>${w[c.id].map(({ p, place }) => `<li><span class="win-n">${place}</span><div><a class="win-p" href="${playerLink(p.id)}">${oneName(p)}</a></div><span class="win-s">${fmtInt(p.pts)}</span></li>`).join('')}</ol></section>`).join('')}</div>`;
 }
 
 // Campions per al Quadre d'Honor: el 2026 (acabat, confirmat pel club) i, després, quan el club tanca la temporada ("official" a les dades).
