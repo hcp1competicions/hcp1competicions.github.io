@@ -1,6 +1,6 @@
 // Reglament de la Race 2027. El mateix text surt a la web i al PDF del club.
-import { SCALE, SCALE_FEM } from '../core/points.js?v=14cf5643';
-import { PRIZES } from '../core/winners.js?v=14cf5643';
+import { SCALE, SCALE_FEM } from '../core/points.js?v=0e59ee7a';
+import { PRIZES } from '../core/winners.js?v=0e59ee7a';
 
 const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal'];
 
