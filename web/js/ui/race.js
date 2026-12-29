@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=2a505efa';
-import { posLabel } from '../core/points.js?v=2a505efa';
-import { rulesHTML } from './rules.js?v=2a505efa';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=2a505efa';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=2a505efa';
-import { seasonWinners, byMerit } from '../core/winners.js?v=2a505efa';
-import { signups, onSignups } from './signup.js?v=2a505efa';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=2a505efa';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=23e151da';
+import { posLabel } from '../core/points.js?v=23e151da';
+import { rulesHTML } from './rules.js?v=23e151da';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=23e151da';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=23e151da';
+import { seasonWinners, byMerit } from '../core/winners.js?v=23e151da';
+import { signups, onSignups } from './signup.js?v=23e151da';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=23e151da';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -61,8 +61,9 @@ function drawPlaces(e) {
   const box = $('#joinPlaces');
   if (!box || !e.start) return;
   fetch('data/places.json', FRESH).then((r) => (r.ok ? r.json() : {})).then((all) => {
-    const x = all[e.start], days = [['ds', 'Dissabte', e.start], ['dg', 'Diumenge', e.date]].filter(([k]) => Number.isInteger(x?.[k]));
-    box.innerHTML = days.length ? `<div class="join-p">${days.map(([k, l, d]) => `<div class="${x[k] ? '' : 'full'}"><span>${l} ${+d.slice(8)}</span><b>${x[k] || 'Complet'}</b>${x[k] ? `<span>${x[k] === 1 ? 'plaça lliure' : 'places lliures'}</span>` : ''}</div>`).join('')}</div>
+    // "tarda" és un torn extra de dissabte: {hora, n}; amb n null hi ha places, però no se'n sap el nombre. "espera": hi ha llista d'espera.
+    const x = all[e.start] || {}, days = [[`Dissabte ${+e.start.slice(8)}`, x.ds], [`Dissabte ${+e.start.slice(8)} · ${x.tarda?.hora}`, x.tarda && (x.tarda.n ?? 'Queden places')], [`Diumenge ${+e.date.slice(8)}`, x.dg]].filter(([, n]) => n != null);
+    box.innerHTML = days.length ? `<div class="join-p">${days.map(([l, n]) => `<div class="${n === 0 ? 'full' : n > 0 ? '' : 'open'}"><span>${l}</span><b>${n || 'Complet'}</b>${n > 0 ? `<span>${n === 1 ? 'plaça lliure' : 'places lliures'}</span>` : n === 0 && x.espera ? '<span>Llista d\'espera</span>' : ''}</div>`).join('')}</div>
       <p class="join-h">Actualitzat el ${+x.hora.slice(8, 10)}/${+x.hora.slice(5, 7)} a les ${x.hora.slice(11, 16)}</p>` : '';
   }).catch(() => {});
   setTimeout(() => { if (box.isConnected && $('#modal').classList.contains('on')) drawPlaces(e); }, 30000);

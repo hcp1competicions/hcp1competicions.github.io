@@ -32,9 +32,14 @@ def main():
     f = DATA / 'places.json'
     tot = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
     abans = tot.get(inici, {})
-    tot[inici] = {'ds': llegeix(os.environ.get('DISSABTE', ''), abans.get('ds')), 'dg': llegeix(os.environ.get('DIUMENGE', ''), abans.get('dg')), 'hora': ara.isoformat(timespec='minutes')}
+    tot[inici] = {**abans, 'ds': llegeix(os.environ.get('DISSABTE', ''), abans.get('ds')), 'dg': llegeix(os.environ.get('DIUMENGE', ''), abans.get('dg')), 'hora': ara.isoformat(timespec='minutes')}
+    # Torn extra de dissabte a la tarda: només surt si s'hi ha posat mai una xifra; amb un guió es treu.
+    tarda = llegeix(os.environ.get('TARDA', ''), (abans.get('tarda') or {}).get('n'))
+    tot[inici].pop('tarda', None)
+    if tarda is not None:
+        tot[inici]['tarda'] = {'hora': '15 h', 'n': tarda}
     f.write_text(json.dumps(tot, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'Places lliures, {nom} ({inici}): dissabte {tot[inici]["ds"]}, diumenge {tot[inici]["dg"]}')
+    print(f'Places lliures, {nom} ({inici}): dissabte {tot[inici]["ds"]}, dissabte 15 h {tarda}, diumenge {tot[inici]["dg"]}')
 
 
 main()

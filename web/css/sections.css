@@ -1018,3 +1018,6 @@ img.av { object-fit: cover; }
 .join-p b { font-size: 26px; line-height: 1.25; color: var(--navy); } .join-p .full b { font-size: 18px; color: var(--red); } .join .join-h { margin: 0 0 12px; font-size: 11.5px; color: var(--ink-3); }
 @media (max-width: 600px) { #modal:has(.join) { padding: 24px 16px; align-items: center; } #modal .modal-box:has(.join) { min-height: 0; border-radius: 14px; } }
 @media (max-width: 600px) { .sched.soon .sc-row .btn.sc-b { grid-column: 2 / 4; justify-self: end; margin-top: 4px; } }
+.join-p .open { border-color: var(--green-ink); } .join-p .open b { font-size: 18px; color: var(--green-ink); }
+@media (max-width: 600px) { .join-p { gap: 6px; } .join-p > div { padding: 8px 3px; font-size: 11.5px; min-width: 0; } .join-p > div:nth-child(1):nth-last-child(3) ~ div b, .join-p > div:nth-child(1):nth-last-child(3) b { font-size: 14.5px; } }
+.join-p > div:not(.full):not(.open) b { font-size: 26px !important; }
