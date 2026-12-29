@@ -1121,8 +1121,8 @@ img.av { object-fit: cover; }
 .lv-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #d22f3a; animation: lv 1.6s ease-in-out infinite; } @keyframes lv { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .lv-dot { animation: none; } }
 @media (max-width: 350px) { #v-race .ti .subtabs button { font-size: 10.5px; } }
 #v-race .ti h2 > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #v-race .ti h2 small { flex: none; }
-/* Inscrits: nom, HCP al costat i tee de sortida a la dreta, amb columnes compartides per tota la llista */
-#v-race .ti-list { display: grid; grid-template-columns: minmax(0, auto) auto 1fr; } #v-race .ti-list > *, #v-race .ti-list li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 14px; }
+/* Inscrits: nom, HCP cap a la dreta i tee de sortida al final; columnes fixes, iguals als tres torns */
+#v-race .ti-list .ti-count, #v-race .ti-list li { display: grid; grid-template-columns: minmax(0, 1fr) 44px 38px; column-gap: 10px; } @media (min-width: 601px) and (max-width: 899px) { #v-race .ti-list .ti-count, #v-race .ti-list li { grid-template-columns: 330px 60px 1fr; } }
 #v-race .ti-list li { align-items: center; min-height: 34px; padding-top: 2px; padding-bottom: 2px; font-size: 12.5px; } #v-race .ti-list li small { font-size: 12px; } #v-race .ti-list em { color: var(--ink-2); font-size: 12px; font-style: normal; text-align: right; } #v-race .ti-list .ti-count span:nth-child(3) { text-align: right; }
 /* Reglament: lletra un punt més petita; taules de punts en cinc columnes, o tres en vertical (1-35, 36-70, 71-100) */
 .rules { font-size: 14px; } .rules h3, .annex { font-size: 15px; } .rules-box h2 { font-size: 18px; } .ptsall h4 { font-size: 13px; }
@@ -1133,8 +1133,7 @@ img.av { object-fit: cover; }
 .podi { flex: none; width: 15px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 @media (max-width: 999px) { #v-race .sc-row .btn.sc-b { height: 26px; padding: 0 9px; font-size: 11.5px; } }
 @media (max-width: 600px) { #v-race .sc-row .btn.sc-b { width: 34px; height: 34px; padding: 0; } #v-race .sc-row .btn.sc-b span { display: none; } .podi { width: 17px; height: 16px; } }
-/* Inscrits: més aire entre el nom i l'HCP. Reglament: tota l'amplada i justificat a l'ordinador */
-#v-race .ti-list > *, #v-race .ti-list li { column-gap: 28px; } @media (min-width: 900px) and (max-width: 1140px) { #v-race .ti-list > *, #v-race .ti-list li { column-gap: 16px; } } @media (max-width: 360px) { #v-race .ti-list > *, #v-race .ti-list li { column-gap: 14px; } }
+/* Reglament: tota l'amplada i justificat a l'ordinador */
 @media (min-width: 601px) { .rules, .rules ~ .ptsall { max-width: none; } .rules p, .rules li li { text-align: justify; hyphens: auto; } .ptg { column-gap: 28px; } }
 #v-race .subtabs .lv-dot { width: 7px; height: 7px; margin-right: 5px; vertical-align: 1px; }
 /* Tornar enrere: fletxa rodona dins la capçalera blava, sense cap franja a part */
