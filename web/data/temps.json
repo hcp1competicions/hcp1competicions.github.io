@@ -1,0 +1,23 @@
+{
+ "dies": {
+  "2027-01-02": {
+   "min": 10,
+   "max": 14,
+   "vent": 22,
+   "dir": 261,
+   "pluja": 0.0,
+   "prob": 0,
+   "sim": "cloudy"
+  },
+  "2027-01-03": {
+   "min": 7,
+   "max": 12,
+   "vent": 7,
+   "dir": 177,
+   "pluja": 1.9,
+   "prob": 0,
+   "sim": "lightrainshowers"
+  }
+ },
+ "hora": "2026-12-29T21:49+01:00"
+}
