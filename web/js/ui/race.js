@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=3f15b359';
-import { posLabel } from '../core/points.js?v=3f15b359';
-import { YEARS } from '../core/seasons.js?v=3f15b359';
-import { rulesHTML } from './rules.js?v=3f15b359';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=3f15b359';
-import { eventLink } from './event.js?v=3f15b359';
-import { tourneyHTML, mountLive } from './tourney.js?v=3f15b359';
-import { seasonWinners, byMerit } from '../core/winners.js?v=3f15b359';
-import { signups, onSignups } from './signup.js?v=3f15b359';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=3f15b359';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=07122901';
+import { posLabel } from '../core/points.js?v=07122901';
+import { YEARS } from '../core/seasons.js?v=07122901';
+import { rulesHTML } from './rules.js?v=07122901';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=07122901';
+import { eventLink } from './event.js?v=07122901';
+import { tourneyHTML, mountLive } from './tourney.js?v=07122901';
+import { seasonWinners, byMerit } from '../core/winners.js?v=07122901';
+import { signups, onSignups } from './signup.js?v=07122901';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=07122901';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -52,9 +52,10 @@ const bindBack = () => { $('[data-back]', root).onclick = (e) => { ui.tab = e.cu
 function showJoin(e) {
   const text = encodeURIComponent(`Hola! Em voldria inscriure al torneig ${e.name}${e.date ? ` (${fmtWeekend(e.start || e.date, e.date)})` : ''}.`);
   openModal(`<div class="confirm join"><h2 id="modalTitle">${h(e.name)}</h2>${e.date ? `<p>${fmtWeekend(e.start || e.date, e.date)}</p>` : ''}
-  ${e.start ? `<div class="pl-box" data-places="${e.start}"></div><p class="join-h" data-wait="${e.start}"></p>` : ''}
+  ${e.start ? `<div class="pl-box" data-places="${e.start}"></div><p class="join-w" data-wait="${e.start}"></p>` : ''}
   <p>Per inscriure-t'hi, contacta amb el club:</p>
-  <div class="join-b"><a class="btn primary" href="tel:+34937913001"><small>Telèfon</small>937 913 001</a><a class="btn wa" href="https://wa.me/34698951566?text=${text}" target="_blank" rel="noopener"><small>WhatsApp</small>698 951 566</a></div></div>`);
+  <div class="join-b"><a class="btn primary" href="tel:+34937913001"><small>Telèfon</small>937 913 001</a><a class="btn wa" href="https://wa.me/34698951566?text=${text}" target="_blank" rel="noopener"><small>WhatsApp</small>698 951 566</a></div>
+  ${e.start ? `<p class="join-h" data-upd="${e.start}"></p>` : ''}</div>`);
   drawPlaces();
 }
 
@@ -67,7 +68,8 @@ function placesHTML(e) {
 }
 function drawPlaces() {
   $$('[data-places]').forEach((b) => (b.innerHTML = placesHTML({ start: b.dataset.places })));
-  $$('[data-wait]').forEach((b) => { const x = places[b.dataset.wait]; b.innerHTML = x?.hora ? `${x.espera ? 'Hi ha llista d\'espera per als torns complets.<br>' : ''}Actualitzat el ${+x.hora.slice(8, 10)}/${+x.hora.slice(5, 7)} a les ${x.hora.slice(11, 16)}` : ''; });
+  $$('[data-wait]').forEach((b) => (b.textContent = places[b.dataset.wait]?.espera ? 'Hi ha llista d\'espera per als torns complets.' : ''));
+  $$('[data-upd]').forEach((b) => { const x = places[b.dataset.upd]; b.textContent = x?.hora ? `Places actualitzades el ${+x.hora.slice(8, 10)}/${+x.hora.slice(5, 7)} a les ${x.hora.slice(11, 16)}` : ''; });
 }
 const loadPlaces = () => fetch('data/places.json', FRESH).then((r) => (r.ok ? r.json() : {})).then((d) => { places = d; drawPlaces(); }).catch(() => {});
 

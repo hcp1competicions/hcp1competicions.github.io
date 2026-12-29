@@ -1,5 +1,5 @@
 // Peces d'interfície compartides: estat de gestió, modal, tooltip, icones.
-import { h } from '../core/util.js?v=3f15b359';
+import { h } from '../core/util.js?v=07122901';
 
 export const state = { admin: false };
 const listeners = new Set();

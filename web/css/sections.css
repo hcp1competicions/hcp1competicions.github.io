@@ -1160,3 +1160,13 @@ img.av { object-fit: cover; }
 /* Resultats al mòbil en vertical: també l'HCP */
 @media (max-width: 600px) { #v-race .ti-res .rank.evp .hc { display: table-cell; width: 13%; padding: 0; font-size: 11px; } #v-race .ti-res .rank.evp th:is(.hc, .player, .pos, .n) { font-size: 10px; } #v-race .ti-res .rank.evp .pos { width: 10%; } #v-race .ti-res .rank.evp .player { width: 41%; font-size: 12px; } #v-race .ti-res .rank.evp td { height: 44px; } }
 @media (max-width: 350px) { #v-race .ti-res .rank.evp td.player { font-size: 11px; } }
+/* Quadre d'inscripció: la llista d'espera, en cursiva sota les places; quan s'han actualitzat, a baix de tot */
+.join .join-w { margin: 12px 0 18px; color: var(--navy); font-size: 13.5px; font-style: italic; } .join .join-h { margin: 16px 0 0; color: var(--ink-3); font-size: 11.5px; } .join :is(.join-w, .join-h):empty { display: none; }
+/* Pròxims al mòbil en vertical: nom, data a sota i botó a la dreta; les places surten en clicar Inscriure-m'hi */
+@media (max-width: 600px) {
+  .sched.soon .sc-row .pl-box { display: none; } .sched.soon .sc-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 8px; padding-top: 14px; padding-bottom: 14px; padding-right: 16px; }
+  .sched.soon .sc-row .sc-p { grid-row: 1; } .sched.soon .sc-row .sc-n { grid-column: 2; grid-row: 1; line-height: 21px; } .sched.soon .sc-row:not(.sc-h) .sc-d { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 5px; text-align: left; font-size: 12.5px; line-height: 17px; }
+  .sched.soon .sc-row .sc-b { grid-column: 3; grid-row: 1 / 3; margin: 0; align-self: center; } .sched.soon .sc-d i { display: inline; }
+}
+/* Mòbil en horitzontal: la data, una mica més separada del nom */
+@media (min-width: 601px) and (max-width: 1099px) { .sched .sc-row:not(.sc-h) .sc-d { margin-top: 5px; } }
