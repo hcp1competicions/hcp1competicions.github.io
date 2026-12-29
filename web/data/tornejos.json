@@ -3,11 +3,12 @@
   "modalitats": [
    [
     "Individual",
-    "puntua a la Race"
+    "Stableford",
+    "(Race to Handicap 1)"
    ],
    [
     "Per parelles",
-    "no puntua"
+    "Fourball stableford"
    ]
   ],
   "aproximacions": [
@@ -18,11 +19,11 @@
   "categories": [
    [
     "Scratch",
-    "masculí i femení"
+    "Masculí i femení"
    ],
    [
     "Handicap",
-    "inferior, superior, sènior i femení"
+    "Inferior, superior, sènior i femení"
    ]
   ]
  },
@@ -49,7 +50,52 @@
   "acabar": [
    "Sorteig de premis",
    "Aperitiu"
-  ]
+  ],
+  "inscrits": [
+   {
+    "name": "Antonio RUIZ",
+    "c2": "MARQUEZ",
+    "hcp": 10.5,
+    "dia": "Dissabte matí"
+   },
+   {
+    "name": "Esteve ORO",
+    "c2": "JOVER",
+    "hcp": -2.3,
+    "dia": "Dissabte matí"
+   },
+   {
+    "name": "Ferran PUJOL",
+    "c2": "RIBA",
+    "hcp": 18.0,
+    "dia": "Dissabte matí"
+   },
+   {
+    "name": "Jordi RIBA",
+    "c2": "MARTINEZ",
+    "hcp": 12.7,
+    "dia": "Dissabte matí"
+   },
+   {
+    "name": "Maria Jose BUERA",
+    "c2": "MUÑOZ",
+    "hcp": 21.0,
+    "dia": "Dissabte matí"
+   },
+   {
+    "id": "h001",
+    "name": "Pau ANDRES",
+    "c2": "CANAL",
+    "dia": "Dissabte matí"
+   },
+   {
+    "id": "h029",
+    "name": "Sergi ANDRES",
+    "c2": "CANAL",
+    "dia": "Dissabte matí"
+   }
+  ],
+  "prova": true
  },
  "guanyadors": {
   "Trofeu de Reis": {

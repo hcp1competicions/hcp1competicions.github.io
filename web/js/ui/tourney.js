@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=b9307fb8';
-import { DRAFT } from '../core/seasons.js?v=b9307fb8';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=c5f255cd';
+import { DRAFT } from '../core/seasons.js?v=c5f255cd';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['past', 'Guanyadors anteriors'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -45,7 +45,7 @@ function infoTab({ ev, t, weather }) {
     return `<div class="ti-dt"><div class="ti-date"><b>${x.getDate()}</b><span>${MONTHS[x.getMonth()]}</span></div><div><h3>${name}</h3>${hs ? `<p>${hs.map((k) => `<span>${k} h</span>`).join('')}</p>` : '<em>Hores per confirmar</em>'}</div></div>`;
   }).join('');
   // Sis caselles iguals: títol i un parell de línies, cada una amb el nom a l'esquerra i la dada al costat.
-  const rows = (l) => l.map(([k, v]) => `<p><span>${k}</span>${v ? `<b>${v}</b>` : ''}</p>`).join('');
+  const rows = (l) => l.map(([k, v, note]) => `<p><span>${k}</span>${v ? `<span>${v}${note ? ` <small>${note}</small>` : ''}</span>` : ''}</p>`).join('');
   const tile = (k, label, l) => `<div class="ti-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${l?.length ? rows(l) : '<p><span>Per confirmar</span></p>'}</div></div>`;
   const text = (l) => l?.map((x) => x.map(h));
   const cards = [
@@ -76,15 +76,15 @@ function pastTab({ past }) {
   }).join('')}</tbody></table>`).join('')}</div>`;
 }
 
-// Inscrits separats pel dia i l'hora en què juguen ("Dissabte 9:30"); si encara no se sap, a "Dia per confirmar".
+// Inscrits en els tres torns de sempre, un al costat de l'altre; l'hora surt de les hores de sortida del torneig.
+const TURNS = [['Dissabte matí', 'Dissabte', 0], ['Dissabte tarda', 'Dissabte', 1], ['Diumenge matí', 'Diumenge', 0]];
 function fieldTab({ ev, t, hcp }) {
-  if (!t.inscrits?.length) return '<p class="ti-none">La llista d\'inscrits a la modalitat individual sortirà aquí.</p>';
-  const order = (d) => (d ? (/^diu/i.test(d) ? 1e4 : 0) + (+(d.match(/(\d+):/) || [])[1] || 0) : 1e5), num = { Dissabte: ev.start, Diumenge: ev.date };
-  const label = (d) => { const [, day, hour] = d.match(/^(\S+)\s*(.*)$/); return `${day}${num[day] ? ` ${+num[day].slice(8)}` : ''}${hour ? ` · ${hour} h` : ''}`; };
-  return [...new Set(t.inscrits.map((p) => p.dia || ''))].sort((a, b) => order(a) - order(b)).map((d) => {
-    const l = t.inscrits.filter((p) => (p.dia || '') === d).sort((a, b) => a.name.localeCompare(b.name, 'ca'));
-    return `<section class="ti-box ti-turn"><h2>${d ? h(label(d)) : 'Dia per confirmar'}<span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}</span></h2><ol class="ti-field">${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol></section>`;
-  }).join('');
+  const all = t.inscrits || [];
+  return `${t.prova ? '<p class="ti-test">Llista de prova</p>' : ''}<div class="ti-turns">${TURNS.map(([name, day, i]) => {
+    const l = all.filter((p) => p.dia === name).sort((a, b) => a.name.localeCompare(b.name, 'ca')), hour = (t.hores || []).find(([d]) => d === day)?.[1][i], date = day === 'Dissabte' ? ev.start : ev.date;
+    return `<section class="ti-box"><h2><span>${name}</span><small>${[date && `${+date.slice(8)} de ${MONTHS[date.slice(5, 7) - 1]}`.replace(/ de (?=[ao])/, " d'"), hour && `${hour} h`].filter(Boolean).join(' · ')}</small></h2>
+      <p class="ti-count"><span>${l.length} ${l.length === 1 ? 'inscrit' : 'inscrits'}</span>${l.length ? '<span>Handicap</span>' : ''}</p>${l.length ? `<ol>${l.map((p) => `<li><span>${fullNameHTML({ ...p, last2: p.c2 })}</span><small>${hcp(p) == null ? '' : fmtHcp(hcp(p))}</small></li>`).join('')}</ol>` : ''}</section>`;
+  }).join('')}</div>`;
 }
 
 export function tourneyHTML(x) {
