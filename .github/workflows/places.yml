@@ -1,0 +1,25 @@
+name: Actualitza places
+on:
+  workflow_dispatch:
+    inputs:
+      dissabte: { description: 'Places lliures DISSABTE (número, o "ple"; buit = no canvia)', required: false, type: string }
+      diumenge: { description: 'Places lliures DIUMENGE (número, o "ple"; buit = no canvia)', required: false, type: string }
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: places }
+jobs:
+  desa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 .github/eines/places.py
+        env: { DISSABTE: '${{ inputs.dissabte }}', DIUMENGE: '${{ inputs.diumenge }}' }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/places.json
+          git diff --cached --quiet || (git commit -m "Actualitza places" && git pull --rebase && git push)
+  publica:
+    needs: desa
+    uses: ./.github/workflows/web.yml

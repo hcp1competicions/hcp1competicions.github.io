@@ -1011,6 +1011,10 @@ img.av { object-fit: cover; }
 @media (max-width: 350px) { .sched .sc-row { padding-right: 10px; } .sched.done .sc-row .sc-c { grid-template-columns: 74px minmax(0, 1fr); column-gap: 4px; grid-column: 1 / 4; padding-right: 64px; } .sched.done .sc-row .sc-c .pl { font-size: 10.5px; } .sched.done .sc-row .btn.sc-b { padding: 4px 6px; font-size: 10.5px; } .sched.done .sc-c:nth-of-type(1) { grid-row: 2; } .sched.done .sc-c:nth-of-type(2) { grid-row: 3; } .sched.done .sc-c:nth-of-type(3) { grid-row: 4; } }
 /* Inscriure-m'hi */
 .sched.soon .btn.sc-b { white-space: nowrap; }
-.join { text-align: center; } .join p { margin: 6px 0; } .join .join-tel { height: 48px; margin-top: 10px; padding: 0 28px; font-size: 20px; font-weight: 700; }
+.join { text-align: center; } .join p { margin: 6px 0; }
+.join-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .join-b .btn { flex-direction: column; gap: 1px; height: 58px; padding: 0 8px; font-size: 17px; font-weight: 700; } .join-b small { font-size: 11.5px; font-weight: 500; opacity: .85; }
+.join-b .wa { background: var(--green-ink); border-color: var(--green-ink); color: #fff; } .join-b .wa:hover { filter: brightness(1.1); }
+.join-p { display: flex; gap: 10px; margin: 14px 0 4px; } .join-p > div { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 92px; padding: 8px; border: 1px solid var(--line-2); border-radius: 10px; background: #f9fbfe; font-size: 12.5px; color: var(--ink-2); }
+.join-p b { font-size: 26px; line-height: 1.25; color: var(--navy); } .join-p .full b { font-size: 18px; color: var(--red); } .join .join-h { margin: 0 0 12px; font-size: 11.5px; color: var(--ink-3); }
 @media (max-width: 600px) { #modal:has(.join) { padding: 24px 16px; align-items: center; } #modal .modal-box:has(.join) { min-height: 0; border-radius: 14px; } }
 @media (max-width: 600px) { .sched.soon .sc-row .btn.sc-b { grid-column: 2 / 4; justify-self: end; margin-top: 4px; } }

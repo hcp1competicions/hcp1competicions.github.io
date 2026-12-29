@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=ff3d6713';
-import { posLabel } from '../core/points.js?v=ff3d6713';
-import { rulesHTML } from './rules.js?v=ff3d6713';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=ff3d6713';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=ff3d6713';
-import { seasonWinners, byMerit } from '../core/winners.js?v=ff3d6713';
-import { signups, onSignups } from './signup.js?v=ff3d6713';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=ff3d6713';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=e313d493';
+import { posLabel } from '../core/points.js?v=e313d493';
+import { rulesHTML } from './rules.js?v=e313d493';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=e313d493';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=e313d493';
+import { seasonWinners, byMerit } from '../core/winners.js?v=e313d493';
+import { signups, onSignups } from './signup.js?v=e313d493';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=e313d493';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -45,9 +45,28 @@ function eventData(ev) {
 // El botó de tornar porta a la pestanya que diu, encara que l'última oberta fos una altra.
 const bindBack = () => { $('[data-back]', root).onclick = (e) => { ui.tab = e.currentTarget.dataset.back; }; };
 
-// Botó "Inscriure-m'hi": de moment, les inscripcions es fan trucant al club.
-const showJoin = (e) => openModal(`<div class="confirm join"><h2 id="modalTitle">${h(e.name)}</h2>${e.date ? `<p>${fmtWeekend(e.start || e.date, e.date)}</p>` : ''}
-  <p>Per inscriure-t'hi, truca al club:</p><a class="btn primary join-tel" href="tel:+34937913001">937 913 001</a></div>`);
+// Botó "Inscriure-m'hi": de moment, les inscripcions es fan pel telèfon o el WhatsApp del club.
+function showJoin(e) {
+  const text = encodeURIComponent(`Hola! Em voldria inscriure al torneig ${e.name}${e.date ? ` (${fmtWeekend(e.start || e.date, e.date)})` : ''}.`);
+  openModal(`<div class="confirm join"><h2 id="modalTitle">${h(e.name)}</h2>${e.date ? `<p>${fmtWeekend(e.start || e.date, e.date)}</p>` : ''}
+  <div id="joinPlaces" aria-live="polite"></div>
+  <p>Per inscriure-t'hi, contacta amb el club:</p>
+  <div class="join-b"><a class="btn primary" href="tel:+34937913001"><small>Telèfon</small>937 913 001</a><a class="btn wa" href="https://wa.me/34698951566?text=${text}" target="_blank" rel="noopener"><small>WhatsApp</small>698 951 566</a></div></div>`);
+  drawPlaces(e);
+}
+
+// Places lliures de cada dia. Les escriu el club amb el formulari "Actualitza places"; si no n'hi ha, no surt res.
+// Es tornen a llegir cada mig minut mentre la finestra és oberta.
+function drawPlaces(e) {
+  const box = $('#joinPlaces');
+  if (!box || !e.start) return;
+  fetch('data/places.json', FRESH).then((r) => (r.ok ? r.json() : {})).then((all) => {
+    const x = all[e.start], days = [['ds', 'Dissabte', e.start], ['dg', 'Diumenge', e.date]].filter(([k]) => Number.isInteger(x?.[k]));
+    box.innerHTML = days.length ? `<div class="join-p">${days.map(([k, l, d]) => `<div class="${x[k] ? '' : 'full'}"><span>${l} ${+d.slice(8)}</span><b>${x[k] || 'Complet'}</b>${x[k] ? `<span>${x[k] === 1 ? 'plaça lliure' : 'places lliures'}</span>` : ''}</div>`).join('')}</div>
+      <p class="join-h">Actualitzat el ${+x.hora.slice(8, 10)}/${+x.hora.slice(5, 7)} a les ${x.hora.slice(11, 16)}</p>` : '';
+  }).catch(() => {});
+  setTimeout(() => { if (box.isConnected && $('#modal').classList.contains('on')) drawPlaces(e); }, 30000);
+}
 
 // Botó "Resultats" del calendari. La categoria triada aquí no canvia la de la classificació.
 function showResults(i) {
