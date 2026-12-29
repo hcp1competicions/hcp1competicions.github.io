@@ -1,9 +1,9 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=001c3ac5';
-import { DRAFT } from '../core/seasons.js?v=001c3ac5';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=b846a855';
+import { DRAFT } from '../core/seasons.js?v=b846a855';
 
-const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
+const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits'], ['live', 'Live']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
 const DAYS = ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'];
 const dayName = (d) => { const x = new Date(`${d}T12:00:00`); return `${DAYS[x.getDay()]} ${x.getDate()}`; };
@@ -107,11 +107,42 @@ function courseTab({ t }) {
   return `<section class="ti-box ti-course">${head(`Mides ${t.mides}`, `${total} m`)}${nine(0)}${nine(9)}</section>`;
 }
 
+// Live: la classificació en temps real de la federació, incrustada i retallada (sense la seva capçalera).
+// La pàgina fa 665 px: LV.x i LV.y són l'inici de la taula. En vertical es veuen dos talls: posició i noms, i el resultat.
+// t.live: [{ nom, url, alt }]; url és la de l'iframe de pitch.cat (/lluis/DetallCompet…) i alt, l'alçada de la taula en píxels.
+const LV = { x: 8, y: 218, w: 681, all: [8, 665], names: [8, 276], score: [622, 51] };
+function liveTab({ t }) {
+  if (!t.live?.length) return '<p class="ti-none">La classificació en directe sortirà aquí quan comenci el torneig.</p>';
+  return `<div class="ti-stack">${t.live.map((l) => `<section class="ti-box">${head(h(l.nom), '<i class="lv-dot"></i>En directe')}
+    <p class="ti-count"><span>Resultats provisionals</span><a href="${h(l.web)}" target="_blank" rel="noopener">pitch.cat ↗</a></p>
+    <div class="lv" data-lv="${h(l.url)}" data-alt="${+l.alt}"></div></section>`).join('')}</div>`;
+}
+let lvStop = null;
+export function mountLive(root) {
+  lvStop?.(); lvStop = null;
+  const boxes = [...root.querySelectorAll('.lv')];
+  if (!boxes.length) return;
+  const draw = (box) => {
+    const W = box.clientWidth, narrow = W < 560, cuts = narrow ? [LV.names, LV.score] : [LV.all], k = Math.min(W / cuts.reduce((n, [, w]) => n + w, 0), 1.35), H = +box.dataset.alt;
+    if (box.childElementCount !== cuts.length) box.innerHTML = cuts.map((_, i) => `<div><iframe src="${h(box.dataset.lv)}" title="Classificació en directe${i ? ', resultats' : ''}" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`).join('');
+    cuts.forEach(([x, w], i) => {
+      const d = box.children[i], f = d.firstChild;
+      d.style.cssText = `width:${w * k}px;height:${H * k}px`;
+      f.style.cssText = `width:${LV.w}px;height:${H + LV.y}px;transform:scale(${k}) translate(${-x}px,${-LV.y}px)`;
+    });
+  };
+  const ro = new ResizeObserver(() => boxes.forEach(draw));
+  boxes.forEach((b) => { draw(b); ro.observe(b); });
+  // Es recarrega cada 2 minuts, i els dos talls alhora perquè les files no es desquadrin.
+  const id = setInterval(() => { if (!document.hidden) boxes.forEach((b) => b.querySelectorAll('iframe').forEach((f) => { f.src = b.dataset.lv; })); }, 120000);
+  lvStop = () => { ro.disconnect(); clearInterval(id); };
+}
+
 export function tourneyHTML(x) {
   const tabs = TABS, tab = tabs.some(([k]) => k === x.tab) ? x.tab : 'info';
   return `<div class="crumb"><div class="wrap"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a></div></div>
   <div class="top"><div class="wrap ti-top"><div class="sec-head"><p class="ti-n">${x.ev.i + 1}<sup>a</sup> prova · Race to HCP1</p><h1>${h(x.ev.name)}</h1>${x.ev.date ? `<p class="ti-d">${longDates(x.ev.start, x.ev.date)}</p>` : ''}</div>
     ${x.open ? '<button type="button" class="ti-join" data-tjoin>Inscriure-m\'hi</button>' : ''}</div></div>
   <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>` : ''}
-    ${{ info: infoTab, camp: courseTab, cartell: posterTab, past: pastTab, field: fieldTab }[tab](x)}</div>`;
+    ${{ info: infoTab, camp: courseTab, cartell: posterTab, past: pastTab, field: fieldTab, live: liveTab }[tab](x)}</div>`;
 }

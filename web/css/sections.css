@@ -1118,5 +1118,10 @@ img.av { object-fit: cover; }
 .ti-w { border: 1px solid var(--navy); } #v-race .ti-turns .ti-count, #v-race .ti-past th { padding-top: 0; padding-bottom: 0; background: #eef2fb; border: 0; color: var(--navy); font-size: 12px; font-weight: 600; line-height: 34px; } #v-race .ti-past th:nth-child(2) { text-align: left; } #v-race .ti-past th.yr { padding-left: 20px; font-size: 12px; } #v-race .ti-past tbody tr:first-child td { border-top: 1px solid var(--line); }
 @media (max-width: 600px) { #v-race .ti :is(.ti-box, .ti-w) > h2 { font-size: 12.5px; line-height: 34px; } #v-race .ti-box > h2 { padding: 0 14px; } #v-race .ti-past th.yr { padding-left: 14px; } }
 /* El camp: "Anada" i "Tornada" com a subtítols fins, igual que la fila d'inscrits */
-#v-race .ti-course .ti-count { display: flex; justify-content: space-between; margin: 0; padding: 0 20px; background: #eef2fb; color: var(--navy); font-size: 12px; font-weight: 600; line-height: 34px; } .ti-course .ti-count, .ti-course ol + .ti-count { border-bottom: 1px solid var(--line); } .ti-course ol + .ti-count { border-top: 1px solid var(--line); }
-@media (max-width: 600px) { #v-race .ti-course .ti-count { padding: 0 14px; } }
+#v-race .ti-stack .ti-count, #v-race .ti-course .ti-count { display: flex; justify-content: space-between; margin: 0; padding: 0 20px; background: #eef2fb; color: var(--navy); font-size: 12px; font-weight: 600; line-height: 34px; } .ti-course .ti-count, .ti-course ol + .ti-count { border-bottom: 1px solid var(--line); } .ti-course ol + .ti-count { border-top: 1px solid var(--line); }
+@media (max-width: 600px) { #v-race .ti-stack .ti-count, #v-race .ti-course .ti-count { padding: 0 14px; } }
+/* Live: classificació de la federació, incrustada */
+.lv { display: flex; justify-content: center; overflow: hidden; background: #fff; } .lv > div { flex: none; overflow: hidden; } .lv iframe { display: block; border: 0; transform-origin: 0 0; } .ti-stack .ti-count a { color: inherit; font-weight: 500; }
+.lv-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #d22f3a; animation: lv 1.6s ease-in-out infinite; } @keyframes lv { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .lv-dot { animation: none; } }
+@media (max-width: 350px) { #v-race .ti .subtabs button { font-size: 10.5px; } }
+#v-race .ti h2 > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #v-race .ti h2 small { flex: none; }

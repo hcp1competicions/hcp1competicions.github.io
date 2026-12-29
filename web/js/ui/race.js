@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=001c3ac5';
-import { posLabel } from '../core/points.js?v=001c3ac5';
-import { YEARS } from '../core/seasons.js?v=001c3ac5';
-import { rulesHTML } from './rules.js?v=001c3ac5';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=001c3ac5';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=001c3ac5';
-import { tourneyHTML } from './tourney.js?v=001c3ac5';
-import { seasonWinners, byMerit } from '../core/winners.js?v=001c3ac5';
-import { signups, onSignups } from './signup.js?v=001c3ac5';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=001c3ac5';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=b846a855';
+import { posLabel } from '../core/points.js?v=b846a855';
+import { YEARS } from '../core/seasons.js?v=b846a855';
+import { rulesHTML } from './rules.js?v=b846a855';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=b846a855';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=b846a855';
+import { tourneyHTML, mountLive } from './tourney.js?v=b846a855';
+import { seasonWinners, byMerit } from '../core/winners.js?v=b846a855';
+import { signups, onSignups } from './signup.js?v=b846a855';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=b846a855';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -107,6 +107,7 @@ const nextEvent = (evs) => evs.find((e) => !e.played && (!e.date || e.date >= to
 function renderTourney(ev) {
   root.innerHTML = tourneyHTML({ year: ui.year, ev, tab: ui.ttab, t: { ...tourneys.tots, ...tourneys[ev.start] }, weather, past: pastWinners(ev.name), open: nextEvent(cur().scratch.events) === ev, hcp: (p) => live[p.id] ?? p.hcp });
   bindBack();
+  mountLive(root);
   $$('[data-ttab]', root).forEach((b) => (b.onclick = () => { ui.ttab = b.dataset.ttab; render(); $(`[data-ttab="${ui.ttab}"]`, root).focus(); }));
   $('[data-tjoin]', root)?.addEventListener('click', () => showJoin(ev));
 }
