@@ -54,49 +54,12 @@
   ],
   "inscrits": [
    {
-    "name": "Antonio RUIZ",
-    "c2": "MARQUEZ",
-    "hcp": 10.5,
-    "dia": "Dissabte matí"
-   },
-   {
-    "name": "Esteve ORO",
-    "c2": "JOVER",
-    "hcp": -2.3,
-    "dia": "Dissabte matí"
-   },
-   {
-    "name": "Ferran PUJOL",
-    "c2": "RIBA",
-    "hcp": 18.0,
-    "dia": "Dissabte matí"
-   },
-   {
-    "name": "Jordi RIBA",
-    "c2": "MARTINEZ",
-    "hcp": 12.7,
-    "dia": "Dissabte matí"
-   },
-   {
-    "name": "Maria Jose BUERA",
-    "c2": "MUÑOZ",
-    "hcp": 21.0,
-    "dia": "Dissabte matí"
-   },
-   {
-    "id": "h001",
-    "name": "Pau ANDRES",
-    "c2": "CANAL",
-    "dia": "Dissabte matí"
-   },
-   {
     "id": "h029",
     "name": "Sergi ANDRES",
     "c2": "CANAL",
     "dia": "Dissabte matí"
    }
   ],
-  "prova": true,
   "live": [
    {
     "nom": "Els Dimarts de Semar",

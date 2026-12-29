@@ -1,8 +1,9 @@
 // Perfil d'un jugador: xifres de la temporada, millors resultats, desglossament per temporades i historial.
 // sets: { any: { scratch, femenina, handicap } }, tal com els construeix race.js.
-import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=cee26c08';
-import { posLabel } from '../core/points.js?v=cee26c08';
-import { eventLink } from './event.js?v=cee26c08';
+import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=56e14ebe';
+import { backHTML } from './shared.js?v=56e14ebe';
+import { posLabel } from '../core/points.js?v=56e14ebe';
+import { eventLink } from './event.js?v=56e14ebe';
 
 const LABEL = { scratch: 'Scratch masculí', femenina: 'Scratch femení', handicap: 'HCP indistint' };
 const BEST = 10; // files de "Millors resultats"
@@ -60,9 +61,8 @@ const palmaresHTML = (list) => (list ? `<section><h2>Palmarès</h2><div class="p
 export function playerHTML(p, sets, photos, palmares) {
   const r = p.row, held = p.table.events.filter((e) => e.played).length;
   const stats = r && [['Posició', posLabel(r.rank, r.tied)], ['R2H points', fmtInt(r.pts)], ['Proves', `${r.pj}<small> de ${held}</small>`], ['Victòries', r.wins], ['Podis', r.wins + r.seconds + r.thirds], ['Top 10', r.top10]];
-  // De dalt a baix: tornar enrere (clar), jugador (blau) i què es mira (temporada i classificació, clar).
-  return `<div class="crumb"><div class="wrap"><a class="pback" data-back="taula" href="#race">← Classificació</a></div></div>
-  <div class="top ptop"><div class="wrap">
+  // De dalt a baix: tornar enrere i jugador (blau) i què es mira (temporada i classificació, clar).
+  return `<div class="top ptop"><div class="wrap ti-top">${backHTML('taula', 'Classificació')}
       <div class="pid">${avatarHTML(p.who, photos)}<div><h1>${fullNameHTML(p.who)}</h1><p>HCP ${fmtHcp(p.who.hcp)}</p></div></div>
   </div></div>
   <div class="wrap pwrap">

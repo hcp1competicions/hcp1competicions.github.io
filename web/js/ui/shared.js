@@ -1,5 +1,5 @@
 // Peces d'interfície compartides: estat de gestió, modal, tooltip, icones.
-import { h } from '../core/util.js?v=cee26c08';
+import { h } from '../core/util.js?v=56e14ebe';
 
 export const state = { admin: false };
 const listeners = new Set();
@@ -53,6 +53,8 @@ export function showTip(html, x, y) {
 export const hideTip = () => tipEl().classList.remove('on');
 window.addEventListener('scroll', hideTip, { passive: true });
 
+// Botó de tornar enrere, igual a totes les pàgines: una fletxa rodona dins la capçalera blava, a l'esquerra del títol.
+export const backHTML = (tab, name) => `<a class="pback" data-back="${tab}" href="#race" aria-label="Tornar: ${name}" title="${name}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 10h-13M9 4.500 3.500 10 9 15.500"/></svg></a>`;
 export const icon = {
   up: '<svg viewBox="0 0 10 10"><path d="M5 1 9.5 8h-9z" fill="currentColor"/></svg>',
   down: '<svg viewBox="0 0 10 10"><path d="M5 9 .5 2h9z" fill="currentColor"/></svg>',
