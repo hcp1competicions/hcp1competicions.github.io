@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=aa6775ef';
-import { DRAFT } from '../core/seasons.js?v=aa6775ef';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=2139997f';
+import { DRAFT } from '../core/seasons.js?v=2139997f';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -91,9 +91,9 @@ function fieldTab({ ev, t, hcp }) {
   }).join('')}</div>`;
 }
 
-// Targeta de joc de l'HCP1: [metres, HCP] de cada forat. FCPP, 1.465 m; EPPA, 1.199 m (totals de hcp1.es; forats de la targeta de pitchputt.es).
+// Targeta de joc de l'HCP1: [metres, HCP] de cada forat. FCPP, 1.469 m (forat 10, 66 m, confirmat pel club); EPPA, 1.199 m (pitchputt.es).
 const CARDS = {
-  FCPP: [[60, 16], [66, 18], [69, 5], [79, 10], [72, 13], [94, 4], [79, 14], [70, 9], [64, 17], [62, 12], [71, 15], [94, 8], [70, 11], [83, 3], [90, 6], [108, 2], [116, 7], [118, 1]],
+  FCPP: [[60, 16], [66, 18], [69, 5], [79, 10], [72, 13], [94, 4], [79, 14], [70, 9], [64, 17], [66, 12], [71, 15], [94, 8], [70, 11], [83, 3], [90, 6], [108, 2], [116, 7], [118, 1]],
   EPPA: [[60, 16], [66, 15], [57, 8], [61, 17], [72, 9], [57, 13], [79, 3], [70, 2], [64, 14], [62, 4], [67, 11], [75, 10], [70, 7], [55, 6], [66, 12], [85, 1], [60, 18], [73, 5]],
 };
 function courseTab({ t }) {
