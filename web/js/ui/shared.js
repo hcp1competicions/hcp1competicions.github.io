@@ -1,5 +1,5 @@
 // Peces d'interfície compartides: estat de gestió, modal, tooltip, icones.
-import { h } from '../core/util.js?v=ca4e1731';
+import { h } from '../core/util.js?v=cee26c08';
 
 export const state = { admin: false };
 const listeners = new Set();
@@ -67,6 +67,7 @@ export const icon = {
   silRace: '<svg class="sil" viewBox="0 0 16 24" aria-hidden="true"><path d="M1.500 1h13c-.3 6-1.700 10.300-4.700 13-.6.6-.8 1.500-.8 2.500V18h2.500l.8 2H3.700l.8-2H7v-1.500c0-1-.2-1.900-.8-2.500C3.200 11.300 1.800 7 1.500 1zM2.500 21h11v2.500h-11z"/></svg>',
   silMatch: '<svg class="sil" viewBox="0 0 16 24" aria-hidden="true"><path d="M1.500.5h4.700L8 5.500l1.800-5h4.700l-3.600 9H5.100z"/><path fill-rule="evenodd" d="M8 9.500a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm1.300 3.200H7.600l-2 1.300v1.900l1.500-.8v5.200h2.200z"/></svg>',
   silClub: '<svg class="sil" viewBox="0 0 22 24" aria-hidden="true"><path d="M5.500 1h11v6.500c0 3.800-1.700 6.200-4.300 7V18h2.300l.8 2H6.700l.8-2h2.300v-3.500c-2.600-.8-4.300-3.200-4.300-7zM5.500 21h11v2.500h-11z"/><path fill="none" stroke="currentColor" stroke-width="1.700" d="M5.800 3.800H1.500c0 4 1.500 6 5 6.700M16.200 3.800h4.300c0 4-1.500 6-5 6.700"/></svg>',
+  podium: '<svg class="podi" viewBox="0 0 20 18" aria-hidden="true"><path d="M7.500 6h5v11h-5z"/><path d="M1.500 9.500h6V17h-6zM12.500 11.500h6V17h-6z"/><circle cx="10" cy="2.500" r="1.500"/></svg>',
   trophy: '<svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M9 17h6"/></svg>',
   play: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg>',
   pause: '<svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',

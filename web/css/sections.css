@@ -1132,6 +1132,12 @@ img.av { object-fit: cover; }
 .rules { font-size: 14px; } .rules h3, .annex { font-size: 15px; } .rules-box h2 { font-size: 18px; } .ptsall h4 { font-size: 13px; }
 .ptg { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--n), auto); grid-auto-columns: minmax(0, 1fr); column-gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 12px; font-variant-numeric: tabular-nums; } .ptg li { display: flex; justify-content: space-between; padding: 3px 8px; border-bottom: 1px solid var(--line); } .ptg b { color: var(--navy); }
 @media (max-width: 600px) { .rules { font-size: 13px; } .rules h3, .annex { font-size: 14px; } .rules-box h2 { font-size: 16px; } .ptg { grid-template-rows: repeat(var(--m), auto); column-gap: 10px; } }
-/* Botó "Resultats": la mateixa píndola que "Inscriure-m'hi" */
-#v-race .sc-row .btn.sc-b { position: relative; height: 28px; min-height: 0; padding: 0 13px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 28px; white-space: nowrap; } #v-race .sc-row .btn.sc-b::after { content: ''; position: absolute; inset: -8px -6px; } #v-race .sc-row .btn.sc-b:hover { background: var(--navy-2); }
-@media (max-width: 999px) { #v-race .sc-row .btn.sc-b { height: 26px; padding: 0 10px; font-size: 11.5px; line-height: 26px; } } @media (max-width: 385px) { #v-race .sc-row .btn.sc-b { padding: 0 8px; font-size: 11px; } }
+/* Botó "Resultats": discret, sense omplir, amb un podi; en vertical, només el podi */
+#v-race .sc-row .btn.sc-b { position: relative; gap: 6px; height: 28px; min-height: 0; padding: 0 11px; border: 1px solid #b9c5e2; border-radius: 999px; background: transparent; color: var(--navy); font-size: 12px; font-weight: 500; white-space: nowrap; } #v-race .sc-row .btn.sc-b::after { content: ''; position: absolute; inset: -8px -6px; } #v-race .sc-row .btn.sc-b:hover { border-color: var(--navy); background: #fff; }
+.podi { flex: none; width: 15px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+@media (max-width: 999px) { #v-race .sc-row .btn.sc-b { height: 26px; padding: 0 9px; font-size: 11.5px; } }
+@media (max-width: 600px) { #v-race .sc-row .btn.sc-b { width: 34px; height: 34px; padding: 0; } #v-race .sc-row .btn.sc-b span { display: none; } .podi { width: 17px; height: 16px; } }
+/* Inscrits: més aire entre el nom i l'HCP. Reglament: tota l'amplada i justificat a l'ordinador */
+#v-race .ti-list > *, #v-race .ti-list li { column-gap: 28px; } @media (min-width: 900px) and (max-width: 1140px) { #v-race .ti-list > *, #v-race .ti-list li { column-gap: 16px; } } @media (max-width: 360px) { #v-race .ti-list > *, #v-race .ti-list li { column-gap: 14px; } }
+@media (min-width: 601px) { .rules, .rules ~ .ptsall { max-width: none; } .rules p, .rules li li { text-align: justify; hyphens: auto; } .ptg { column-gap: 28px; } }
+#v-race .subtabs .lv-dot { width: 7px; height: 7px; margin-right: 5px; vertical-align: 1px; }

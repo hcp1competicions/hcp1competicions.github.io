@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, el camp, inscrits, live i guanyadors anteriors.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=ca4e1731';
-import { DRAFT } from '../core/seasons.js?v=ca4e1731';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=cee26c08';
+import { DRAFT } from '../core/seasons.js?v=cee26c08';
 
 const TABS = [['info', 'Informació'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['past', 'Guanyadors<span class="nv"> anteriors</span>']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -109,7 +109,8 @@ function courseTab({ t }) {
 // Live: la classificació en temps real de la federació, incrustada i retallada (sense la seva capçalera).
 // La taula comença a LV.x, LV.y i fa LV.w px. t.live: [{ nom, url, web, alt }]; url és la de l'iframe de pitch.cat
 // (/lluis/DetallCompet…) i alt, l'alçada de la taula. L'alçada real no es pot llegir i a l'iPhone les files són més
-// altes: s'hi deixa un 15 % de marge i, si encara faltés lloc, la taula es pot moure.
+// altes: s'hi deixa un 15 % de marge.
+// scrolling="no" és per a la nitidesa: el Safari pinta a part els iframes que es poden moure i, en ampliar-los, surten borrosos.
 const LV = { x: 8, y: 218, w: 665, slack: 1.15 };
 function liveTab({ ev, t }) {
   if (!t.live?.length) return '<p class="ti-none">La classificació en directe sortirà aquí quan comenci el torneig.</p>';
@@ -123,9 +124,9 @@ export function mountLive(root) {
   const boxes = [...root.querySelectorAll('.lv')];
   if (!boxes.length) return;
   const draw = (box) => {
-    // Amplada sencera al mòbil vertical; ampliada fins a 1,25 en horitzontal i 1,5 a l'ordinador.
-    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.25 : 1.5), H = Math.round(box.dataset.alt * LV.slack);
-    if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació en directe" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
+    // Amplada sencera al mòbil vertical; ampliada fins a 1,1 en horitzontal i 1,35 a l'ordinador.
+    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.1 : 1.35), H = Math.round(box.dataset.alt * LV.slack);
+    if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació en directe" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
     const d = box.firstChild;
     d.style.cssText = `width:${LV.w * k}px;height:${H * k}px`;
     d.firstChild.style.cssText = `width:${LV.w + 2 * LV.x}px;height:${H + LV.y}px;transform:scale(${k}) translate(${-LV.x}px,${-LV.y}px)`;
@@ -142,6 +143,6 @@ export function tourneyHTML(x) {
   return `<div class="crumb"><div class="wrap"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a></div></div>
   <div class="top"><div class="wrap ti-top"><div class="sec-head"><p class="ti-n">${x.ev.i + 1}<sup>a</sup> prova · Race to HCP1</p><h1>${h(x.ev.name)}</h1>${x.ev.date ? `<p class="ti-d">${longDates(x.ev.start, x.ev.date)}</p>` : ''}</div>
     ${x.open ? '<button type="button" class="ti-join" data-tjoin>Inscriure-m\'hi</button>' : ''}</div></div>
-  <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>` : ''}
+  <div class="wrap ti">${tabs.length > 1 ? `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ttab="${k}" aria-selected="${k === tab}">${k === 'live' && x.t.live?.length ? '<i class="lv-dot"></i>' : ''}${l}</button>`).join('')}</div>` : ''}
     ${{ info: infoTab, camp: courseTab, past: pastTab, field: fieldTab, live: liveTab }[tab](x)}</div>`;
 }

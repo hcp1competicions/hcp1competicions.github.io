@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=ca4e1731';
-import { posLabel } from '../core/points.js?v=ca4e1731';
-import { YEARS } from '../core/seasons.js?v=ca4e1731';
-import { rulesHTML } from './rules.js?v=ca4e1731';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=ca4e1731';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=ca4e1731';
-import { tourneyHTML, mountLive } from './tourney.js?v=ca4e1731';
-import { seasonWinners, byMerit } from '../core/winners.js?v=ca4e1731';
-import { signups, onSignups } from './signup.js?v=ca4e1731';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=ca4e1731';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=cee26c08';
+import { posLabel } from '../core/points.js?v=cee26c08';
+import { YEARS } from '../core/seasons.js?v=cee26c08';
+import { rulesHTML } from './rules.js?v=cee26c08';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=cee26c08';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=cee26c08';
+import { tourneyHTML, mountLive } from './tourney.js?v=cee26c08';
+import { seasonWinners, byMerit } from '../core/winners.js?v=cee26c08';
+import { signups, onSignups } from './signup.js?v=cee26c08';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=cee26c08';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -297,7 +297,7 @@ function eventRow(e, isNext) {
   return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}"${isNext ? ' aria-current="true"' : ''}>
     <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? dateHTML(e) : ''}</span><a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>
     ${e.played ? CATS.map(champ).join('') : `<div class="pl-box"${e.start ? ` data-places="${e.start}"` : ''}>${placesHTML(e)}</div>`}
-    ${e.played ? `<button type="button" class="btn sc-b" data-ev="${e.i}" aria-label="Resultats de ${h(e.name)}">Resultats</button>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : !isNext ? '<span class="sc-b sc-st">Properament</span>' : `<button type="button" class="sc-b sc-join" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
+    ${e.played ? `<button type="button" class="btn sc-b" data-ev="${e.i}" aria-label="Resultats de ${h(e.name)}">${icon.podium}<span>Resultats</span></button>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : !isNext ? '<span class="sc-b sc-st">Properament</span>' : `<button type="button" class="sc-b sc-join" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
 }
 
 const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar les dades. Recarrega la pàgina.' : 'Carregant…');
