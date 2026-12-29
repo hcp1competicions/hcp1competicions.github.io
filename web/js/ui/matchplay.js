@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=fb84331c';
-import { makeDraw, validateDraw } from '../core/draw.js?v=fb84331c';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=fb84331c';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=fb84331c';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=fb84331c';
-import { signups, signupsReady, onSignups } from './signup.js?v=fb84331c';
-import { DRAFT } from '../core/seasons.js?v=fb84331c';
-import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=fb84331c';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=97cb1dda';
+import { makeDraw, validateDraw } from '../core/draw.js?v=97cb1dda';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=97cb1dda';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=97cb1dda';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=97cb1dda';
+import { signups, signupsReady, onSignups } from './signup.js?v=97cb1dda';
+import { DRAFT } from '../core/seasons.js?v=97cb1dda';
+import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=97cb1dda';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
@@ -278,9 +278,9 @@ function rivalsHTML(id, st) {
   return `<div class="rivals"><div class="rv-h">Bombo ${pot(id)} · HCP ${fmtHcp(p.hcp)}<span class="rv-t"> · PJ ${st.pj} · PG ${st.pg} · PE ${st.pe} · PP ${st.pp}</span></div>
   ${s.draw ? '' : '<div class="rv-0">Els tres partits sortiran quan s\'hagi fet el sorteig.</div>'}${myMatches(s, id).map((m) => {
     const o = s.byId.get(m.a === id ? m.b : m.a), r = s.results[m.id], k = outcome(s, m, id);
-    const sc = (mine) => `<em>${k === 'E' ? 'AS' : (k === 'V' && mine) || (k === 'D' && !mine) ? h(r.score) : ''}</em>`;
+    const sc = (mine) => `<em>${(k === 'V' && mine) || (k === 'D' && !mine) ? h(r.score) : ''}</em>`;
     return `<div class="rv"><span class="rv-j">Jornada ${m.round}<small>Bombo ${pot(o.id)}</small></span>
-      <div class="fx k-${k || 'n'}${k ? '' : ' pend'}">${sc(true)}<span class="fx-a${k === 'V' ? ' win' : ''}">${pName(p)}</span><span class="fx-c"><i>${k ? '–' : 'vs'}</i></span><span class="fx-b${k === 'D' ? ' win' : ''}">${pName(o)}</span>${sc(false)}</div></div>`;
+      <div class="fx k-${k || 'n'}${k ? '' : ' pend'}">${sc(true)}<span class="fx-a${k === 'V' ? ' win' : ''}">${pName(p)}</span><span class="fx-c">${k === 'E' ? '<b class="as-m">AS</b>' : `<i>${k ? '–' : 'vs'}</i>`}</span><span class="fx-b${k === 'D' ? ' win' : ''}">${pName(o)}</span>${sc(false)}</div></div>`;
   }).join('')}</div>`;
 }
 
@@ -312,12 +312,11 @@ function fixRow(m, alt) {
       <div class="fx-c">${r && r.winner !== 'as' ? `<select data-score="${m.id}" aria-label="Resultat">${opts}<option value="">— esborrar</option></select>` : `<button class="as${r?.winner === 'as' ? ' on' : ''}" data-as="${m.id}">AS</button>`}</div>
       <button class="fx-b${r?.winner === 'b' ? ' win' : ''}" data-win="${m.id}:b" aria-pressed="${r?.winner === 'b'}">${pName(B)}</button></div>`;
   }
-  const sc = (side) => `<em>${!r ? '' : r.winner === 'as' ? 'AS' : r.winner === side ? h(r.score) : ''}</em>`;
+  // Un sol resultat a la dreta: al costat del guanyador; si és empat o encara no s'ha jugat, al mig dels dos.
   const cls = (side) => (!r || r.winner === 'as' ? '' : r.winner === side ? ' win' : ' lose');
   return `<div class="fx${r ? '' : ' pend'}${alt ? ' alt' : ''}">
-    ${sc('a')}<span class="fx-a${cls('a')}">${pName(A)}</span>
-    <span class="fx-c">${r ? '<i>–</i>' : '<i>vs</i>'}</span>
-    <span class="fx-b${cls('b')}">${pName(B)}</span>${sc('b')}</div>`;
+    <span class="fx-a${cls('a')}">${pName(A)}</span><span class="fx-b${cls('b')}">${pName(B)}</span>
+    <em class="at-${r ? r.winner : 'no'}">${!r ? 'Per jugar' : r.winner === 'as' ? 'AS' : h(r.score)}</em></div>`;
 }
 
 /* ------------------------- SORTEIG ------------------------- */

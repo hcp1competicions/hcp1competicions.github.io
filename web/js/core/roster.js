@@ -1,6 +1,6 @@
 // De les inscripcions als bombos: categoria per hàndicap, places i ordre.
-import { hcpValue, shortName } from './util.js?v=fb84331c';
-import { MP_CATS } from './demo.js?v=fb84331c';
+import { hcpValue, shortName } from './util.js?v=97cb1dda';
+import { MP_CATS } from './demo.js?v=97cb1dda';
 
 // "(+)2,4", "+2,4" o "2,4" → número (negatiu = plus). Retorna null si no és un hàndicap.
 export function parseHcp(text) {

@@ -1227,7 +1227,7 @@ img.av { object-fit: cover; }
 .stk .k-n { font-weight: 500; } .rv-t { display: none; } @media (max-width: 600px) { .rv-t { display: inline; } }
 @media (max-width: 350px) { #v-matchplay .fx:not(.admin) { padding-left: 8px; padding-right: 8px; grid-template-columns: 34px minmax(0, 1fr) 14px minmax(0, 1fr) 34px; } #v-matchplay .rv .fx { padding: 0; } #v-matchplay .fx-a, #v-matchplay .fx-b { font-size: 10.5px; } .fx em { font-size: 11px; } }
 @media (orientation: landscape) and (max-height: 500px) { #v-matchplay .top { padding: 0; margin-bottom: 10px; } #v-matchplay .top .sec-head { padding: 14px 0 15px; } #v-matchplay .top .sec-head h1 { font-size: 25px; } #v-matchplay .top .sec-head p { margin-top: 4px; font-size: 13px; } }
-@media (min-width: 601px) { #v-matchplay .rv .fx { grid-template-columns: 58px minmax(0, 215px) 36px minmax(0, 215px) 58px; justify-content: center; } }
+@media (min-width: 601px) { #v-matchplay .rv .fx { grid-template-columns: 58px minmax(0, 215px) 54px minmax(0, 215px) 58px; justify-content: center; } }
 /* Classificació: eliminats en vermell; ratxa, només la lletra amb color */
 .zb.z-out { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 1px #f0c4c8; } .legend .z-out { background: #e8a0a6; }
 .stk i { background: none; font-size: 14px; } @media (max-width: 1000px) { .stk i { font-size: 13px; } } @media (max-width: 600px) { .stk i { font-size: 12.5px; } }
@@ -1236,10 +1236,17 @@ img.av { object-fit: cover; }
 #v-matchplay .mp-cal { display: block; } .mp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .mp-col + .mp-col { border-left: 1px solid #c9d2e8; } .mp-rd { display: none; }
 #v-matchplay .mp-cols .fix-j { position: static; height: 38px; }
 #v-matchplay .mp-cols .fx, #v-matchplay .mp-cols .fx:not(.admin) { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-content: center; min-height: 58px; padding: 8px 16px; }
-#v-matchplay .mp-cols .fx-a { grid-area: 1 / 1; text-align: left; } #v-matchplay .mp-cols .fx-b { grid-area: 2 / 1; text-align: left; } .mp-cols .fx em:first-child { grid-area: 1 / 2; } .mp-cols .fx em:last-child { grid-area: 2 / 2; } .mp-cols .fx:not(.admin) .fx-c { display: none; }
+#v-matchplay .mp-cols .fx-a { grid-area: 1 / 1; text-align: left; } #v-matchplay .mp-cols .fx-b { grid-area: 2 / 1; text-align: left; } .mp-cols .fx em { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; } .mp-cols .fx em.at-a { grid-area: 1 / 2; } .mp-cols .fx em.at-b { grid-area: 2 / 2; } .mp-cols .fx:not(.admin) .fx-c { display: none; }
 #v-matchplay .mp-cols .fx .fn, #v-matchplay .mp-cols .fx .ln, #v-matchplay .mp-cols .fx .sn { display: inline; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 14px; line-height: 1.35; }
 #v-matchplay .mp-cols .fx.admin { grid-template-columns: minmax(0, 1fr) 78px; padding: 6px 10px; } .mp-cols .fx.admin .fx-c { grid-area: 1 / 2 / 3 / 3; } .mp-cols .fx.admin button:is(.fx-a, .fx-b) { min-height: 32px; }
 @media (max-width: 1000px) { #v-matchplay .mp-cols .fx:not(.admin) { padding: 7px 10px; min-height: 52px; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 12.5px; } .mp-cols .fx em { font-size: 12px; } #v-matchplay .mp-cols .fix-j { padding: 0 10px; } }
 @media (max-width: 760px) { #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 11.5px; } #v-matchplay .mp-cols .fx:not(.admin) { gap: 2px 4px; padding: 7px 8px; } .mp-cols .fx em { font-size: 11px; } }
 @media (max-width: 600px) { .mp-cols { grid-template-columns: 1fr; } .mp-col:not(.on) { display: none; } .mp-rd { display: flex; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 13.5px; } #v-matchplay .mp-cols .fx:not(.admin) { padding: 8px 14px; min-height: 56px; } .mp-cols .fx em { font-size: 13px; } }
 @media (min-width: 601px) and (max-width: 1000px) { .mp-cols:has(.admin) { grid-template-columns: 1fr; } .mp-cols:has(.admin) .mp-col:not(.on) { display: none; } .mp-cal:has(.admin) .mp-rd { display: flex; } }
+/* Partits amb més aire, files alternes i els pendents en gris amb "Per jugar" */
+#v-matchplay .mp-cols .fx:not(.admin) { min-height: 80px; padding: 13px 24px; gap: 7px 12px; background: #fff; } #v-matchplay .mp-cols .fx.alt { background: #eff4fd; } #v-matchplay .mp-cols .fix-j { padding: 0 24px; }
+#v-matchplay .mp-cols .fx.pend :is(.fx-a, .fx-b) { color: #687491; } #v-matchplay .mp-cols .fx.pend :is(.fn, .ln, .ln2) { font-weight: 400; } #v-matchplay .mp-cols .fx em.at-no { font-size: 11.5px; font-weight: 500; font-style: italic; color: #687491; }
+@media (max-width: 1000px) { #v-matchplay .mp-cols .fx:not(.admin) { min-height: 70px; padding: 11px 14px; gap: 5px 8px; } #v-matchplay .mp-cols .fix-j { padding: 0 14px; } #v-matchplay .mp-cols .fx em.at-no { font-size: 10.5px; } }
+@media (max-width: 760px) { #v-matchplay .mp-cols .fx:not(.admin) { padding: 10px 10px; gap: 5px 4px; } #v-matchplay .mp-cols .fix-j { padding: 0 10px; } #v-matchplay .mp-cols .fx em.at-no { display: none; } }
+@media (max-width: 600px) { #v-matchplay .mp-cols .fx:not(.admin) { min-height: 74px; padding: 12px 20px; gap: 6px 10px; } #v-matchplay .mp-cols .fix-j { padding: 0 20px; } #v-matchplay .mp-cols .fx em.at-no { display: block; font-size: 11.5px; } }
+.rv .as-m { display: inline-block; padding: 4px 7px; border-radius: 6px; color: var(--k); background: var(--kb); font-size: 12px; line-height: 1.2; } @media (max-width: 600px) { #v-matchplay .rv .fx { grid-template-columns: 40px minmax(0, 1fr) 30px minmax(0, 1fr) 40px; } .rv .as-m { padding: 3px 4px; font-size: 11px; } }
