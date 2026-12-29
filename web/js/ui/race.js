@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=b211809e';
-import { posLabel } from '../core/points.js?v=b211809e';
-import { rulesHTML } from './rules.js?v=b211809e';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=b211809e';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=b211809e';
-import { seasonWinners, byMerit } from '../core/winners.js?v=b211809e';
-import { signups, onSignups } from './signup.js?v=b211809e';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=b211809e';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=27625e98';
+import { posLabel } from '../core/points.js?v=27625e98';
+import { rulesHTML } from './rules.js?v=27625e98';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=27625e98';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=27625e98';
+import { seasonWinners, byMerit } from '../core/winners.js?v=27625e98';
+import { signups, onSignups } from './signup.js?v=27625e98';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=27625e98';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -147,7 +147,7 @@ function render() {
   if (ui.player) { renderPlayer(); return; }
   if (ui.event != null) { renderEvent(); return; }
   const evs = cur()?.scratch.events || [], next = evs.find((e) => !e.played);
-  const TABS = [['taula', 'Classificació'], ['proves', 'Calendari'], ['regles', 'Reglament'], ['premis', 'Guanyadors']];
+  const TABS = [['taula', 'Classificació'], ['proves', 'Calendari'], ['premis', 'Guanyadors'], ['regles', 'Reglament']];
   root.innerHTML = `
   <div class="top"><div class="wrap">
     <div class="sec-head">

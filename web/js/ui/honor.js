@@ -1,11 +1,11 @@
 // Quadre d'Honor: els campions de cada temporada i el quadre físic del club.
 // No s'hi posa mai cap nom a mà: surten de les competicions quan acaben. El que falta queda en blanc.
-import { oneNameHTML } from '../core/util.js?v=b211809e';
-import { posLabel } from '../core/points.js?v=b211809e';
-import { raceChampions, raceFinals, setTitles } from './race.js?v=b211809e';
-import { mpChampions, mpReached } from './matchplay.js?v=b211809e';
-import { SAMPLE } from './honor-sample.js?v=b211809e';
-import { $$, icon } from './shared.js?v=b211809e';
+import { oneNameHTML } from '../core/util.js?v=27625e98';
+import { posLabel } from '../core/points.js?v=27625e98';
+import { raceChampions, raceFinals, setTitles } from './race.js?v=27625e98';
+import { mpChampions, mpReached } from './matchplay.js?v=27625e98';
+import { SAMPLE } from './honor-sample.js?v=27625e98';
+import { $$, icon } from './shared.js?v=27625e98';
 
 const TRIAL = 2026, FIRST = 2027; // temporada de prova i primera d'oficial
 const ui = { view: String(TRIAL) };
@@ -45,8 +45,8 @@ function season(year) {
   const cc = trial ? SAMPLE.cc : {}; // el Club Championship encara és una simulació: no dona noms
   return [
     { title: 'Race to Handicap 1', cup: icon.cupRace, sil: icon.silRace, sub: 'Ordre de mèrit anual', main: [['Campió', race.scratch], ['Campiona', race.femenina]], rest: [['Campió handicap', race.handicap]] },
-    { title: 'Match Play', cup: icon.cupMatch, sil: icon.silMatch, sub: 'Campionat del club', sample: trial, main: [['Campió', mp.absoluta?.champion], ['Campiona', mp.femenina?.champion]], rest: [['Campió segona', mp.segona?.champion], ['Campió tercera', mp.tercera?.champion]] },
-    { title: 'Club Championship', cup: icon.cupClub, sil: icon.silClub, sub: 'Stroke play', sample: trial, main: [['Campió', cc.absoluta], ['Campiona', cc.femenina]], rest: [['Campió segona', cc.segona], ['Campió tercera', cc.tercera]] },
+    { title: 'Match Play', cup: icon.cupMatch, sil: icon.silMatch, sub: 'Torneig per eliminatòries', sample: trial, main: [['Campió', mp.absoluta?.champion], ['Campiona', mp.femenina?.champion]], rest: [['Campió segona', mp.segona?.champion], ['Campió tercera', mp.tercera?.champion]] },
+    { title: 'Club Championship', cup: icon.cupClub, sil: icon.silClub, sub: 'Campionat del club · Stroke play', sample: trial, main: [['Campió', cc.absoluta], ['Campiona', cc.femenina]], rest: [['Campió segona', cc.segona], ['Campió tercera', cc.tercera]] },
   ];
 }
 
@@ -60,7 +60,7 @@ function boardHTML(year) {
 
 // Una fila per temporada, amb la mateixa disposició que tindrà el quadre penjat al club: només campió i campiona scratch.
 function wallHTML() {
-  const years = Array.from({ length: 10 }, (_, i) => TRIAL + i), show = (p) => nameOf(p) || '<i class="ln-e"></i>';
+  const years = Array.from({ length: 10 }, (_, i) => TRIAL + i), show = (p) => nameOf(p) || '';
   // Al mòbil en vertical no hi caben sis noms per fila: surt una taula per competició (.wall-v).
   return `<div class="wall"><div class="wall-in">
     <div class="wall-t"><div><img src="assets/logo-hcp1.png" alt=""><b>Quadre d'Honor</b><small>Escola de Golf i Pitch &amp; Putt HCP1</small></div></div>

@@ -454,7 +454,6 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .wall tbody th { padding: 0 0 0 28px; font: 700 18px/1 var(--display); color: #fff; text-align: left; } .wall tbody tr { border-bottom: 1px solid rgba(255, 255, 255, .16); }
 .wall td { height: 52px; padding: 0 8px; vertical-align: middle; text-align: center; font-size: 14px; white-space: nowrap; } .wall td .ln { font-weight: 700; }
 .wall td:nth-child(even), .wall-l th:nth-child(odd), .wall thead th[colspan] { border-left: 1px solid rgba(255, 255, 255, .22); }
-.ln-e { display: block; width: 74%; margin: 12px auto 0; border-bottom: 1px dotted rgba(255, 255, 255, .4); }
 /* Race 2026, temporada de prova */
 .trial { margin-bottom: 16px; font-size: 14px; line-height: 1.55; } .lnk { padding: 0; border: 0; background: none; color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .win h2 small { display: block; margin-top: 2px; font: 500 12.5px/1.3 var(--ui); color: #c9d1ea; }
@@ -910,7 +909,7 @@ img.av { object-fit: cover; }
   .wall-h { display: none; } .wall .wall-v { display: table; } .wall-in { padding-bottom: 0; } .wall thead th { padding: 6px; } .wall thead .wall-l th { padding: 3px 6px; font-size: 11px; }
   .wall .wall-v th:first-child:not([colspan]) { width: 60px; } .wall .wall-v thead th[colspan] { width: auto; border-left: 0; } .wall .wall-v .wall-l th:nth-child(odd) { border-left: 0; } .wall .wall-v td { height: 30px; font-size: 12.5px; border-left: 0; white-space: nowrap; } .wall .wall-v td .fn, .wall .wall-v td .ln { display: inline; }
 }
-@media (max-width: 600px) and (orientation: portrait) { .wall-v .ln-e { margin-top: 8px; } .wall-v tbody th { font-size: 13.5px; } .wall-v thead .cup { height: 24px; } .wall-t img { height: 40px; } .wall-t b { font-size: 20px; } .wall-t small { font-size: 12px; } .wall-t div { padding: 8px 0; } }
+@media (max-width: 600px) and (orientation: portrait) { .wall-v tbody th { font-size: 13.5px; } .wall-v thead .cup { height: 24px; } .wall-t img { height: 40px; } .wall-t b { font-size: 20px; } .wall-t small { font-size: 12px; } .wall-t div { padding: 8px 0; } }
 @media (max-width: 1000px) and (orientation: landscape) { .wall td { height: 38px; font-size: 12px; } .wall thead th { padding: 7px 4px; } .wall thead .wall-l th { padding: 4px; } .wall thead .cup { height: 26px; } .wall thead b { font-size: 13.5px; } .wall-t img { height: 40px; } .wall-t b { font-size: 20px; } .wall-t div { padding: 7px 0; } .wall tbody th { padding-left: 10px; font-size: 14px; } }
 @media (max-width: 640px) and (orientation: landscape) { .wall td { font-size: 11px; } .wall thead b { font-size: 12px; } .wall thead span { gap: 5px; } .wall tbody th { padding-left: 6px; font-size: 12.5px; } }
 /* Vista d'un any: tres columnes en horitzontal i targetes més baixes al mòbil */
@@ -923,3 +922,10 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) and (orientation: portrait) { .wall .wall-v { table-layout: auto; } .wall .wall-v th:first-child:not([colspan]) { width: 54px; padding-left: 12px; } .wall .wall-v td { width: 44%; padding: 0 3px; } }
 @media (max-width: 350px) and (orientation: portrait) { .wall .wall-v td { font-size: 11px; } }
 @media (max-width: 640px) and (orientation: landscape) { .wall td { padding: 0 2px; font-size: 10.5px; } }
+/* Targetes de cada any: franja, noms i files de sota a la mateixa alçada a les tres, encara que faltin noms */
+.hq-m > div { display: flex; flex-direction: column; } .hq-m > div p { margin-top: auto; margin-bottom: auto; padding-top: 6px; } .hq dl { display: grid; grid-auto-rows: 1fr; } .hq dl > div { align-items: center; }
+@media (min-width: 1000px), (orientation: landscape) { .hq-c { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; } }
+/* Calendari en vertical: la data i el botó Resultats, amb més marge a la dreta */
+@media (max-width: 600px) { .sc-row { padding-left: 14px; padding-right: 26px; } }
+@media (max-width: 380px) { .sc-row { padding-left: 10px; padding-right: 20px; } }
+.hq-c header { align-content: center; } .hq dl > div { align-content: center; }
