@@ -2,9 +2,9 @@ name: Actualitza places
 on:
   workflow_dispatch:
     inputs:
-      dissabte: { description: 'Places OCUPADES dissabte, de 0 a 76 (buit = no canvia)', required: false, type: string }
-      tarda: { description: 'Places OCUPADES dissabte a les 15 h, si hi ha torn (buit = no canvia)', required: false, type: string }
-      diumenge: { description: 'Places OCUPADES diumenge, de 0 a 76 (buit = no canvia)', required: false, type: string }
+      dissabte: { description: 'Places OCUPADES dissabte 9:30, de 0 a 76 (buit = no canvia)', required: false, type: string }
+      tarda: { description: 'Places OCUPADES dissabte 15:00, si hi ha torn (buit = no canvia)', required: false, type: string }
+      diumenge: { description: 'Places OCUPADES diumenge 9:30, de 0 a 76 (buit = no canvia)', required: false, type: string }
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: places }
 jobs:
