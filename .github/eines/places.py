@@ -1,9 +1,10 @@
-"""Desa a web/data/places.json les places lliures del proper torneig. Les xifres arriben del formulari "Actualitza places"."""
+"""Desa a web/data/places.json les places lliures del proper torneig. Al formulari "Actualitza places" s'hi escriuen les OCUPADES."""
 import json, os, sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+MAXIM = 76  # places per dia
 DATA = Path(__file__).resolve().parents[2] / 'web/data'
 
 
@@ -16,9 +17,9 @@ def llegeix(text, abans):
         return None
     if t in ('ple', 'plena', 'complet', 'completa'):
         return 0
-    if t.isascii() and t.isdigit() and int(t) <= 500:
-        return int(t)
-    sys.exit(f'No entenc "{text}": hi va un número, "ple" o un guió.')
+    if t.isascii() and t.isdigit() and int(t) <= MAXIM:
+        return MAXIM - int(t)
+    sys.exit(f'No entenc "{text}": hi van les places ocupades, de 0 a {MAXIM}, "ple" o un guió.')
 
 
 def main():
@@ -33,7 +34,7 @@ def main():
     abans = tot.get(inici, {})
     tot[inici] = {'ds': llegeix(os.environ.get('DISSABTE', ''), abans.get('ds')), 'dg': llegeix(os.environ.get('DIUMENGE', ''), abans.get('dg')), 'hora': ara.isoformat(timespec='minutes')}
     f.write_text(json.dumps(tot, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{nom} ({inici}): dissabte {tot[inici]["ds"]}, diumenge {tot[inici]["dg"]}')
+    print(f'Places lliures, {nom} ({inici}): dissabte {tot[inici]["ds"]}, diumenge {tot[inici]["dg"]}')
 
 
 main()

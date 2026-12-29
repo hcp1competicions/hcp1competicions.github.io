@@ -1,11 +1,11 @@
 // Quadre d'Honor: els campions de cada temporada i el quadre físic del club.
 // No s'hi posa mai cap nom a mà: surten de les competicions quan acaben. El que falta queda en blanc.
-import { oneNameHTML } from '../core/util.js?v=e313d493';
-import { posLabel } from '../core/points.js?v=e313d493';
-import { raceChampions, raceFinals, setTitles } from './race.js?v=e313d493';
-import { mpChampions, mpReached } from './matchplay.js?v=e313d493';
-import { SAMPLE } from './honor-sample.js?v=e313d493';
-import { $$, icon } from './shared.js?v=e313d493';
+import { oneNameHTML } from '../core/util.js?v=2a505efa';
+import { posLabel } from '../core/points.js?v=2a505efa';
+import { raceChampions, raceFinals, setTitles } from './race.js?v=2a505efa';
+import { mpChampions, mpReached } from './matchplay.js?v=2a505efa';
+import { SAMPLE } from './honor-sample.js?v=2a505efa';
+import { $$, icon } from './shared.js?v=2a505efa';
 
 const TRIAL = 2026, FIRST = 2027; // temporada de prova i primera d'oficial
 const ui = { view: String(TRIAL) };

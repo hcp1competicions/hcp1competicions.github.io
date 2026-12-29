@@ -2,8 +2,8 @@ name: Actualitza places
 on:
   workflow_dispatch:
     inputs:
-      dissabte: { description: 'Places lliures DISSABTE (número, o "ple"; buit = no canvia)', required: false, type: string }
-      diumenge: { description: 'Places lliures DIUMENGE (número, o "ple"; buit = no canvia)', required: false, type: string }
+      dissabte: { description: 'Places OCUPADES dissabte, de 0 a 76 (buit = no canvia)', required: false, type: string }
+      diumenge: { description: 'Places OCUPADES diumenge, de 0 a 76 (buit = no canvia)', required: false, type: string }
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: places }
 jobs:
