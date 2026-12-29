@@ -1,20 +1,21 @@
 // Quadre d'Honor: els campions de cada temporada i el quadre físic del club.
 // No s'hi posa mai cap nom a mà: surten de les competicions quan acaben. El que falta queda en blanc.
-import { oneNameHTML } from '../core/util.js?v=abdfa691';
-import { posLabel } from '../core/points.js?v=abdfa691';
-import { raceChampions, raceFinals, setTitles } from './race.js?v=abdfa691';
-import { mpChampions, mpReached } from './matchplay.js?v=abdfa691';
-import { SAMPLE } from './honor-sample.js?v=abdfa691';
-import { $$, icon } from './shared.js?v=abdfa691';
+import { oneNameHTML } from '../core/util.js?v=780ee790';
+import { posLabel } from '../core/points.js?v=780ee790';
+import { YEARS } from '../core/seasons.js?v=780ee790';
+import { raceChampions, raceFinals, setTitles } from './race.js?v=780ee790';
+import { mpChampions, mpReached } from './matchplay.js?v=780ee790';
+import { SAMPLE } from './honor-sample.js?v=780ee790';
+import { $$, icon } from './shared.js?v=780ee790';
 
-const TRIAL = 2026, FIRST = 2027; // temporada de prova i primera d'oficial
-const ui = { view: String(TRIAL) };
+const TRIAL = 2026, FIRST = 2027, START = +YEARS[0]; // temporada de prova, primera d'oficial i primera que es veu
+const ui = { view: String(START) };
 let root;
 
 export function initHonor(el) { root = el; render(); setTitles(titlesById, palmaresOf); addEventListener('mp-loaded', () => setTitles(titlesById, palmaresOf)); }
 export function refreshHonor() { if (root) render(); }
 
-const seasons = () => Array.from({ length: Math.max(2, new Date().getFullYear() - TRIAL + 2) }, (_, i) => TRIAL + i);
+const seasons = () => Array.from({ length: Math.max(FIRST, new Date().getFullYear() + 1) - START + 1 }, (_, i) => START + i);
 
 // Palmarès d'un jugador a les tres competicions: títols (campió o campiona), millor actuació i altres títols (handicap, segona, tercera).
 function palmaresOf(id) {
@@ -60,7 +61,7 @@ function boardHTML(year) {
 
 // Una fila per temporada, amb la mateixa disposició que tindrà el quadre penjat al club: només campió i campiona scratch.
 function wallHTML() {
-  const years = Array.from({ length: 10 }, (_, i) => TRIAL + i), show = (p) => nameOf(p) || '';
+  const years = Array.from({ length: 10 }, (_, i) => START + i), show = (p) => nameOf(p) || '';
   // Al mòbil en vertical no hi caben sis noms per fila: surt una taula per competició (.wall-v).
   return `<div class="wall"><div class="wall-in">
     <div class="wall-t"><div><img src="assets/logo-hcp1.png" alt=""><b>Quadre d'Honor</b><small>Escola de Golf i Pitch &amp; Putt HCP1</small></div></div>
@@ -80,10 +81,10 @@ function render() {
   </div></div>
   <div class="wrap">
     <div class="honor-bar">
-      <div class="seg" role="group" aria-label="Vista">${seg('view', ui.view, [[TRIAL, TRIAL], [FIRST, FIRST], ['wall', 'Quadre del club']])}</div>
+      <div class="seg" role="group" aria-label="Vista">${seg('view', ui.view, [...YEARS.map((y) => [y, y]), ['wall', 'Quadre del club']])}</div>
     </div>
     ${ui.view === 'wall' ? wallHTML() : boardHTML(+ui.view)}
-    ${ui.view === String(FIRST) ? '' : `<div class="legend-box race-note"><b>${TRIAL}:</b> ${SAMPLE ? 'els campions de la Race són reals. Els del Match Play i el Club Championship són un exemple.' : 'temporada de prova de la Race, sense premis.'}</div>`}
+    ${ui.view === String(FIRST) || START === FIRST ? '' : `<div class="legend-box race-note"><b>${TRIAL}:</b> ${SAMPLE ? 'els campions de la Race són reals. Els del Match Play i el Club Championship són un exemple.' : 'temporada de prova de la Race, sense premis.'}</div>`}
   </div>`;
   $$('[data-view]', root).forEach((b) => (b.onclick = () => { ui.view = b.dataset.view; render(); }));
 }

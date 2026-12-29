@@ -1,12 +1,13 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=abdfa691';
-import { posLabel } from '../core/points.js?v=abdfa691';
-import { rulesHTML } from './rules.js?v=abdfa691';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=abdfa691';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=abdfa691';
-import { seasonWinners, byMerit } from '../core/winners.js?v=abdfa691';
-import { signups, onSignups } from './signup.js?v=abdfa691';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=abdfa691';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=780ee790';
+import { posLabel } from '../core/points.js?v=780ee790';
+import { YEARS } from '../core/seasons.js?v=780ee790';
+import { rulesHTML } from './rules.js?v=780ee790';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=780ee790';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=780ee790';
+import { seasonWinners, byMerit } from '../core/winners.js?v=780ee790';
+import { signups, onSignups } from './signup.js?v=780ee790';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=780ee790';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -15,8 +16,8 @@ const CATS = [
 ];
 const PAGE = 40, FRESH = { cache: 'no-cache' }; // les dades, sempre l'última versió
 // S'obre la temporada 2027 quan ja té resultats.
-const ui = { year: '2026', cat: 'scratch', tab: 'taula', q: '', open: null, all: false, hash: null, player: null, event: null, pyear: null, pchosen: null, pcat: null };
-const sets = { 2026: null, 2027: null }; // null = carregant; 'error' = no s'ha pogut carregar
+const ui = { year: YEARS[0], cat: 'scratch', tab: 'taula', q: '', open: null, all: false, hash: null, player: null, event: null, pyear: null, pchosen: null, pcat: null };
+const sets = Object.fromEntries(YEARS.map((y) => [y, null])); // null = carregant; 'error' = no s'ha pogut carregar
 let root, photos = {}, live = {};
 // Handicap actual de la federació, si l'hem consultat. És només per ensenyar-lo: els desempats van amb el de les proves (r.hcp).
 // Títols de cada jugador (els dona el Quadre d'Honor): surten com a siluetes al costat del nom.
@@ -31,7 +32,8 @@ const cur = () => ok(ui.year);
 export const isRaceHash = (hash) => /^#(race$|jugador-h\d+$|prova-\d{4}-\d+$)/.test(hash);
 export function showRace(hash) {
   if (root.innerHTML && ui.hash === hash) return;
-  const ev = hash.match(/^#prova-(\d{4})-(\d+)$/);
+  let ev = hash.match(/^#prova-(\d{4})-(\d+)$/);
+  if (ev && !YEARS.includes(ev[1])) ev = null; // un enllaç vell d'una temporada que aquí no es veu: la classificació
   Object.assign(ui, { hash, player: hash.match(/^#jugador-(h\d+)$/)?.[1] || null, event: ev ? +ev[2] - 1 : null, pyear: ui.year, pchosen: null, pcat: ui.cat });
   if (ev) Object.assign(ui, { year: ev[1], tab: 'proves', open: null, cal: 'done' });
   render();
@@ -122,7 +124,7 @@ function addSurnames() {
 
 // Per a l'inici: la temporada 2027 si ja té resultats; si no, el rànquing del 2026.
 export function raceSummary() {
-  const evs = ok('2027')?.scratch.events || [], year = ok('2027')?.scratch.rows.length ? '2027' : '2026', rows = ok(year)?.scratch.rows || [];
+  const evs = ok('2027')?.scratch.events || [], year = ok('2027')?.scratch.rows.length ? '2027' : YEARS[0], rows = ok(year)?.scratch.rows || [];
   return { next: evs.find((e) => !e.played), held: evs.filter((e) => e.played).length, total: evs.length, year, top: rows.slice(0, 5), count: rows.length };
 }
 
@@ -179,7 +181,7 @@ function render() {
       <h1>Race to Handicap 1</h1>
       <p>${ui.year === TRIAL ? 'Temporada de prova, sense premis.' : 'Cada prova suma punts al rànquing anual.'}</p>
     </div>
-    <label class="year"><span>Temporada</span><select id="raceYear">${['2026', '2027'].map((y) => `<option${y === ui.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
+    <label class="year"><span>Temporada</span><select id="raceYear">${YEARS.map((y) => `<option${y === ui.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
   </div></div>
   <div class="wrap">
     <div class="subtabs" role="tablist">
