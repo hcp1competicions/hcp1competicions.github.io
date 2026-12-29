@@ -1,7 +1,7 @@
 // Resultats d'una prova: a pàgina sencera (#prova-<any>-<número>) i en finestra emergent, amb la mateixa taula.
-import { h, fullNameHTML, shortName, fmtHcp, fmtInt, fmtWeekend, parClass, parNum, stableford } from '../core/util.js?v=2139997f';
-import { posLabel } from '../core/points.js?v=2139997f';
-import { playerLink } from './player.js?v=2139997f';
+import { h, fullNameHTML, shortName, fmtHcp, fmtInt, fmtWeekend, parClass, parNum, stableford } from '../core/util.js?v=846f4c17';
+import { posLabel } from '../core/points.js?v=846f4c17';
+import { playerLink } from './player.js?v=846f4c17';
 
 export const eventLink = (year, i) => `#prova-${year}-${i + 1}`;
 

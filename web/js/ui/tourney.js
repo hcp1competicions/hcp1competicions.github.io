@@ -1,7 +1,7 @@
 // Pàgina d'un torneig que encara no s'ha jugat (#prova-<any>-<número>): informació, cartell, guanyadors anteriors i inscrits.
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=2139997f';
-import { DRAFT } from '../core/seasons.js?v=2139997f';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=846f4c17';
+import { DRAFT } from '../core/seasons.js?v=846f4c17';
 
 const TABS = [['info', 'Informació'], ['cartell', 'Cartell'], ['camp', 'El camp'], ['past', 'Guanyadors<span class="nv"> anteriors</span>'], ['field', 'Inscrits']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -100,8 +100,7 @@ function courseTab({ t }) {
   const c = CARDS[t.mides];
   if (!c) return `<div class="ti-box ti-none">${todo()}</div>`;
   const sum = (l) => l.reduce((n, [m]) => n + m, 0), total = sum(c).toLocaleString('de-DE', { useGrouping: 'always' });
-  const long = Math.max(...c.map(([m]) => m));
-  const nine = (from) => { const l = c.slice(from, from + 9); return `<h2><span>Forats ${from + 1} a ${from + 9}</span><small>${sum(l)} m</small></h2><ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b><span class="ti-len" aria-hidden="true"><span style="width:${Math.round((m / long) * 100)}%"></span></span></li>`).join('')}</ol>`; };
+  const nine = (from) => { const l = c.slice(from, from + 9); return `<h2><span>${from ? 'Tornada' : 'Anada'}</span><small>${sum(l)} m</small></h2><ol class="ti-hs" start="${from + 1}">${l.map(([m, x], i) => `<li><p><i><span class="sr">Forat </span>${from + i + 1}</i><small>HCP ${x}</small></p><b>${m}<small> m</small></b></li>`).join('')}</ol>`; };
   return `<section class="ti-box ti-course">${nine(0)}${nine(9)}<p class="ti-sum"><span>18 forats, mides ${t.mides}</span><span>${total} m</span></p></section>`;
 }
 
