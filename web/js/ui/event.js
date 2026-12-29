@@ -1,7 +1,7 @@
 // Resultats d'una prova: a pàgina sencera (#prova-<any>-<número>) i en finestra emergent, amb la mateixa taula.
-import { h, fullNameHTML, shortName, fmtHcp, fmtInt, fmtWeekend, parClass, parNum, stableford } from '../core/util.js?v=c9dab173';
-import { posLabel } from '../core/points.js?v=c9dab173';
-import { playerLink } from './player.js?v=c9dab173';
+import { h, fullNameHTML, shortName, fmtHcp, fmtInt, fmtWeekend, parClass, parNum, stableford } from '../core/util.js?v=58b798cb';
+import { posLabel } from '../core/points.js?v=58b798cb';
+import { playerLink } from './player.js?v=58b798cb';
 
 export const eventLink = (year, i) => `#prova-${year}-${i + 1}`;
 
@@ -12,8 +12,9 @@ const tableHTML = ({ res }) => `<table class="rank evp"><thead><tr><th class="po
       <td class="n hc">${fmtHcp(r.h)}</td><td class="n pr ${parClass(parNum(r.score))}">${h(r.score)}</td><td class="n sb">${stableford(r.score)}</td><td class="n r2">${fmtInt(r.points)}</td></tr>`).join('')}</tbody></table>`;
 
 // x: { year, ev, cats, cat, res }. cats: categories amb resultats en aquesta prova; res: files ordenades { p, rank, tied, score, points, h }.
-export const eventHTML = (x) => `<div class="top"><div class="wrap">
-    <div class="sec-head"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a><h1>${h(x.ev.name)}</h1><p>${infoHTML(x)}</p></div>
+export const eventHTML = (x) => `<div class="crumb"><div class="wrap"><a class="pback" data-back="proves" href="#race">← Calendari ${x.year}</a></div></div>
+  <div class="top"><div class="wrap">
+    <div class="sec-head"><h1>${h(x.ev.name)}</h1><p>${infoHTML(x)}</p></div>
   </div></div>
   <div class="wrap"><div class="panel race-panel ev-panel"><div class="panel-h">${segHTML(x)}</div>${tableHTML(x)}</div></div>`;
 

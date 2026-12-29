@@ -946,7 +946,28 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) and (orientation: portrait) {
   :is(#v-race, #v-honor) .top { padding: 0; margin-bottom: 12px; } :is(#v-race, #v-honor) .top .sec-head { padding: 21px 0 22px; }
   :is(#v-race, #v-honor) .top .kicker { margin-bottom: 7px; font-size: 11px; } :is(#v-race, #v-honor) .top .sec-head h1 { font-size: 22px; } :is(#v-race, #v-honor) .top .sec-head p { margin-top: 7px; font-size: 13px; line-height: 1.4; }
-  #v-race .top .wrap { position: relative; display: block; } .year { position: absolute; right: 14px; top: 37px; display: block; padding: 0; } .year span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .year select { padding: 5px 32px 5px 14px; font-size: 16px; font-weight: 500; line-height: 1.3; border-color: #7f92c8; background-position: right 12px center; transform: scale(.8125); transform-origin: 100% 0; }
+  #v-race .top .wrap { position: relative; display: block; } #v-race .top .year { position: absolute; right: 14px; top: 20px; display: grid; justify-items: end; gap: 3px; padding: 0; } .top .year span { font-size: 11px; line-height: 15px; }
+  .top .year select { width: 88px; margin-bottom: -5px; padding: 7px 30px 7px 16px; font-size: 16px; font-weight: 600; line-height: 1.3; background-position: right 12px center; transform: scale(.875); transform-origin: 100% 0; }
 }
 @media (min-width: 601px) and (max-width: 1000px) and (pointer: coarse) { .race-panel .panel-h { padding-top: 11px; padding-bottom: 11px; } .race-panel .seg { padding: 2px; border-radius: 8px; } .race-panel .seg button { padding: 9px 13px; font-size: 12.5px; line-height: 16px; } }
+/* Perfil i pàgina d'una prova: tornar enrere en una franja clara, fora del blau */
+.crumb { background: var(--bg-2); border-bottom: 1px solid var(--line); } .crumb .wrap { padding-top: 6px; padding-bottom: 6px; }
+.crumb .pback { margin: 0; padding: 4px 0; border: 0; border-radius: 0; color: var(--navy); font-size: 13.5px; font-weight: 600; } .crumb .pback:hover { background: none; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+#v-race .ptop { padding: 0; margin-bottom: 0; } .ptop .pid { padding: 18px 0; gap: 18px; } .ptop .av { width: 72px; height: 72px; font-size: 24px; } .ptop h1 { font-size: clamp(20px, 2.6vw, 30px); margin: 0 0 4px; }
+/* Què es mira: temporada i classificació, sobre blanc */
+.pctl { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; padding: 16px 0 14px; }
+.pyear { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.pyear select { appearance: none; padding: 7px 34px 7px 14px; border: 1px solid var(--line-2); border-radius: 9px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230a2064' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--navy); font: 700 14px/1.3 var(--display); cursor: pointer; }
+.pcat { margin: 0; } .pcat button { padding: 6px 14px; font-size: 13px; } .pcat button[aria-pressed=true] { background: var(--navy); color: #fff; }
+/* Xifres de la temporada: una sola caixa blanca, sis columnes iguals */
+.pstats { gap: 0; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; }
+.pstats div { padding: 13px 6px 14px; border-left: 1px solid var(--line); text-align: center; } .pstats div:first-child { border-left: 0; }
+.pstats dt { font-size: 12px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; } .pstats dd { margin-top: 4px; font-size: 20px; } .pstats dd small { font-size: 12.5px; font-weight: 500; }
+.pstats div:nth-child(-n+2) { background: var(--navy-soft); }
+@media (max-width: 860px) { .ptop .pid { padding: 13px 0; gap: 14px; } .ptop .av { width: 54px; height: 54px; font-size: 18px; } .ptop p { font-size: 13.5px; } .pctl { padding: 12px 0; } .pstats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pstats div { padding: 9px 4px 10px; } .pstats dt { font-size: 11.5px; } .pstats dd { margin-top: 2px; font-size: 17px; } .pstats dd small { font-size: 11.5px; } .pwrap section { margin-top: 22px; } }
+@media (max-width: 600px) {
+  .pctl { justify-content: space-between; gap: 10px; } .pyear span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pyear select { font-size: 14px; padding: 7px 30px 7px 12px; } .pcat { flex: 1; flex-wrap: nowrap; } .pcat button { flex: 1 1 auto; padding: 6px; font-size: 12px; white-space: nowrap; }
+  .pstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pstats div:nth-child(4) { border-left: 0; } .pstats div:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 350px) { #v-race .top .sec-head h1 { font-size: 20px; } .pcat button { padding: 6px 4px; font-size: 11px; } .sc-row { padding-right: 12px; } .btn.sc-b { padding: 5px 5px; font-size: 10.5px; } .sc-row .sc-c { grid-template-columns: 74px minmax(0, 1fr); column-gap: 4px; } }
+@media (max-width: 350px) { .sc-row .sc-c { column-gap: 5px; } .sc-row .sc-c small { font-size: 9.2px; } .sc-row .sc-c .pl { font-size: 10.2px; } }

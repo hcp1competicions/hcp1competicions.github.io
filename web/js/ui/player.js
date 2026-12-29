@@ -1,8 +1,8 @@
 // Perfil d'un jugador: xifres de la temporada, millors resultats, desglossament per temporades i historial.
 // sets: { any: { scratch, femenina, handicap } }, tal com els construeix race.js.
-import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=c9dab173';
-import { posLabel } from '../core/points.js?v=c9dab173';
-import { eventLink } from './event.js?v=c9dab173';
+import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=58b798cb';
+import { posLabel } from '../core/points.js?v=58b798cb';
+import { eventLink } from './event.js?v=58b798cb';
 
 const LABEL = { scratch: 'Scratch masculí', femenina: 'Scratch femení', handicap: 'Handicap indistint' };
 const BEST = 10; // files de "Millors resultats"
@@ -59,14 +59,15 @@ const palmaresHTML = (list) => (list ? `<section><h2>Palmarès</h2><div class="p
 
 export function playerHTML(p, sets, photos, palmares) {
   const r = p.row, held = p.table.events.filter((e) => e.played).length;
-  const stats = r && [['Posició', posLabel(r.rank, r.tied)], ['R2H points', fmtInt(r.pts)], ['Victòries', r.wins], ['Podis', r.wins + r.seconds + r.thirds], ['Top 10', r.top10], ['Proves jugades', `${r.pj}<small>/${held}</small>`]];
-  return `<div class="top ptop"><div class="wrap">
-    <div><a class="pback" data-back="taula" href="#race">← Classificació</a>
-      <div class="pid">${avatarHTML(p.who, photos)}<div><h1>${fullNameHTML(p.who)}</h1><p>Handicap ${fmtHcp(p.who.hcp)}</p></div></div></div>
-    <label class="year"><span>Temporada</span><select id="plYear">${p.allYears.map((y) => `<option${y === p.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
+  const stats = r && [['Posició', posLabel(r.rank, r.tied)], ['R2H points', fmtInt(r.pts)], ['Victòries', r.wins], ['Podis', r.wins + r.seconds + r.thirds], ['Top 10', r.top10], ['Proves', `${r.pj}<small> de ${held}</small>`]];
+  // De dalt a baix: tornar enrere (clar), jugador (blau) i què es mira (temporada i classificació, clar).
+  return `<div class="crumb"><div class="wrap"><a class="pback" data-back="taula" href="#race">← Classificació</a></div></div>
+  <div class="top ptop"><div class="wrap">
+      <div class="pid">${avatarHTML(p.who, photos)}<div><h1>${fullNameHTML(p.who)}</h1><p>Handicap ${fmtHcp(p.who.hcp)}</p></div></div>
   </div></div>
   <div class="wrap pwrap">
-    ${p.cats.length > 1 ? `<div class="seg pcat" role="group" aria-label="Classificació">${p.cats.map((c) => `<button type="button" data-pcat="${c}" aria-pressed="${c === p.cat}">${LABEL[c]}</button>`).join('')}</div>` : ''}
+    <div class="pctl"><label class="pyear"><span>Temporada</span><select id="plYear">${p.allYears.map((y) => `<option${y === p.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
+    ${p.cats.length > 1 ? `<div class="seg pcat" role="group" aria-label="Classificació">${p.cats.map((c) => `<button type="button" data-pcat="${c}" aria-pressed="${c === p.cat}">${LABEL[c].replace(' indistint', '<span class="sg-x"> indistint</span>')}</button>`).join('')}</div>` : ''}</div>
     ${r ? `<dl class="pstats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p class="pnone">Encara no té resultats del ${p.year}.</p>`}
     ${palmaresHTML(palmares)}
     ${bestHTML(p, sets)}
