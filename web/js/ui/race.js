@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=bf11de47';
-import { posLabel } from '../core/points.js?v=bf11de47';
-import { rulesHTML } from './rules.js?v=bf11de47';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=bf11de47';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=bf11de47';
-import { seasonWinners, byMerit } from '../core/winners.js?v=bf11de47';
-import { signups, onSignups } from './signup.js?v=bf11de47';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=bf11de47';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=b211809e';
+import { posLabel } from '../core/points.js?v=b211809e';
+import { rulesHTML } from './rules.js?v=b211809e';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=b211809e';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=b211809e';
+import { seasonWinners, byMerit } from '../core/winners.js?v=b211809e';
+import { signups, onSignups } from './signup.js?v=b211809e';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=b211809e';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },

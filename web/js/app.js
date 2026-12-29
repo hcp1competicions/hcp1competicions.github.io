@@ -1,7 +1,7 @@
 // Race to Handicap 1, versió pública. Les adreces, a race.js.
-import { initRace, showRace, isRaceHash } from './ui/race.js?v=bf11de47';
-import { initHonor, refreshHonor } from './ui/honor.js?v=bf11de47';
-import { hideTip } from './ui/shared.js?v=bf11de47';
+import { initRace, showRace, isRaceHash } from './ui/race.js?v=b211809e';
+import { initHonor, refreshHonor } from './ui/honor.js?v=b211809e';
+import { hideTip } from './ui/shared.js?v=b211809e';
 
 const el = (v) => document.getElementById('v-' + v);
 function go() {
