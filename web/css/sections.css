@@ -1170,9 +1170,9 @@ img.av { object-fit: cover; }
 }
 /* Mòbil en horitzontal: la data, una mica més separada del nom */
 @media (min-width: 601px) and (max-width: 1099px) { .sched .sc-row:not(.sc-h) .sc-d { margin-top: 5px; } }
-/* Resultats en horitzontal i a l'ordinador: PAR i STABLEFORD junts al mig, i els punts a la dreta del tot */
+/* Resultats en horitzontal i a l'ordinador: HCP, PAR, STABLEFORD i punts ben repartits (PAR i STABLEFORD, un pèl més junts), amb marge a la dreta */
 @media (min-width: 601px) {
   #v-race .ti-res .rank.evp .pos { width: 7%; } #v-race .ti-res .rank.evp .player { width: 30%; } #v-race .ti-res .rank.evp .hc { width: 8%; padding: 0; }
-  #v-race .ti-res .rank.evp .pr { width: 15%; padding: 0 0 0 5%; } #v-race .ti-res .rank.evp .sb { width: 13%; padding: 0; } #v-race .ti-res .rank.evp .r2 { width: 27%; padding: 0 24px 0 0; text-align: right; }
+  #v-race .ti-res .rank.evp .pr { width: 17%; padding: 0 0 0 4%; } #v-race .ti-res .rank.evp .sb { width: 14%; padding: 0; } #v-race .ti-res .rank.evp .r2 { width: 24%; padding: 0 4% 0 0; }
 }
-@media (min-width: 1000px) { #v-race .ti-res .rank.evp .player { width: 27%; } #v-race .ti-res .rank.evp .pr { width: 17%; padding-left: 7%; } #v-race .ti-res .rank.evp .sb { width: 11%; } #v-race .ti-res .rank.evp .r2 { width: 30%; } }
+@media (min-width: 1000px) { #v-race .ti-res .rank.evp .player { width: 27%; } #v-race .ti-res .rank.evp .pr { width: 19%; padding-left: 5%; } #v-race .ti-res .rank.evp .r2 { width: 25%; padding-right: 5%; } }
