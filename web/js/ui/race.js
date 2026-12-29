@@ -1,12 +1,12 @@
 // Race to Handicap 1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=fe0d2336';
-import { posLabel } from '../core/points.js?v=fe0d2336';
-import { rulesHTML } from './rules.js?v=fe0d2336';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=fe0d2336';
-import { eventHTML, eventModalHTML, eventLink } from './event.js?v=fe0d2336';
-import { seasonWinners, byMerit } from '../core/winners.js?v=fe0d2336';
-import { signups, onSignups } from './signup.js?v=fe0d2336';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=fe0d2336';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=ff3d6713';
+import { posLabel } from '../core/points.js?v=ff3d6713';
+import { rulesHTML } from './rules.js?v=ff3d6713';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=ff3d6713';
+import { eventHTML, eventModalHTML, eventLink } from './event.js?v=ff3d6713';
+import { seasonWinners, byMerit } from '../core/winners.js?v=ff3d6713';
+import { signups, onSignups } from './signup.js?v=ff3d6713';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=ff3d6713';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -44,6 +44,10 @@ function eventData(ev) {
 
 // El botó de tornar porta a la pestanya que diu, encara que l'última oberta fos una altra.
 const bindBack = () => { $('[data-back]', root).onclick = (e) => { ui.tab = e.currentTarget.dataset.back; }; };
+
+// Botó "Inscriure-m'hi": de moment, les inscripcions es fan trucant al club.
+const showJoin = (e) => openModal(`<div class="confirm join"><h2 id="modalTitle">${h(e.name)}</h2>${e.date ? `<p>${fmtWeekend(e.start || e.date, e.date)}</p>` : ''}
+  <p>Per inscriure-t'hi, truca al club:</p><a class="btn primary join-tel" href="tel:+34937913001">937 913 001</a></div>`);
 
 // Botó "Resultats" del calendari. La categoria triada aquí no canvia la de la classificació.
 function showResults(i) {
@@ -173,6 +177,7 @@ function render() {
   $('#raceYear', root).onchange = (e) => { Object.assign(ui, { year: e.target.value, open: null, all: false, q: '', cal: null }); render(); };
   $$('[data-cal]', root).forEach((b) => (b.onclick = () => { ui.cal = b.dataset.cal; render(); }));
   $$('[data-ev]', root).forEach((b) => (b.onclick = () => showResults(+b.dataset.ev)));
+  $$('[data-join]', root).forEach((b) => (b.onclick = () => showJoin(evs[+b.dataset.join])));
   $$('[data-rtab]', root).forEach((b) => (b.onclick = () => { ui.tab = b.dataset.rtab; ui.open = null; render(); }));
   $$('[data-cat]', root).forEach((b) => (b.onclick = () => { ui.cat = b.dataset.cat; ui.open = null; ui.all = false; $$('[data-cat]', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTable(); }));
   $('#raceQ', root)?.addEventListener('input', (e) => { ui.q = e.target.value.trim(); ui.all = false; renderTable(); });
@@ -216,9 +221,9 @@ addEventListener('resize', () => {
 });
 document.fonts?.ready.then(fitTitles);
 
-// Calendari en dues pestanyes: pròxims (el següent, a dalt) i jugats (el més recent, a dalt). Sense cap de pendent, s'obre a jugats.
+// Calendari en dues pestanyes: pròxims i jugats, sempre del primer torneig de l'any a l'últim. Sense cap de pendent, s'obre a jugats.
 function calendarHTML(evs) {
-  const soon = evs.filter((e) => !e.played), done = evs.filter((e) => e.played).reverse(), view = ui.cal || (soon.length ? 'soon' : 'done'), list = view === 'soon' ? soon : done;
+  const soon = evs.filter((e) => !e.played), done = evs.filter((e) => e.played), view = ui.cal || (soon.length ? 'soon' : 'done'), list = view === 'soon' ? soon : done;
   const next = soon.find((e) => !e.date || e.date >= today());
   return `<div class="seg cal-seg" role="group" aria-label="Tornejos">${[['soon', 'Pròxims'], ['done', 'Jugats']].map(([k, l]) => `<button type="button" data-cal="${k}" aria-pressed="${k === view}">${l}</button>`).join('')}</div>
     ${list.length ? `<div class="sched ${view}">
@@ -234,10 +239,10 @@ function eventRow(e, isNext) {
     const p = e.played && champion(e, c.id);
     return `<div class="sc-c"><small>${c.short}</small>${p ? `<a class="pl" href="${playerLink(p.id)}">${oneName(p)}</a>` : '<div class="pl"><span class="sc-no">–</span></div>'}</div>`;
   };
-  return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}">
+  return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}"${isNext ? ' aria-current="true"' : ''}>
     <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? dateHTML(e) : ''}</span>${e.played ? `<a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>` : `<b class="sc-n">${h(e.name)}</b>`}
     ${e.played ? CATS.map(champ).join('') : ''}
-    ${e.played ? `<button type="button" class="btn sc-b" data-ev="${e.i}" aria-label="Resultats de ${h(e.name)}">Resultats</button>` : `<span class="sc-b sc-st">${isNext ? 'Següent' : e.date && e.date < today() ? 'Resultats aviat' : 'Pendent'}</span>`}</li>`;
+    ${e.played ? `<button type="button" class="btn sc-b" data-ev="${e.i}" aria-label="Resultats de ${h(e.name)}">Resultats</button>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : `<button type="button" class="btn sc-b" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
 }
 
 const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar les dades. Recarrega la pàgina.' : 'Carregant…');
