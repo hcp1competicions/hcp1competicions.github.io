@@ -1221,12 +1221,12 @@ img.av { object-fit: cover; }
   #v-matchplay .rv .fx { min-height: 40px; grid-template-columns: 44px minmax(0, 1fr) 20px minmax(0, 1fr) 44px; } .rv .fx em:not(:empty) { padding: 4px 5px; font-size: 11.5px; }
 }
 @media (max-width: 380px) { #v-matchplay .subtabs button { padding-left: 3px; padding-right: 3px; font-size: 12.5px; } #v-matchplay .subtabs .nv { display: none; } #v-matchplay .rank.mp .c-pos { width: 42px; } #v-matchplay .rank.mp td.player { font-size: 11.5px; } }
-@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top { padding: 0; margin-bottom: 12px; } #v-matchplay .top .sec-head { padding: 21px 0 22px; } #v-matchplay .top .kicker { margin-bottom: 7px; font-size: 11px; } #v-matchplay .top .sec-head h1 { font-size: 22px; } #v-matchplay .top .sec-head p { margin-top: 7px; font-size: 13px; line-height: 1.4; } }
+@media (max-width: 600px) and (orientation: portrait) { :is(#v-matchplay, #v-championship) .top { padding: 0; margin-bottom: 12px; } :is(#v-matchplay, #v-championship) .top .sec-head { padding: 21px 0 22px; } :is(#v-matchplay, #v-championship) .top .kicker { margin-bottom: 7px; font-size: 11px; } :is(#v-matchplay, #v-championship) .top .sec-head h1 { font-size: 22px; } :is(#v-matchplay, #v-championship) .top .sec-head p { margin-top: 7px; font-size: 13px; line-height: 1.4; } }
 .mp-demo { margin-left: 10px; padding: 2px 8px; border-radius: 20px; background: rgba(255,255,255,.14); font-size: 11px; letter-spacing: 0; text-transform: none; }
 @media (max-width: 350px) { #v-matchplay .subtabs button { font-size: 11.5px; } #v-matchplay .rank.mp .c-pos { width: 38px; } #v-matchplay .rank.mp .row td:first-child, #v-matchplay .rank.mp th:first-child { padding-left: 8px; } #v-matchplay .rank.mp td.player { font-size: 11px; } #v-matchplay .rank.mp .c-dif { width: 28px; } #v-matchplay .rank.mp col.c-rx:last-child { width: 64px; } .stk i { width: 16px; } #v-matchplay .fx-a, #v-matchplay .fx-b { font-size: 11px; } }
 .stk .k-n { font-weight: 500; } .rv-t { display: none; } @media (max-width: 600px) { .rv-t { display: inline; } }
 @media (max-width: 350px) { #v-matchplay .fx:not(.admin) { padding-left: 8px; padding-right: 8px; grid-template-columns: 34px minmax(0, 1fr) 14px minmax(0, 1fr) 34px; } #v-matchplay .rv .fx { padding: 0; } #v-matchplay .fx-a, #v-matchplay .fx-b { font-size: 10.5px; } .fx em { font-size: 11px; } }
-@media (orientation: landscape) and (max-height: 500px) { #v-matchplay .top { padding: 0; margin-bottom: 10px; } #v-matchplay .top .sec-head { padding: 14px 0 15px; } #v-matchplay .top .sec-head h1 { font-size: 25px; } #v-matchplay .top .sec-head p { margin-top: 4px; font-size: 13px; } }
+@media (orientation: landscape) and (max-height: 500px) { :is(#v-matchplay, #v-championship) .top { padding: 0; margin-bottom: 10px; } :is(#v-matchplay, #v-championship) .top .sec-head { padding: 14px 0 15px; } :is(#v-matchplay, #v-championship) .top .sec-head h1 { font-size: 25px; } :is(#v-matchplay, #v-championship) .top .sec-head p { margin-top: 4px; font-size: 13px; } }
 @media (min-width: 601px) { #v-matchplay .rv .fx { grid-template-columns: 58px minmax(0, 215px) 54px minmax(0, 215px) 58px; justify-content: center; } }
 /* Classificació: eliminats en vermell; ratxa, només la lletra amb color */
 .zb.z-out { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 1px #f0c4c8; } .legend .z-out { background: #e8a0a6; }
@@ -1289,10 +1289,10 @@ img.av { object-fit: cover; }
 :is(#v-race, #v-matchplay) :is(p, td).empty { margin: 0; padding: 32px 18px; font-size: 14.5px; font-weight: 400; line-height: 1.5; color: var(--ink-2); text-align: center; background: #fff; }
 
 /* Match Play: selector de temporada, com el de la Race */
-#v-matchplay .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top .wrap { position: relative; display: block; } #v-matchplay .top .year { position: absolute; right: 14px; top: 20px; display: grid; justify-items: end; gap: 3px; padding: 0; } }
-@media (max-width: 350px) { #v-matchplay .top .sec-head h1 { font-size: 19px; } }
-@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top { margin-bottom: 24px; } } /* pestanyes a la mateixa alçada que a la Race */
+:is(#v-matchplay, #v-championship) .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+@media (max-width: 600px) and (orientation: portrait) { :is(#v-matchplay, #v-championship) .top .wrap { position: relative; display: block; } :is(#v-matchplay, #v-championship) .top .year { position: absolute; right: 14px; top: 20px; display: grid; justify-items: end; gap: 3px; padding: 0; } }
+@media (max-width: 350px) { :is(#v-matchplay, #v-championship) .top .sec-head h1 { font-size: 19px; } }
+@media (max-width: 600px) and (orientation: portrait) { :is(#v-matchplay, #v-championship) .top { margin-bottom: 24px; } } /* pestanyes a la mateixa alçada que a la Race */
 
 /* Match Play: inscrits i sorteig. Files amb el nom ben visible, com la resta de taules */
 .pl-sum { display: flex; align-items: baseline; gap: 26px; padding: 13px var(--hd-x); background: #eef2fb; font-size: 13.5px; color: var(--ink-2); } .pl-sum b { font-size: 17px; font-weight: 700; color: var(--navy); } .pl-sum .pf-ok b { color: #1f7a3d; } .pl-sum .pf-few b { color: #b57a00; } .pl-sum .pf-no b { color: var(--red); } .pl-sum .pl-of { margin-left: auto; }
@@ -1353,11 +1353,11 @@ img.av { object-fit: cover; }
 
 /* Match Play: dates, inscripcions i tercer lloc */
 #v-matchplay .mpd { width: 100%; } #v-matchplay .mpd :is(th, td) { text-align: left; } #v-matchplay .mpd td:first-child { font-weight: 600; white-space: nowrap; }
-#v-matchplay .top .sec-head { flex: 1 1 auto; min-width: 0; } .mp-free { grid-template-columns: repeat(4, auto); }
+:is(#v-matchplay, #v-championship) .top .sec-head { flex: 1 1 auto; min-width: 0; } .mp-free { grid-template-columns: repeat(4, auto); }
 .b-h small { margin-left: 7px; font-size: 11px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .b-ms { position: relative; } .b-3 { position: absolute; left: 0; right: 0; top: calc(50% + 62px); } .b-3 .b-h { padding-bottom: 6px; }
 .dr-0 .dr-b { margin-left: 8px; }
-@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top.open .sec-head { padding-bottom: 12px; } #v-matchplay .top.open .sec-head p { display: none; } #v-matchplay .mp-join { margin-bottom: 18px; } #v-matchplay .mpd :is(th, td) { padding-left: 14px; padding-right: 6px; font-size: 12.5px; } #v-matchplay .mpd td:first-child { white-space: normal; width: 36%; } }
+@media (max-width: 600px) and (orientation: portrait) { :is(#v-matchplay, #v-championship) .top.open .sec-head { padding-bottom: 12px; } :is(#v-matchplay, #v-championship) .top.open .sec-head p { display: none; } #v-matchplay .mp-join { margin-bottom: 18px; } #v-matchplay .mpd :is(th, td) { padding-left: 14px; padding-right: 6px; font-size: 12.5px; } #v-matchplay .mpd td:first-child { white-space: normal; width: 36%; } }
 @media (max-width: 600px) { .join .mp-free { gap: 13px; font-size: 12px; } .join .mp-free .pl-n { font-size: 11.5px; } } @media (max-width: 385px) { .join .mp-free .pl-n span { display: none; } }
 #v-matchplay .race-panel > .mpd { margin: 0; } #v-matchplay .race-panel > .mpd :is(th, td):first-child { padding-left: var(--hd-x); }
 @media (max-width: 350px) { .join h2 { padding: 0 30px; font-size: 17px; } }
@@ -1371,3 +1371,29 @@ img.av { object-fit: cover; }
 @media (max-width: 1000px) { #v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 52px; padding-right: 52px; } }
 @media (max-width: 600px) { #v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 24px; padding-right: 24px; } }
 @media (max-width: 350px) { #v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 16px; padding-right: 16px; } }
+
+/* Club Championship: classificació en directe */
+.cc { padding-bottom: 40px; } .cc .mp-sim { margin-bottom: 14px; }
+.rank.cclb { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.cclb .c-pos { width: 8%; } .cclb .c-mv { width: 6%; } .cclb .c-tot { width: 10%; } .cclb .c-day { width: 9%; } .cclb .c-rd { width: 8%; } .cclb .c-thru { width: 11%; }
+.rank.cclb :is(th, td) { padding: 0; } .rank.cclb :is(.pos, .n, .mv) { width: auto; text-align: center; } .rank.cclb :is(th, td).player { width: auto; padding-left: 18px; }
+.rank.cclb .row td { height: 48px; } .rank.cclb td.pos { font-size: 14px; color: var(--ink); } .cclb .pos .mv.in { display: none; }
+.rank.cclb td.player { font-size: 15px; } .cclb .pl { white-space: nowrap; overflow: hidden; line-height: 1.28; }
+.rank.cclb td.n { font-size: 14px; font-weight: 500; color: var(--ink); } .rank.cclb td.day { font-size: 15px; font-weight: 600; } .rank.cclb td.rd { color: var(--ink-2); }
+.cclb .pill { display: inline-block; min-width: 44px; padding: 0 8px; border-radius: 6px; line-height: 28px; font-size: 15px; font-weight: 700; color: #fff; box-sizing: border-box; }
+.cclb .pill.under { background: var(--red); } .cclb .pill.even { background: var(--green); } .cclb .pill.over { background: var(--navy); }
+.cclb .thru > span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; } .cclb .flag { width: 12px; height: 14px; flex: none; color: var(--navy); } .cclb td .flag { opacity: .75; } .rank.cclb td.tee { font-size: 13px; color: var(--ink-2); }
+.cclb tr.mc td.pos { font-size: 12px; color: var(--ink-3); }
+.cclb tr.cut td { height: auto; border: 0; } .cclb tr.cut span { display: block; position: relative; height: 26px; line-height: 26px; text-align: center; } .cclb tr.cut span::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--red); } .cclb tr.cut em { position: relative; background: #fff; padding: 0 12px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--red); }
+@media (max-width: 1000px) { .rank.cclb .row td { height: 44px; } .rank.cclb td.player { font-size: 13.5px; } .rank.cclb :is(th, td).player { padding-left: 8px; } }
+@media (max-width: 600px) {
+  .cclb .c-pos { width: 44px; } .cclb .c-mv { width: 0; } .rank.cclb .mv.col { font-size: 0 !important; overflow: hidden; } .rank.cclb .mv.col * { display: none; } .cclb .c-tot { width: 44px; } .cclb .c-day { width: 36px; } .cclb .c-rd { width: 28px; } .cclb .c-thru { width: 42px; }
+  .rank.cclb .row td { height: 49px; } .rank.cclb td.pos { font-size: 13px; line-height: 1.15; } .cclb .pos .mv.in { display: block; width: auto; padding: 0; font-size: 10px; } .cclb .pos .mv.in svg { width: 7px; height: 7px; }
+  .rank.cclb :is(th, td).player { padding-left: 4px; } .rank.cclb td.player { font-size: 12.5px; } .cclb .pl .fn { display: block; }
+  .cclb .pill { min-width: 36px; padding: 0 4px; line-height: 25px; font-size: 13.5px; } .rank.cclb td.n { font-size: 12.5px; } .rank.cclb td.day { font-size: 13.5px; } .cclb .thru > span { gap: 3px; } .cclb .flag { width: 10px; height: 12px; } .rank.cclb td.tee { font-size: 11.5px; }
+}
+@media (max-width: 380px) { .cclb .c-pos { width: 36px; } .cclb .c-tot { width: 38px; } .cclb .c-day { width: 30px; } .cclb .c-rd { width: 24px; } .cclb .c-thru { width: 36px; } .cclb .pill { min-width: 32px; padding: 0 2px; } .rank.cclb td.player { font-size: 11.5px; } .rank.cclb th { font-size: 11px !important; } }
+.cclb .pl.two :is(.fn, .ln2) { display: block; } .cclb .pl.two { line-height: 1.16; }
+@media (min-width: 601px) { .cclb .pl.two .fn { display: inline; } }
+.cclb .thru > span { line-height: 1; vertical-align: middle; }
+@media (max-width: 600px) { .card .card-h { padding-right: 36px; flex-wrap: nowrap; } .card .card-h .mtitle { font-size: 20px; } }
