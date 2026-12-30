@@ -1403,3 +1403,4 @@ img.av { object-fit: cover; }
 @media (max-width: 1000px) { .cclb .pill { line-height: 35px; margin: 0 4px; font-size: 15px; } }
 @media (max-width: 600px) { .cclb .pill { line-height: 38px; margin: 0 2px; font-size: 14px; } }
 @media (max-width: 380px) { .cclb .pill { margin: 0 1px; font-size: 13px; } }
+.cclb .pill { max-width: 52px; margin-left: auto; margin-right: auto; } @media (max-width: 1000px) { .cclb .pill { max-width: 46px; } } @media (max-width: 600px) { .cclb .pill { max-width: 36px; } } @media (max-width: 380px) { .cclb .pill { max-width: 33px; } }
