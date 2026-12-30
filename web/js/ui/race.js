@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=8731a0d5';
-import { posLabel } from '../core/points.js?v=8731a0d5';
-import { YEARS } from '../core/seasons.js?v=8731a0d5';
-import { rulesHTML } from './rules.js?v=8731a0d5';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=8731a0d5';
-import { eventLink } from './event.js?v=8731a0d5';
-import { tourneyHTML, mountLive } from './tourney.js?v=8731a0d5';
-import { seasonWinners, byMerit } from '../core/winners.js?v=8731a0d5';
-import { signups, onSignups } from './signup.js?v=8731a0d5';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=8731a0d5';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=8aa59d4a';
+import { posLabel } from '../core/points.js?v=8aa59d4a';
+import { YEARS } from '../core/seasons.js?v=8aa59d4a';
+import { rulesHTML } from './rules.js?v=8aa59d4a';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=8aa59d4a';
+import { eventLink } from './event.js?v=8aa59d4a';
+import { tourneyHTML, mountLive } from './tourney.js?v=8aa59d4a';
+import { seasonWinners, byMerit } from '../core/winners.js?v=8aa59d4a';
+import { signups, onSignups } from './signup.js?v=8aa59d4a';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=8aa59d4a';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -199,7 +199,7 @@ function render() {
   if (ui.player) { renderPlayer(); return; }
   if (ui.event != null) { renderEvent(); return; }
   const evs = cur()?.scratch.events || [];
-  const TABS = [['taula', 'Classificació'], ['proves', 'Calendari'], ['premis', 'Guanyadors'], ['regles', 'Reglament']];
+  const TABS = [['taula', 'Classificació'], ['proves', 'Calendari'], ['regles', 'Reglament']];
   root.innerHTML = `
   <div class="top"><div class="wrap">
     <div class="sec-head">

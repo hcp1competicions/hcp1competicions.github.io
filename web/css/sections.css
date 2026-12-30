@@ -1287,3 +1287,9 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) { #v-matchplay .stk i { font-size: 11px; } }
 /* Missatge de "encara no hi ha res": el mateix a la Race i al Match Play */
 :is(#v-race, #v-matchplay) :is(p, td).empty { margin: 0; padding: 32px 18px; font-size: 14.5px; font-weight: 400; line-height: 1.5; color: var(--ink-2); text-align: center; background: #fff; }
+
+/* Match Play: selector de temporada, com el de la Race */
+#v-matchplay .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top .wrap { position: relative; display: block; } #v-matchplay .top .year { position: absolute; right: 14px; top: 20px; display: grid; justify-items: end; gap: 3px; padding: 0; } }
+@media (max-width: 350px) { #v-matchplay .top .sec-head h1 { font-size: 19px; } }
+@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top { margin-bottom: 24px; } } /* pestanyes a la mateixa alçada que a la Race */

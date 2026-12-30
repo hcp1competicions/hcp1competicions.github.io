@@ -1,14 +1,15 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=8731a0d5';
-import { makeDraw, validateDraw } from '../core/draw.js?v=8731a0d5';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=8731a0d5';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=8731a0d5';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=8731a0d5';
-import { signups, signupsReady, onSignups } from './signup.js?v=8731a0d5';
-import { DRAFT } from '../core/seasons.js?v=8731a0d5';
-import { mpRulesHTML } from './rules.js?v=8731a0d5';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=8731a0d5';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=8aa59d4a';
+import { makeDraw, validateDraw } from '../core/draw.js?v=8aa59d4a';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=8aa59d4a';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=8aa59d4a';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=8aa59d4a';
+import { signups, signupsReady, onSignups } from './signup.js?v=8aa59d4a';
+import { DRAFT } from '../core/seasons.js?v=8aa59d4a';
+import { mpRulesHTML } from './rules.js?v=8aa59d4a';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=8aa59d4a';
 
+const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
 let root;
@@ -175,10 +176,11 @@ function render() {
       <h1>Match Play de HCP1</h1>
       <p>Tres jornades de fase lliga i quadre final.</p>
     </div>
+    <label class="year"><span>Temporada</span><select id="mpYear">${MP_YEARS.map((y) => `<option>${y}</option>`).join('')}</select></label>
   </div></div>
   <div class="wrap">
     <div class="subtabs" role="tablist">
-      ${[['taula', 'Classificació'], ['partits', 'Partits'], ['quadre', 'Quadre<span class="nv"> final</span>'], ['sorteig', 'Sorteig'], ['regles', 'Reglament']].map(([id, l]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
+      ${[['taula', 'Classificació'], ['partits', 'Partits'], ['quadre', 'Quadre<span class="nv"> final</span>'], ['regles', 'Reglament'], ['sorteig', 'Sorteig']].map(([id, l]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
     </div>
     ${s.sim ? `<div class="mp-sim"><span><b>Simulació.</b> Els resultats que faltaven són inventats i no es desen.</span><button class="btn sm" id="mpEndSim" type="button">Treure la simulació</button></div>` : ''}
     ${state.admin && !s.sim ? `<div class="mp-save" id="mpSave" role="status">${SAVE_TEXT[save.note || save.state]}</div>` : ''}
