@@ -1367,3 +1367,7 @@ img.av { object-fit: cover; }
 @media (min-width: 601px) and (max-width: 1000px) { .pl-list.en > li { min-height: 36px; } .pl-list.en { font-size: 13px; } }
 @media (max-width: 600px) { #v-matchplay .pl-cols.en .fix-j, .pl-list.en > li { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; } .pl-list.en time { font-size: 12px; } .pl-list.en time i { display: none; } .pl-list.en time b { margin-left: 3px; } }
 @media (max-width: 350px) { #v-matchplay .pl-cols.en .fix-j, .pl-list.en > li { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 6px; } .pl-list.en, .pl-list.en small { font-size: 12px; } .pl-list.en time { font-size: 11px; } .pl-list.en > li { font-size: 12px; } #v-matchplay .pl-cols.en .fix-j span { white-space: nowrap; font-size: 11px; } }
+#v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 90px; padding-right: 90px; } /* aire als costats */
+@media (max-width: 1000px) { #v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 52px; padding-right: 52px; } }
+@media (max-width: 600px) { #v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 350px) { #v-matchplay .pl-cols.en .fix-j, #v-matchplay .pl-list.en > li { padding-left: 16px; padding-right: 16px; } }
