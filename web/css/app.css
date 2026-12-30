@@ -12,7 +12,7 @@
   --gold: #c99a1e;
   --ink: #0d1633; --ink-2: #48506a; --ink-3: #7d849a;
   --line: #e5e8ef; --line-2: #d4d9e3;
-  --bg: #ffffff; --bg-2: #f6f7f9;
+  --bg: #ffffff; --bg-2: #f6f7f9; --alt: #f4f7fd; /* files alternes, igual a tota la web */
   --r: 8px; --r-lg: 12px;
   --ui: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: var(--ui);

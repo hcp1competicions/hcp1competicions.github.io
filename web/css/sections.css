@@ -516,9 +516,9 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .b-p .ln { font-weight: 500; }
 .b-p.win .fn, .b-p.win .ln { font-weight: 600; }
 .b-p { grid-template-columns: 26px minmax(0, 1fr) 40px; gap: 6px; }
-.rank.mp .row.alt td, .fx.alt { background: #f9fbfe; }
+.rank.mp .row.alt td, .fx.alt { background: var(--alt); }
 .fx.pend { background: #f6f7f9; }
-.fx.pend.alt { background: #f2f4f9; }
+.fx.pend.alt { background: var(--alt); }
 .rank.mp .row:hover td { background: var(--navy-soft); }
 @media (max-width: 600px) { .fx .fn, .fx .sn { display: block; } }
 
@@ -603,7 +603,7 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 #v-race .race td.pts { font-size: 16px; font-weight: 700; }
 #v-race .race td.muted, #v-race .race td.pj { font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .race .pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.race tr.row.alt td, .evt tr.alt td { background: #f9fbfe; }
+.race tr.row.alt td, .evt tr.alt td { background: var(--alt); }
 .race tr.row:hover td, .race tr.row.open td { background: var(--navy-soft); }
 #v-race .race tr.row:last-child td { border-bottom: 0; }
 .race-note { margin-top: 12px; }
@@ -661,7 +661,7 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .sc-row { display: grid; grid-template-columns: 40px 176px minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)) 96px; align-items: center; gap: 0 16px; padding: 7px 20px; min-height: 52px; font-size: 13px; }
 .sc-h { min-height: 38px; background: #c9d5ef; color: var(--navy); font-size: 11.5px; font-weight: 700; border-bottom: 1px solid #8c9fcf; }
 .sched li + li { border-top: 1px solid var(--line); }
-.sched li:nth-child(even) { background: #f9fbfe; }
+.sched li:nth-child(even) { background: var(--alt); }
 .sched li:hover { background: var(--navy-soft); }
 .sc-d, .sc-p { color: var(--ink-2); font-weight: 500; }
 .sc-row:not(.sc-h) .sc-d { color: var(--ink); font-size: 12px; }
@@ -716,7 +716,7 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .win h2 { padding: 15px 20px; background: var(--navy); color: #fff; font: 700 16px/1.3 var(--display); }
 .win ol { list-style: none; margin: 0; padding: 0; }
 .win li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 20px; }
-.win li + li { border-top: 1px solid var(--line); } .win li:nth-child(even) { background: #f9fbfe; }
+.win li + li { border-top: 1px solid var(--line); } .win li:nth-child(even) { background: var(--alt); }
 .win-n { width: 34px; height: 34px; border-radius: 50%; background: var(--navy-soft); color: var(--navy); font: 700 15px/34px var(--display); text-align: center; }
 .win-n.p1 { background: #f6e3a6; color: #6b4d00; } .win-n.p2 { background: #e2e6ee; color: #485067; } .win-n.p3 { background: #f1d6c2; color: #7c4019; }
 .win-p { font-size: 15px; line-height: 1.35; } .win small { font-size: 12.5px; color: var(--ink-2); }
@@ -746,7 +746,7 @@ table.sc + table.sc { border-top: 2px solid var(--line); }
 .pwrap .panel { overflow: hidden; }
 .ptab { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .ptab th { background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-align: left; padding: 9px 12px; }
-.ptab td { padding: 10px 12px; border-top: 1px solid var(--line); } .ptab tbody tr:nth-child(even) td { background: #f9fbfe; }
+.ptab td { padding: 10px 12px; border-top: 1px solid var(--line); } .ptab tbody tr:nth-child(even) td { background: var(--alt); }
 .ptab .n, .ptab .res3 { text-align: center; } .ptab .d { white-space: nowrap; color: var(--ink-2); } .ptab th.d, .ptab th.t { color: #fff; } .ptab td.t b { color: var(--navy); } .ptab td.t small { display: none; }
 @media (max-width: 860px) { .pstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
@@ -763,7 +763,7 @@ a.sc-n { font-weight: 700; text-decoration: none; } a.sc-n:hover { text-decorati
 .sm { display: none; }
 .evp { table-layout: fixed; font-variant-numeric: tabular-nums; }
 :is(#v-race, #modal) .rank.evp th, :is(#v-race, #modal) .rank.evp td { width: auto; } :is(#v-race, #modal) .rank.evp .pos { width: 9%; color: var(--ink); } :is(#v-race, #modal) .rank.evp th.pos { color: var(--navy); } :is(#v-race, #modal) .rank.evp .player { width: 39%; font-size: 14px; } :is(#v-race, #modal) .rank.evp th.player { font-size: 11px; }
-:is(#v-race, #modal) .rank.evp .n { text-align: center; } :is(#v-race, #modal) .evp tr.alt td { background: #f9fbfe; } :is(#v-race, #modal) .evp tbody tr:hover td { background: var(--navy-soft); }
+:is(#v-race, #modal) .rank.evp .n { text-align: center; } :is(#v-race, #modal) .evp tr.alt td { background: var(--alt); } :is(#v-race, #modal) .evp tbody tr:hover td { background: var(--navy-soft); }
 :is(#v-race, #modal) .evp td.hc { font-size: 12.5px; font-weight: 500; color: var(--ink-3); } :is(#v-race, #modal) .evp td.pr { font-weight: 700; font-size: 14.5px; } :is(#v-race, #modal) .evp td.sb { font-weight: 400; color: var(--ink-2); } :is(#v-race, #modal) .evp td.r2 { font-weight: 700; font-size: 15px; color: var(--navy); }
 .ev-panel { overflow: hidden; } .evp tbody tr:last-child td { border-bottom: 0; }
 /* Perfil: taules */
@@ -1084,7 +1084,7 @@ img.av { object-fit: cover; }
 .ti-c.wide { grid-column: 1 / -1; } .ti-cat { margin-top: 2px; } .ti-cat b { color: var(--navy); font-weight: 700; } .ti-c .ti-holes { display: flex; align-items: center; gap: 6px; } .ti-holes span { min-width: 25px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; line-height: 25px; text-align: center; }
 #v-race .ti-cards { gap: 1px; background: var(--line); } #v-race .ti-cards .ti-c { border: 0; background: #fff; }
 .ti-past { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px 20px; } .ti-past table { width: 100%; border-collapse: separate; border-spacing: 0; } .ti-past th { padding: 0 8px; background: #c9d5ef; border-bottom: 1px solid #8c9fcf; color: var(--navy); font-size: 12px; font-weight: 700; line-height: 37px; text-align: center; } .ti-past th:first-child { padding-left: 20px; font-size: 13.5px; text-align: left; }
-.ti-past td { padding: 0 8px; height: 46px; border-top: 1px solid var(--line); font-size: 14px; text-align: center; } .ti-past tbody tr:first-child td { border-top: 0; } .ti-past tbody tr:nth-child(even) td { background: #fafbfe; } .ti-past td:nth-child(2) { text-align: left; } .ti-past td:nth-child(n + 3) { width: 84px; font-weight: 700; } .ti-past .yr { width: 66px; padding-left: 20px; color: var(--ink-2); font-size: 13px; text-align: left; } .ti-past a { color: inherit; text-decoration: none; } .ti-past a:hover { text-decoration: underline; }
+.ti-past td { padding: 0 8px; height: 46px; border-top: 1px solid var(--line); font-size: 14px; text-align: center; } .ti-past tbody tr:first-child td { border-top: 0; } .ti-past tbody tr:nth-child(even) td { background: var(--alt); } .ti-past td:nth-child(2) { text-align: left; } .ti-past td:nth-child(n + 3) { width: 84px; font-weight: 700; } .ti-past .yr { width: 66px; padding-left: 20px; color: var(--ink-2); font-size: 13px; text-align: left; } .ti-past a { color: inherit; text-decoration: none; } .ti-past a:hover { text-decoration: underline; }
 @media (max-width: 799px) { .ti-past { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .ti-past th { padding: 0 4px; font-size: 11.5px; line-height: 33px; } .ti-past th:first-child, .ti-past .yr { padding-left: 14px; } .ti-past td { height: 42px; padding: 4px; font-size: 13px; line-height: 1.3; } .ti-past td:nth-child(n + 3) { width: 62px; } .ti-past .yr { width: 52px; font-size: 12.5px; } }
 @media (max-width: 600px) { .ti-past td { font-size: 12.5px; } .ti-past td:nth-child(n + 3) { width: 52px; font-size: 13px; } .ti-past th { padding: 0 2px; font-size: 11px; } .ti-past th:first-child { font-size: 13px; } .ti-past .yr { width: 48px; padding-right: 0; } }
@@ -1092,7 +1092,7 @@ img.av { object-fit: cover; }
 #v-race .ti-cards { grid-auto-rows: 1fr; gap: 1px 0; } #v-race .ti-cards .ti-c { gap: 12px; padding: 17px 20px 18px; } .ti-c > svg { width: 20px; height: 20px; margin: 0; } .ti-c h3 { margin: 0 0 9px; font-size: 14px; line-height: 20px; } .ti-c p { display: flex; align-items: baseline; gap: 10px; color: var(--ink); font-size: 13px; font-weight: 500; line-height: 1.4; } .ti-c p + p { margin-top: 5px; }
 .ti-c p > span:first-child:not(:last-child) { flex: 0 0 84px; color: var(--ink-2); font-weight: 400; } .ti-c p small { display: inline; margin: 0; font-size: 12px; } .ti-c .ti-go { margin: 0; font-size: 13px; font-weight: 500; } .ti-c .ti-holes { display: flex; gap: 6px; background: none; } .ti-holes i { min-width: 24px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; }
 /* Inscrits: els tres torns de costat */
-.ti-turns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; } .ti .ti-turns section + section { margin: 0; } .ti-turns h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; } .ti-turns h2 small { font-size: 12px; font-weight: 500; white-space: nowrap; } .ti-turns .ti-count { display: flex; justify-content: space-between; margin: 0; padding: 9px 20px; color: var(--ink-2); font-size: 12px; } .ti-turns ol { margin: 0; padding: 0; list-style: none; } .ti-turns li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 4px 20px; border-top: 1px solid var(--line); font-size: 13.5px; } .ti-turns li:nth-child(even) { background: #fafbfe; } .ti-turns li small { flex: none; color: var(--ink-2); font-size: 12.5px; white-space: nowrap; } .ti-test { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.ti-turns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; } .ti .ti-turns section + section { margin: 0; } .ti-turns h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; } .ti-turns h2 small { font-size: 12px; font-weight: 500; white-space: nowrap; } .ti-turns .ti-count { display: flex; justify-content: space-between; margin: 0; padding: 9px 20px; color: var(--ink-2); font-size: 12px; } .ti-turns ol { margin: 0; padding: 0; list-style: none; } .ti-turns li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 4px 20px; border-top: 1px solid var(--line); font-size: 13.5px; } .ti-turns li:nth-child(even) { background: var(--alt); } .ti-turns li small { flex: none; color: var(--ink-2); font-size: 12.5px; white-space: nowrap; } .ti-test { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
 @media (max-width: 899px) { .ti-turns { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 600px) { #v-race .ti-cards { grid-auto-rows: auto; } #v-race .ti-cards .ti-c { padding: 14px; } .ti-turns li, .ti-turns .ti-count { padding-inline: 14px; } }
 /* Torneig: ratlla entre les dues bandes, hores amb la lletra de les caselles i capçaleres que es distingeixen */
@@ -1244,9 +1244,11 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) { .mp-cols { grid-template-columns: 1fr; } .mp-col:not(.on) { display: none; } .mp-rd { display: flex; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 13.5px; } #v-matchplay .mp-cols .fx:not(.admin) { padding: 8px 14px; min-height: 56px; } .mp-cols .fx em { font-size: 13px; } }
 @media (min-width: 601px) and (max-width: 1000px) { .mp-cols:has(.admin) { grid-template-columns: 1fr; } .mp-cols:has(.admin) .mp-col:not(.on) { display: none; } .mp-cal:has(.admin) .mp-rd { display: flex; } }
 /* Partits amb més aire, files alternes i els pendents en gris amb "Per jugar" */
-#v-matchplay .mp-cols .fx:not(.admin) { min-height: 80px; padding: 13px 24px; gap: 7px 12px; background: #fff; } #v-matchplay .mp-cols .fx.alt { background: #eff4fd; } #v-matchplay .mp-cols .fix-j { padding: 0 24px; }
+#v-matchplay .mp-cols .fx:not(.admin) { min-height: 80px; padding: 13px 24px; gap: 7px 12px; background: #fff; } #v-matchplay .mp-cols .fx.alt { background: var(--alt); } #v-matchplay .mp-cols .fix-j { padding: 0 24px; }
 #v-matchplay .mp-cols .fx.pend :is(.fx-a, .fx-b) { color: #687491; } #v-matchplay .mp-cols .fx.pend :is(.fn, .ln, .ln2) { font-weight: 400; } #v-matchplay .mp-cols .fx em.at-no { font-size: 11.5px; font-weight: 500; font-style: italic; color: #687491; }
 @media (max-width: 1000px) { #v-matchplay .mp-cols .fx:not(.admin) { min-height: 70px; padding: 11px 14px; gap: 5px 8px; } #v-matchplay .mp-cols .fix-j { padding: 0 14px; } #v-matchplay .mp-cols .fx em.at-no { font-size: 10.5px; } }
 @media (max-width: 760px) { #v-matchplay .mp-cols .fx:not(.admin) { padding: 10px 10px; gap: 5px 4px; } #v-matchplay .mp-cols .fix-j { padding: 0 10px; } #v-matchplay .mp-cols .fx em.at-no { display: none; } }
 @media (max-width: 600px) { #v-matchplay .mp-cols .fx:not(.admin) { min-height: 74px; padding: 12px 20px; gap: 6px 10px; } #v-matchplay .mp-cols .fix-j { padding: 0 20px; } #v-matchplay .mp-cols .fx em.at-no { display: block; font-size: 11.5px; } }
 .rv .as-m { display: inline-block; padding: 4px 7px; border-radius: 6px; color: var(--k); background: var(--kb); font-size: 12px; line-height: 1.2; } @media (max-width: 600px) { #v-matchplay .rv .fx { grid-template-columns: 40px minmax(0, 1fr) 30px minmax(0, 1fr) 40px; } .rv .as-m { padding: 3px 4px; font-size: 11px; } }
+/* Files alternes (--alt) també al Club Championship, als premis i a les taules de punts del reglament */
+#v-championship .rank tr.row:nth-child(even of .row) td, .prizes tbody tr:nth-child(even) td, .ptg li:nth-child(even) { background: var(--alt); }
