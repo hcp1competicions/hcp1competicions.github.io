@@ -1,9 +1,9 @@
 // Pàgina d'un torneig, pendent o jugat (#prova-<any>-<número>[-<pestanya>]): informació, el camp, inscrits, live, resultats i palmarès (guanyadors de cada any).
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=27712f8b';
-import { backHTML } from './shared.js?v=27712f8b';
-import { resultsHTML } from './event.js?v=27712f8b';
-import { DRAFT } from '../core/seasons.js?v=27712f8b';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=6ecc0554';
+import { backHTML } from './shared.js?v=6ecc0554';
+import { resultsHTML } from './event.js?v=6ecc0554';
+import { DRAFT } from '../core/seasons.js?v=6ecc0554';
 
 const TABS = [['info', 'Info<span class="nv">rmació</span>'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['res', 'Resultats'], ['past', 'Palmarès']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -23,11 +23,12 @@ function weatherHTML(ev, w) {
   if (!w?.dies) return DRAFT ? card('<p>La previsió és a la web pública, on s\'actualitza sola.</p>') : '';
   const days = [...new Set([ev.start, ev.date])].filter((d) => w.dies[d]).map((d) => [d, w.dies[d]]);
   if (!days.length) return card('<p>Sortirà aquí una setmana abans del torneig.</p>');
+  const aemet = w.font === 'AEMET';
   return card(`${days.map(([d, x]) => {
     const [, text, pic] = SKY.find(([re]) => re.test(x.sim)) || [0, '', 'cloud'];
-    return `<div class="ti-day"><svg viewBox="0 0 32 32" aria-hidden="true">${DRAW[pic]}</svg><div><h3>${dayName(d)}</h3><p>${text}</p></div><b>${x.max}°<small>${x.min}°</small></b>
-      <dl><div><dt>Vent</dt><dd>fins a ${x.vent} km/h, ${WIND[Math.round(x.dir / 45) % 8]}</dd></div><div><dt>Pluja</dt><dd>${x.pluja ? `${String(x.pluja).replace('.', ',')} mm` : 'No se n\'espera'}</dd></div></dl></div>`;
-  }).join('')}<p class="ti-src">Al camp, de 8 a 18 h. Font: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ca" target="_blank" rel="noopener">CC BY 4.0</a>), dades resumides. Actualitzat el ${+w.hora.slice(8, 10)}/${+w.hora.slice(5, 7)} a les ${w.hora.slice(11, 16)}.</p>`);
+    return `<div class="ti-day"><svg viewBox="0 0 32 32" aria-hidden="true">${DRAW[pic]}</svg><div><h3>${dayName(d)}</h3><p>${h(x.text || text)}</p></div><b>${x.max}°<small>${x.min}°</small></b>
+      <dl><div><dt>Vent</dt><dd>${x.vent ? `fins a ${x.vent} km/h${x.dir === null ? '' : `, ${WIND[Math.round(x.dir / 45) % 8]}`}` : 'en calma'}</dd></div><div><dt>Pluja</dt><dd>${aemet ? `${x.prob} % de probabilitat` : x.pluja ? `${String(x.pluja).replace('.', ',')} mm` : 'No se n\'espera'}</dd></div></dl></div>`;
+  }).join('')}<p class="ti-src">${aemet ? 'Previsió per a Sant Vicenç de Montalt. Font: <a href="https://www.aemet.es/ca/eltiempo/prediccion/municipios/sant-vicenc-de-montalt-id08264" target="_blank" rel="noopener">AEMET</a>.' : 'Al camp, de 8 a 18 h. Font: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ca" target="_blank" rel="noopener">CC BY 4.0</a>), dades resumides.'} Actualitzat el ${+w.hora.slice(8, 10)}/${+w.hora.slice(5, 7)} a les ${w.hora.slice(11, 16)}.</p>`);
 }
 
 // Icones de les dades del torneig (traç fi, 24 x 24).

@@ -1350,3 +1350,14 @@ img.av { object-fit: cover; }
 #v-matchplay .pl-cols.sub .fix-j { background: #eef2fb; border-bottom-color: var(--line); font-size: 12px !important; font-weight: 600 !important; }
 /* Informació: les línies soles, amb la lletra dels noms de cada dada */
 .ti-c p > span:only-child { color: var(--ink-2); font-weight: 400; } #v-race .ti-cards .ti-c .ti-go { font-weight: 400; }
+
+/* Match Play: dates, inscripcions i tercer lloc */
+#v-matchplay .mpd { width: 100%; } #v-matchplay .mpd :is(th, td) { text-align: left; } #v-matchplay .mpd td:first-child { font-weight: 600; white-space: nowrap; }
+#v-matchplay .top .sec-head { flex: 1 1 auto; min-width: 0; } .mp-free { grid-template-columns: repeat(4, auto); }
+.b-h small { margin-left: 7px; font-size: 11px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.b-ms { position: relative; } .b-3 { position: absolute; left: 0; right: 0; top: calc(50% + 62px); } .b-3 .b-h { padding-bottom: 6px; }
+.dr-0 .dr-b { margin-left: 8px; }
+@media (max-width: 600px) and (orientation: portrait) { #v-matchplay .top.open .sec-head { padding-bottom: 12px; } #v-matchplay .top.open .sec-head p { display: none; } #v-matchplay .mp-join { margin-bottom: 18px; } #v-matchplay .mpd :is(th, td) { padding-left: 14px; padding-right: 6px; font-size: 12.5px; } #v-matchplay .mpd td:first-child { white-space: normal; width: 36%; } }
+@media (max-width: 600px) { .join .mp-free { gap: 13px; font-size: 12px; } .join .mp-free .pl-n { font-size: 11.5px; } } @media (max-width: 385px) { .join .mp-free .pl-n span { display: none; } }
+#v-matchplay .race-panel > .mpd { margin: 0; } #v-matchplay .race-panel > .mpd :is(th, td):first-child { padding-left: var(--hd-x); }
+@media (max-width: 350px) { .join h2 { padding: 0 30px; font-size: 17px; } }

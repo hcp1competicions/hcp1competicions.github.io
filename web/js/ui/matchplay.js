@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=27712f8b';
-import { makeDraw, validateDraw } from '../core/draw.js?v=27712f8b';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=27712f8b';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=27712f8b';
-import { markDup, canDraw, minPlayers } from '../core/roster.js?v=27712f8b';
-import { DRAFT } from '../core/seasons.js?v=27712f8b';
-import { mpRulesHTML } from './rules.js?v=27712f8b';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=27712f8b';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=6ecc0554';
+import { makeDraw, validateDraw } from '../core/draw.js?v=6ecc0554';
+import { standings, buildBracket, SCORES, KO_SCORES, MP_SIGN, mpWhen, mpDatesHTML } from '../core/matchplay.js?v=6ecc0554';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=6ecc0554';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=6ecc0554';
+import { DRAFT } from '../core/seasons.js?v=6ecc0554';
+import { mpRulesHTML } from './rules.js?v=6ecc0554';
+import { $, $$, state, onAdmin, confirmBox, openModal, icon, moveHTML } from './shared.js?v=6ecc0554';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
@@ -52,7 +52,7 @@ function setRoster(s) {
   if (s.draw) {
     players = s.draw.players.map((p) => ({ ...p }));
     pots = s.draw.pots;
-  } else if (list.length) players = list.slice(0, s.conf.count).sort((a, b) => a.hcp - b.hcp);
+  } else if (list.length) players = list.slice(0, s.trim || s.conf.count).sort((a, b) => a.hcp - b.hcp);
   else players = DRAFT ? mpPlayers(s.conf) : [];
   s.sample = s.draw ? !!s.draw.sample : !list.length;
   s.players = markDup(players);
@@ -170,15 +170,25 @@ function bindCats() {
   $$('[data-mcat]', root).forEach((b) => (b.onclick = () => { stopAuto(); ui.tab = curTab(); ui.cat = b.dataset.mcat; ui.open = null; render(); }));
 }
 
+// Inscripcions: abans d'obrir-se, obertes o tancades, segons el dia d'avui al club.
+function signState() { const t = new Date().toLocaleDateString('sv', { timeZone: 'Europe/Madrid' }); return t < MP_SIGN.from ? 'aviat' : t <= MP_SIGN.to ? 'obert' : ''; }
+function showJoin() {
+  const text = encodeURIComponent('Hola! Em voldria inscriure al Match Play.');
+  const free = MP_CATS.map((c) => { const n = Math.max(0, c.count - inscribed(store[c.id]).length); return `<span class="pl-c ${n === 0 ? 'no' : n < 10 ? 'few' : 'yes'}"><span class="pl-d">${c.label}</span><span class="pl-n"><b>${n}</b><span> ${n === 1 ? 'lliure' : 'lliures'}</span></span></span>`; }).join('');
+  openModal(`<div class="confirm join"><h2 id="modalTitle">Match Play de HCP1</h2><p>Inscripcions fins al 21 de gener</p><div class="pl-box mp-free">${free}</div>
+  <p>Per inscriure-t'hi, contacta amb el club:</p>
+  <div class="join-b"><a class="btn primary" href="tel:+34937913001"><small>Telèfon</small>937 913 001</a><a class="btn wa" href="https://wa.me/34698951566?text=${text}" target="_blank" rel="noopener"><small>WhatsApp</small>698 951 566</a></div></div>`);
+}
+
 function render() {
-  const s = cat(), c = s.conf, tab = curTab();
+  const s = cat(), c = s.conf, tab = curTab(), sign = signState();
   root.innerHTML = `
-  <div class="top"><div class="wrap">
+  <div class="top${sign === 'obert' ? ' open' : ''}"><div class="wrap">
     <div class="sec-head">
       <div class="kicker light">Enfrontaments directes</div>
       <h1>Match Play de HCP1</h1>
-      <p>Tres jornades de fase lliga i quadre final.</p>
-    </div>
+      <p>${sign === 'aviat' ? 'Inscripcions del 4 al 21 de gener.' : sign === 'obert' ? 'Inscripcions obertes fins al 21 de gener.' : 'Tres jornades de fase lliga i quadre final.'}</p>
+    </div>${sign === 'obert' ? '<button type="button" class="ti-join mp-join" id="mpJoin">Inscriure-m\'hi</button>' : ''}
     <label class="year"><span>Temporada</span><select id="mpYear">${MP_YEARS.map((y) => `<option>${y}</option>`).join('')}</select></label>
   </div></div>
   <div class="wrap">
@@ -192,6 +202,7 @@ function render() {
   bindCats();
   $$('[data-tab]', root).forEach((b) => (b.onclick = () => { ui.tab = b.dataset.tab; stopAuto(); render(); }));
   $('#mpEndSim', root)?.addEventListener('click', () => endSim(s));
+  $('#mpJoin', root)?.addEventListener('click', showJoin);
   if (tab === 'regles') $('#mpBody', root).innerHTML = `<div class="panel rules-box"><h2>Reglament 2027</h2>${mpRulesHTML()}</div>`;
   else if (save.state === 'loading') $('#mpBody', root).innerHTML = '<div class="panel"><p class="empty">Carregant el Match Play…</p></div>';
   else if (tab === 'taula' || tab === 'partits') renderLeague(tab);
@@ -216,7 +227,7 @@ function renderLeague(tab) {
     bindCats(); if (show) renderStandings();
     return;
   }
-  if (!s.draw) { body.innerHTML = `<div class="panel race-panel">${catBar()}${none}</div>`; bindCats(); return; }
+  if (!s.draw) { body.innerHTML = `<div class="panel race-panel">${catBar()}${mpDatesHTML()}<p class="pl-note">Els partits de cada jornada sortiran aquí després del sorteig.</p></div>`; bindCats(); return; }
   body.innerHTML = `<div class="panel race-panel mp-cal">${catBar()}
       <div class="ti-seg mp-rd"><div class="seg" role="group" aria-label="Jornada">${[1, 2, 3].map((v) => `<button type="button" data-round="${v}">Jornada ${v}</button>`).join('')}</div></div>
       <div id="mpFix" class="mp-cols"></div>
@@ -311,7 +322,7 @@ function renderFixtures() {
   el.innerHTML = [1, 2, 3].map((rd) => {
     const ms = s.draw.matches.filter((m) => m.round === rd);
     const done = ms.filter((m) => s.results[m.id]).length;
-    return `<section class="mp-col" data-j="${rd}"><div class="fix-j"><span>Jornada ${rd}</span><small>${done} de ${ms.length} jugats</small></div>${ms.map((m, i) => fixRow(m, i % 2)).join('')}</section>`;
+    return `<section class="mp-col" data-j="${rd}"><div class="fix-j"><span>Jornada ${rd}</span><small>${mpWhen(rd)} · ${done}/${ms.length}</small></div>${ms.map((m, i) => fixRow(m, i % 2)).join('')}</section>`;
   }).join('');
   pickRound();
   $$('[data-win]', el).forEach((b) => (b.onclick = () => { const [id, side] = b.dataset.win.split(':'); const prev = s.results[id]; setResult(s, id, { winner: side, score: prev && prev.winner !== 'as' ? prev.score : '1 UP' }); refreshLeague(); }));
@@ -361,7 +372,7 @@ function renderEntries() {
   const third = Math.ceil(inn.length / 3);
   $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}
     <div class="fix-j"><span>${all.length} ${all.length === 1 ? 'inscrit' : 'inscrits'}</span><small>${free ? `${free} ${free === 1 ? 'plaça lliure' : 'places lliures'}` : 'Complet'}</small></div>
-    ${!all.length ? '<p class="empty">Encara no hi ha cap inscrit en aquesta categoria.</p>'
+    ${!all.length ? `<p class="empty">${signState() === 'aviat' ? 'Les inscripcions s\'obren el dilluns 4 de gener.' : 'Encara no hi ha cap inscrit en aquesta categoria.'}</p>`
       : full ? `<div class="pl-cols sub">${mpPots(inn).map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', list(ids.map((id) => byId.get(id))))).join('')}</div>`
       : `<div class="pl-cols sub flow">${[0, 1, 2].map((i) => inn.slice(i * third, (i + 1) * third)).filter((x) => x.length).map((x) => colHTML('Jugador', 'HCP', list(x))).join('')}</div>`}
     ${wait.length ? `<div class="fix-j"><span>Llista d'espera</span><small>${wait.length}</small></div>${list(wait)}` : ''}</div>`;
@@ -383,11 +394,11 @@ function renderDraw() {
   const cur = sh.view ? { id: sh.view, shown: 3 } : last;
   const open = !!d || canDraw(s.players.length, s.conf.count); // prou inscrits per sortejar
   const finished = !open || (potIdx === -1 && !waiting), fixed = !!s.draw && !s.pending;
-  const can = state.admin;
+  const can = state.admin, trim = open ? 0 : [36, 30, 24, 18, 12].find((n) => n <= s.players.length && canDraw(n, s.conf.count));
   $('#mpBody', root).innerHTML = `
   <div class="panel race-panel dr">${catBar(`<span class="dr-st${fixed ? ' ok' : ''}">${s.pending ? 'Sense confirmar' : s.draw ? 'Sorteig confirmat' : 'Pendent de fer'}</span>`)}
     <div class="dr-stage" aria-live="polite">
-      ${cur ? stageHTML(cur) : !open ? `<div class="dr-0"><b>${s.players.length} de ${s.conf.count} inscrits</b>El sorteig es podrà fer amb la categoria plena, o amb ${minPlayers(s.conf.count) === 24 ? '24 o 30' : '12'} jugadors.</div>` : `<div class="dr-0"><b>Sorteig ${h(s.conf.label.toLowerCase())}</b>Automàtic, o a mà tocant un nom del bombo ${potIdx + 1}.</div>`}
+      ${cur ? stageHTML(cur) : !open ? `<div class="dr-0"><b>${s.players.length} de ${s.conf.count} inscrits</b>El sorteig es fa amb ${minPlayers(s.conf.count) === 24 ? '24, 30 o 36' : '12 o 18'} jugadors.${trim ? ` Amb ${trim}, ${s.players.length - trim === 1 ? 'l\'últim inscrit quedaria' : `els ${s.players.length - trim} últims inscrits quedarien`} a la llista d'espera. <button class="dr-b" id="drTrim" type="button">Fer-lo amb ${trim}</button>` : ''}</div>` : `<div class="dr-0"><b>Sorteig ${h(s.conf.label.toLowerCase())}</b>Automàtic, o a mà tocant un nom del bombo ${potIdx + 1}.</div>`}
     </div>
     <div class="dr-ctrl">
       <div><button class="dr-b main" id="drAuto" type="button" ${finished ? 'disabled' : ''}>${sh.auto ? icon.pause + 'Pausa' : icon.play + 'Automàtic'}</button>
@@ -404,6 +415,7 @@ function renderDraw() {
   </div>`;
   bindCats(); fitNames();
   $$('[data-pick]', root).forEach((b) => (b.onclick = () => { stopAuto(); if (out.has(b.dataset.pick)) { sh.view = b.dataset.pick; renderDraw(); } else pick(b.dataset.pick); toStage(); }));
+  $('#drTrim', root)?.addEventListener('click', () => { s.trim = trim; setRoster(s); render(); });
   $('#drAll', root).onclick = () => { stopAuto(); needDraw(); drawAll(); };
   $('#drNext', root).onclick = () => { stopAuto(); step(); };
   $('#drAuto', root).onclick = () => { if (sh.auto) { stopAuto(); renderDraw(); } else { needDraw(); ensureShow().auto = true; renderDraw(); autoTick(); } };
@@ -490,6 +502,9 @@ function koSlots(s) {
     const r = s.ko[m.id];
     if (r && m.A && m.B) { const w = r.winner === 'a' ? m.A : m.B; winners[m.id] = w.id; winners[m.id + ':seed'] = w.seed; m.res = r; }
   }));
+  const lost = (id) => { const m = b.rounds.at(-2).find((x) => x.id === id), l = m.res && (m.res.winner === 'a' ? m.B : m.A); return l ? { ...l } : null; };
+  b.third.A = lost(b.third.a.loser); b.third.B = lost(b.third.b.loser);
+  if (b.third.A && b.third.B) b.third.res = s.ko.m3;
   return { b, st };
 }
 function koFinal(s) { const { b } = koSlots(s); const f = b.rounds[b.rounds.length - 1][0]; return f.res ? (f.res.winner === 'a' ? f.A.id : f.B.id) : null; }
@@ -502,7 +517,7 @@ function renderBracket() {
   $('#mpBody', root).innerHTML = `
   <div class="panel race-panel mp-ko">${catBar(state.admin && s.draw && !closed ? '<button class="btn sm" id="koFill">Simular resta de la fase lliga</button>' : '')}
     <div class="bracket-wrap scroll"><div class="bracket" style="--cols:${b.rounds.length}">
-      ${b.rounds.map((round, ri) => `<div class="b-col"><div class="b-h">${names[ri]}</div><div class="b-ms">${round.map((m) => koMatch(m, closed, ri)).join('')}</div></div>`).join('')}
+      ${b.rounds.map((round, ri) => `<div class="b-col"><div class="b-h">${names[ri]}<small>${mpWhen(names[ri])}</small></div><div class="b-ms">${round.map((m) => koMatch(m, closed, ri)).join('')}${ri === b.rounds.length - 1 ? `<div class="b-3"><div class="b-h">Tercer lloc</div>${koMatch(b.third, closed, ri)}</div>` : ''}</div></div>`).join('')}
       <svg class="b-lines" aria-hidden="true"></svg>
     </div></div>
   </div>`;
@@ -517,6 +532,7 @@ function clearDownstream(s, id) {
   // si canvia un guanyador, els partits posteriors que en depenien queden sense resultat
   const { b } = koSlots(s);
   let ids = [id];
+  if (id !== 'm3' && id !== b.rounds.at(-1)[0].id) delete s.ko.m3;
   for (const round of b.rounds) for (const m of round) if (ids.includes(m.a.from) || ids.includes(m.b.from)) { if (s.ko[m.id]) delete s.ko[m.id]; ids.push(m.id); }
 }
 
@@ -526,7 +542,7 @@ function koMatch(m, closed, ri) {
   // Color només a la ronda d'entrada: groc al play-in, verd als directes de la ronda següent; després, gris.
   const seedZone = (seed) => { const z = zone(seed, s.conf.count); return (ri === 0 && z === 'z-playin') || (ri === 1 && z === 'z-direct') ? z : ''; };
   const slot = (x, side, sl) => {
-    const label = sl.seed ? `${ord(sl.seed)} classificat` : sl.from.startsWith('pi') ? 'Guanyador play-in' : 'Guanyador';
+    const label = sl.seed ? `${ord(sl.seed)} classificat` : sl.loser ? 'Perdedor semifinal' : sl.from.startsWith('pi') ? 'Guanyador play-in' : 'Guanyador';
     if (!x) return `<div class="b-p tbd"><span class="sd ${sl.seed ? seedZone(sl.seed) : ''}">${sl.seed || ''}</span><span>${label}</span><em></em></div>`;
     const p = s.byId.get(x.id), win = m.res && m.res.winner === side;
     const lose = m.res && !win;
