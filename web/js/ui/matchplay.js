@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=3f2b808b';
-import { makeDraw, validateDraw } from '../core/draw.js?v=3f2b808b';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=3f2b808b';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=3f2b808b';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=3f2b808b';
-import { signups, signupsReady, onSignups } from './signup.js?v=3f2b808b';
-import { DRAFT } from '../core/seasons.js?v=3f2b808b';
-import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=3f2b808b';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=3cc82ec2';
+import { makeDraw, validateDraw } from '../core/draw.js?v=3cc82ec2';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=3cc82ec2';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=3cc82ec2';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=3cc82ec2';
+import { signups, signupsReady, onSignups } from './signup.js?v=3cc82ec2';
+import { DRAFT } from '../core/seasons.js?v=3cc82ec2';
+import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=3cc82ec2';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
@@ -247,7 +247,7 @@ function renderStandings() {
   const s = cat();
   const rows = standings(s.players, matches(s), s.results), started = played(s) > 0;
   const t = $('#mpTable', root);
-  t.innerHTML = `<colgroup><col class="c-pos"><col><col class="c-pts"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-dif"><col class="c-rx"></colgroup><thead><tr><th class="pos">POS</th><th class="player">JUGADOR</th><th class="n pts">PTS</th><th class="n x">PJ</th><th class="n x">PG</th><th class="n x">PE</th><th class="n x">PP</th><th class="n">DIF</th><th class="rx">RATXA</th></tr></thead><tbody>
+  t.innerHTML = `<colgroup><col class="c-pos"><col><col class="c-pts"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-dif"><col class="c-rx"></colgroup><thead><tr><th class="pos">Pos</th><th class="player">Jugador</th><th class="n pts">Pts</th><th class="n x">PJ</th><th class="n x">PG</th><th class="n x">PE</th><th class="n x">PP</th><th class="n">Dif</th><th class="rx">Ratxa</th></tr></thead><tbody>
   ${rows.map((r, i) => {
     const p = s.byId.get(r.id), open = ui.open === r.id;
     return `<tr class="row${i % 2 ? ' alt' : ''}" data-id="${r.id}" tabindex="0" aria-expanded="${open}"><td class="pos"><span class="zb ${started ? zone(r.pos, s.conf.count) : ''}">${started ? r.pos : '–'}</span></td>

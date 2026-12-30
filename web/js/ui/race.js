@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=3f2b808b';
-import { posLabel } from '../core/points.js?v=3f2b808b';
-import { YEARS } from '../core/seasons.js?v=3f2b808b';
-import { rulesHTML } from './rules.js?v=3f2b808b';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=3f2b808b';
-import { eventLink } from './event.js?v=3f2b808b';
-import { tourneyHTML, mountLive } from './tourney.js?v=3f2b808b';
-import { seasonWinners, byMerit } from '../core/winners.js?v=3f2b808b';
-import { signups, onSignups } from './signup.js?v=3f2b808b';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=3f2b808b';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=3cc82ec2';
+import { posLabel } from '../core/points.js?v=3cc82ec2';
+import { YEARS } from '../core/seasons.js?v=3cc82ec2';
+import { rulesHTML } from './rules.js?v=3cc82ec2';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=3cc82ec2';
+import { eventLink } from './event.js?v=3cc82ec2';
+import { tourneyHTML, mountLive } from './tourney.js?v=3cc82ec2';
+import { seasonWinners, byMerit } from '../core/winners.js?v=3cc82ec2';
+import { signups, onSignups } from './signup.js?v=3cc82ec2';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=3cc82ec2';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -346,7 +346,7 @@ function renderTable() {
   if (ui.q) { const words = plain(ui.q).split(/\s+/); rows = rows.filter((r) => { const n = plain(`${r.name} ${r.last2 || ''}`); return words.every((w) => n.includes(w)); }); }
   const won = titles();
   const shown = ui.all || ui.q ? rows : rows.slice(0, PAGE);
-  t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-hcp"><col class="c-pts"><col class="c-pj"></colgroup><thead><tr><th class="pos">POS</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">JUGADOR</th><th class="n">HCP</th><th class="n pts"><abbr title="Race to HCP1 points">R2H POINTS</abbr></th><th class="n pj">TORNEJOS JUGATS</th></tr></thead>
+  t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-hcp"><col class="c-pts"><col class="c-pj"></colgroup><thead><tr><th class="pos">Pos</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">Jugador</th><th class="n">HCP</th><th class="n pts"><abbr title="Race to HCP1 points">R2H points</abbr></th><th class="n pj">Tornejos jugats</th></tr></thead>
   <tbody>${shown.map((r, i) => rowHTML(r, data, i, won[r.id])).join('')}
   ${!ui.all && !ui.q && rows.length > PAGE ? `<tr class="more"><td colspan="6"><button class="btn" id="raceAll">Mostrar tota la classificació (${rows.length})</button></td></tr>` : ''}
   ${!rows.length ? '<tr><td colspan="6" class="empty">Cap jugador coincideix amb la cerca.</td></tr>' : ''}</tbody>`;

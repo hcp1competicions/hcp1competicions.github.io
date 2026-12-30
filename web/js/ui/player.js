@@ -1,9 +1,9 @@
 // Perfil d'un jugador: xifres de la temporada, millors resultats, desglossament per temporades i historial.
 // sets: { any: { scratch, femenina, handicap } }, tal com els construeix race.js.
-import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=3f2b808b';
-import { backHTML } from './shared.js?v=3f2b808b';
-import { posLabel } from '../core/points.js?v=3f2b808b';
-import { eventLink } from './event.js?v=3f2b808b';
+import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=3cc82ec2';
+import { backHTML } from './shared.js?v=3cc82ec2';
+import { posLabel } from '../core/points.js?v=3cc82ec2';
+import { eventLink } from './event.js?v=3cc82ec2';
 
 const LABEL = { scratch: 'Scratch masculí', femenina: 'Scratch femení', handicap: 'HCP indistint' };
 const BEST = 10; // files de "Millors resultats"
@@ -34,7 +34,7 @@ const table = (title, cls, head, body) => `<section><h2>${title}</h2><div class=
 const score = (r) => `<span class="${parClass(parNum(r.score))}">${h(r.score)}</span>`;
 
 // Una fila per prova, amb les mateixes columnes a "Millors resultats" i als de la temporada. list: { y, ev, result }.
-const resultsHTML = (title, list) => table(title, 'results', '<tr><th class="d">DATA</th><th class="t">TORNEIG</th><th class="n">POSICIÓ</th><th class="n">PAR</th><th class="n"><span class="lg">STABLEFORD</span><span class="sm">STB</span></th><th class="n">R2H <span class="lg">POINTS</span></th></tr>'.replace('POSICIÓ', '<span class="lg">POSICIÓ</span><span class="sm">POS</span>'),
+const resultsHTML = (title, list) => table(title, 'results', '<tr><th class="d">Data</th><th class="t">Torneig</th><th class="n"><span class="lg">Posició</span><span class="sm">Pos</span></th><th class="n">Par</th><th class="n"><span class="lg">Stableford</span><span class="sm">Stb</span></th><th class="n">R2H <span class="lg">points</span></th></tr>',
   list.map(({ y, ev, result: r }) => `<tr><td class="d">${when(ev, y)}</td><td class="t"><a href="${eventLink(y, ev.i, 'res')}">${h(ev.name)}</a><small>${when(ev, y)}</small></td><td class="n"><b>${posLabel(r.rank, r.tied)}</b></td><td class="n">${score(r)}</td><td class="n">${stableford(r.score)}</td><td class="n"><b>${fmtInt(r.points)}</b></td></tr>`).join(''));
 
 // Els millors resultats van pel par; a igual resultat, la millor posició i el més recent.
@@ -49,7 +49,7 @@ function seasonsHTML(p, sets) {
     .map(({ y, r }) => ({ y, r, pos: posLabel(r.rank, r.tied), top: r.top10 - r.wins - r.seconds - r.thirds, res: played(r).map((x) => x.result) }));
   const sum = (f) => list.reduce((a, x) => a + f(x), 0), every = list.flatMap((x) => x.res);
   const line = (y, pos, pj, w, s, t, top, res, pts) => `<td><b>${y}</b></td><td class="n"><b>${pos}</b></td><td class="n">${pj}</td><td class="n">${w}</td><td class="n">${s}</td><td class="n">${t}</td><td class="n">${top}</td><td class="n res">${mean(res.map((x) => x.rank))}</td><td class="n res">${mean(res.map((x) => stableford(x.score)))}</td><td class="n"><b>${fmtInt(pts)}</b></td>`;
-  return table('Per temporades', 'seasons', '<tr><th><span class="lg">TEMPORADA</span><span class="sm">ANY</span></th><th class="n">POS</th><th class="n">PROVES</th><th class="n">1r</th><th class="n">2n</th><th class="n">3r</th><th class="n">4t-10è</th><th class="n res">POS. MITJANA</th><th class="n res">STABLEFORD MITJÀ</th><th class="n">R2H <span class="lg">POINTS</span></th></tr>',
+  return table('Per temporades', 'seasons', '<tr><th><span class="lg">Temporada</span><span class="sm">Any</span></th><th class="n">Pos</th><th class="n">Proves</th><th class="n">1r</th><th class="n">2n</th><th class="n">3r</th><th class="n">4t-10è</th><th class="n res">Pos. mitjana</th><th class="n res">Stableford mitjà</th><th class="n">R2H <span class="lg">points</span></th></tr>',
     list.map((x) => `<tr>${line(x.y, x.pos, x.r.pj, x.r.wins, x.r.seconds, x.r.thirds, x.top, x.res, x.r.pts)}</tr>`).join('')
     + `<tr class="total">${line('Total', '–', sum((x) => x.r.pj), sum((x) => x.r.wins), sum((x) => x.r.seconds), sum((x) => x.r.thirds), sum((x) => x.top), every, sum((x) => x.r.pts))}</tr>`);
 }

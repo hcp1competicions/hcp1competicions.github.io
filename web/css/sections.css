@@ -1016,7 +1016,7 @@ img.av { object-fit: cover; }
 .pl-box { display: flex; align-items: baseline; gap: 14px; color: var(--ink-2); font-size: 11px; line-height: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; } .pl-box abbr { text-decoration: none; }
 .pl-c { display: flex; flex-direction: column; } .pl-n { font-size: 10.5px; } .pl-n b { font-size: 12.5px; font-weight: 700; }
 .pl-c.no .pl-n { color: var(--red); } .pl-c.few .pl-n { color: #a86d00; } .pl-c.yes .pl-n { color: var(--green-ink); }
-@media (min-width: 1100px) { .sched.soon .sc-row { grid-template-columns: 34px 132px minmax(0, 1fr) 380px 130px; } .sched.soon .pl-box { gap: 30px; font-size: 12px; line-height: 17px; } .sched.soon .pl-n { font-size: 11.5px; } .sched.soon .pl-n b { font-size: 13.5px; } }
+@media (min-width: 1100px) { .sched.soon .sc-row { grid-template-columns: 46px 120px minmax(0, 1fr) 380px 130px; } .sched.soon .pl-box { gap: 30px; font-size: 12px; line-height: 17px; } .sched.soon .pl-n { font-size: 11.5px; } .sched.soon .pl-n b { font-size: 13.5px; } }
 @media (min-width: 601px) and (max-width: 1099px) { .sched.soon .sc-row { grid-template-columns: 30px minmax(0, 1fr) 186px 126px; } .sched.soon .sc-row .pl-box { grid-column: 3; grid-row: 1 / 4; align-self: center; gap: 16px; line-height: 16px; } .sched.soon .sc-row .sc-b { grid-column: 4; } }
 @media (max-width: 600px) { .sched.soon .sc-row .pl-box { grid-column: 2 / 4; grid-row: 2; align-self: center; margin-top: 4px; gap: 12px; } .sched.soon .sc-row .sc-b { grid-row: 2; align-self: center; } }
 @media (max-width: 385px) { .sched.soon .sc-row .pl-box { grid-column: 1 / 4; gap: 10px; } }
@@ -1190,7 +1190,7 @@ img.av { object-fit: cover; }
 @media (max-width: 380px) { .sched.done .sc-row .sc-c { grid-template-columns: 82px minmax(0, 1fr); } .sched.done .sc-row .sc-c .pl { font-size: 11.5px; } .sched.done .sc-row .sc-c small { font-size: 10.2px; } }
 @media (max-width: 350px) { .sched.done .sc-row .sc-c { grid-template-columns: 76px minmax(0, 1fr); padding-right: 40px; } .sched.done .sc-row .sc-c .pl { font-size: 11px; } .sched.done .sc-row .sc-c small { font-size: 9.6px; } }
 /* Jugats: guanyadors i botó Resultats, un pèl més cap a l'esquerra */
-@media (min-width: 1100px) { .sched.done .sc-row { grid-template-columns: 34px 132px minmax(0, 1fr) 190px 190px 144px; padding-right: 62px; } }
+@media (min-width: 1100px) { .sched.done .sc-row { grid-template-columns: 46px 120px minmax(0, 1fr) 190px 190px 144px; padding-right: 62px; } }
 @media (min-width: 781px) and (max-width: 1099px) { .sched.done .sc-row { grid-template-columns: 30px minmax(0, 1fr) 292px 116px; padding-right: 48px; } }
 @media (min-width: 601px) and (max-width: 780px) { .sched.done .sc-row { padding-right: 28px; } }
 /* Match Play amb l'estil de la Race: categories com a botons, classificació i partits a tota l'amplada */
@@ -1234,7 +1234,7 @@ img.av { object-fit: cover; }
 .rv-0 { padding: 10px 14px; font-size: 13px; color: var(--ink-2); }
 /* Partits: tres columnes, una per jornada. Cada partit, un jugador sobre l'altre amb el resultat a la dreta */
 #v-matchplay .mp-cal { display: block; } .mp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .mp-col + .mp-col { border-left: 1px solid #c9d2e8; } .mp-rd { display: none; }
-#v-matchplay .mp-cols .fix-j { position: static; height: 38px; }
+#v-matchplay .mp-cols .fix-j { position: static; height: var(--hd-h); }
 #v-matchplay .mp-cols .fx, #v-matchplay .mp-cols .fx:not(.admin) { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-content: center; min-height: 58px; padding: 8px 16px; }
 #v-matchplay .mp-cols .fx-a { grid-area: 1 / 1; text-align: left; } #v-matchplay .mp-cols .fx-b { grid-area: 2 / 1; text-align: left; } .mp-cols .fx em { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; } .mp-cols .fx em.at-a { grid-area: 1 / 2; } .mp-cols .fx em.at-b { grid-area: 2 / 2; } .mp-cols .fx:not(.admin) .fx-c { display: none; }
 #v-matchplay .mp-cols .fx .fn, #v-matchplay .mp-cols .fx .ln, #v-matchplay .mp-cols .fx .sn { display: inline; } #v-matchplay .mp-cols :is(.fx-a, .fx-b) { font-size: 14px; line-height: 1.35; }
@@ -1252,3 +1252,13 @@ img.av { object-fit: cover; }
 .rv .as-m { display: inline-block; padding: 4px 7px; border-radius: 6px; color: var(--k); background: var(--kb); font-size: 12px; line-height: 1.2; } @media (max-width: 600px) { #v-matchplay .rv .fx { grid-template-columns: 40px minmax(0, 1fr) 30px minmax(0, 1fr) 40px; } .rv .as-m { padding: 3px 4px; font-size: 11px; } }
 /* Files alternes (--alt) també al Club Championship, als premis i a les taules de punts del reglament */
 #v-championship .rank tr.row:nth-child(even of .row) td, .prizes tbody tr:nth-child(even) td, .ptg li:nth-child(even) { background: var(--alt); }
+
+/* Capçaleres blau cel: UN sol estil a tota la web (lletra, alçada i marges) */
+:root { --hd-f: 13px; --hd-h: 38px; --hd-x: 20px; }
+@media (max-width: 600px) { :root { --hd-f: 12px; --hd-h: 34px; --hd-x: 14px; } }
+:is(#v-race, #v-matchplay, #v-championship, #modal) :is(.rank th, .ptab th, .prizes th, .sc-h, .fix-j, .ti-box > h2) { height: var(--hd-h); min-height: var(--hd-h); padding-top: 0 !important; padding-bottom: 0 !important; background: #c9d5ef; border-bottom: 1px solid #8c9fcf; color: var(--navy) !important; font-size: var(--hd-f) !important; font-weight: 700 !important; letter-spacing: normal !important; line-height: 1.2 !important; text-transform: none; box-sizing: border-box; }
+:is(#v-race, #v-matchplay, #v-championship) .fix-j { display: flex; align-items: center; }
+#v-race .ti .ti-box > h2 { padding-left: var(--hd-x); padding-right: var(--hd-x); }
+@media (min-width: 1001px) { #v-matchplay .mp-cols .fix-j, #v-matchplay .mp-cols .fx:not(.admin) { padding-left: var(--hd-x); padding-right: var(--hd-x); } }
+@media (max-width: 600px) and (orientation: portrait) { #v-race .race th:nth-child(4) { font-size: 0 !important; } }
+.b-h { text-transform: none; letter-spacing: normal; font-size: 12px; }
