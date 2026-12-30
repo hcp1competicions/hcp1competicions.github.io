@@ -1,12 +1,13 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=3cc82ec2';
-import { makeDraw, validateDraw } from '../core/draw.js?v=3cc82ec2';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=3cc82ec2';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=3cc82ec2';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=3cc82ec2';
-import { signups, signupsReady, onSignups } from './signup.js?v=3cc82ec2';
-import { DRAFT } from '../core/seasons.js?v=3cc82ec2';
-import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=3cc82ec2';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=28edbee2';
+import { makeDraw, validateDraw } from '../core/draw.js?v=28edbee2';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=28edbee2';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=28edbee2';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=28edbee2';
+import { signups, signupsReady, onSignups } from './signup.js?v=28edbee2';
+import { DRAFT } from '../core/seasons.js?v=28edbee2';
+import { mpRulesHTML } from './rules.js?v=28edbee2';
+import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=28edbee2';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
@@ -176,7 +177,7 @@ function render() {
   </div></div>
   <div class="wrap">
     <div class="subtabs" role="tablist">
-      ${[['taula', 'Classificació'], ['partits', 'Partits'], ['quadre', 'Quadre<span class="nv"> final</span>'], ['sorteig', 'Sorteig']].map(([id, l]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
+      ${[['taula', 'Classificació'], ['partits', 'Partits'], ['quadre', 'Quadre<span class="nv"> final</span>'], ['sorteig', 'Sorteig'], ['regles', 'Reglament']].map(([id, l]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
     </div>
     ${s.sim ? `<div class="mp-sim"><span><b>Simulació.</b> Els resultats que faltaven són inventats i no es desen.</span><button class="btn sm" id="mpEndSim" type="button">Treure la simulació</button></div>` : ''}
     ${state.admin && !s.sim ? `<div class="mp-save" id="mpSave" role="status">${SAVE_TEXT[save.note || save.state]}</div>` : ''}
@@ -186,7 +187,8 @@ function render() {
   bindCats();
   $$('[data-tab]', root).forEach((b) => (b.onclick = () => { ui.tab = b.dataset.tab; stopAuto(); render(); }));
   $('#mpEndSim', root)?.addEventListener('click', () => endSim(s));
-  if (save.state === 'loading') $('#mpBody', root).innerHTML = '<div class="mp-empty"><p>Carregant el Match Play…</p></div>';
+  if (tab === 'regles') $('#mpBody', root).innerHTML = `<div class="panel rules-box"><h2>Reglament 2027</h2>${mpRulesHTML()}</div>`;
+  else if (save.state === 'loading') $('#mpBody', root).innerHTML = '<div class="mp-empty"><p>Carregant el Match Play…</p></div>';
   else if (tab === 'taula' || tab === 'partits') renderLeague(tab);
   else if (tab === 'sorteig') renderDraw();
   else renderBracket();
@@ -204,7 +206,7 @@ function renderLeague(tab) {
   if (tab === 'taula') {
     body.innerHTML = `<div class="panel race-panel">${catBar(`<div class="legend"><span><i class="z-direct"></i>${s.conf.count === 36 ? 'Vuitens' : 'Quarts'}</span><span><i class="z-playin"></i>Play-in</span><span><i class="z-out"></i>Eliminats</span></div>`)}
       ${s.players.length ? '<table class="rank mp" id="mpTable"></table>' : none}</div>
-    <div class="legend-box"><b>Desempat</b> Punts, diferència d'ups, ups a favor i victòries. Altres criteris pendents de reglament.</div>`;
+    <div class="legend-box"><b>Desempat</b> Punts, diferència d'ups, ups a favor i victòries.</div>`;
     bindCats(); if (s.players.length) renderStandings();
     return;
   }

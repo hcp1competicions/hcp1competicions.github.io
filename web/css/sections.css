@@ -1262,3 +1262,9 @@ img.av { object-fit: cover; }
 @media (min-width: 1001px) { #v-matchplay .mp-cols .fix-j, #v-matchplay .mp-cols .fx:not(.admin) { padding-left: var(--hd-x); padding-right: var(--hd-x); } }
 @media (max-width: 600px) and (orientation: portrait) { #v-race .race th:nth-child(4) { font-size: 0 !important; } }
 .b-h { text-transform: none; letter-spacing: normal; font-size: 12px; }
+
+/* Match Play: reglament i cinc pestanyes en una fila */
+.prizes.mpz :is(th, td):not(:first-child) { text-align: center; width: 21%; }
+@media (max-width: 600px) { #v-matchplay .subtabs { flex-wrap: nowrap; justify-content: space-between; } #v-matchplay .subtabs .nv { display: none; } #v-matchplay .subtabs button { padding-left: 4px; padding-right: 4px; font-size: 13px; } .prizes.mpz :is(th, td) { padding-left: 4px; padding-right: 4px; } }
+@media (max-width: 380px) { #v-matchplay .subtabs button { padding-left: 1px; padding-right: 1px; font-size: 11.5px; } }
+@media (max-width: 350px) { #v-matchplay .subtabs button { font-size: 10.8px; } }

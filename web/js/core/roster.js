@@ -1,6 +1,6 @@
 // De les inscripcions als bombos: categoria per hàndicap, places i ordre.
-import { hcpValue, shortName } from './util.js?v=3cc82ec2';
-import { MP_CATS } from './demo.js?v=3cc82ec2';
+import { hcpValue, shortName } from './util.js?v=28edbee2';
+import { MP_CATS } from './demo.js?v=28edbee2';
 
 // "(+)2,4", "+2,4" o "2,4" → número (negatiu = plus). Retorna null si no és un hàndicap.
 export function parseHcp(text) {
@@ -17,11 +17,11 @@ export function categoryOf(r) {
   return r.hcp <= 21 ? 'tercera' : null;
 }
 
-// Si hi ha més inscrits que places, entren per posició al rànquing i, sense rànquing, per ordre d'inscripció.
+// Si hi ha més inscrits que places, entren per ordre d'inscripció (reglament 2027).
 export function arrange(list) {
   const out = Object.fromEntries(MP_CATS.map((c) => [c.id, { players: [], reserve: [] }]));
   const none = [];
-  const order = [...list].sort((a, b) => (a.rk ?? 9999) - (b.rk ?? 9999) || String(a.at).localeCompare(String(b.at)));
+  const order = [...list].sort((a, b) => String(a.at).localeCompare(String(b.at)));
   for (const r of order) {
     const id = categoryOf(r);
     if (!id) { none.push(r); continue; }

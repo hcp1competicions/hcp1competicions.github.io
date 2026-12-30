@@ -1,6 +1,6 @@
 // Reglament de la Race 2027. El mateix text surt a la web i al PDF del club.
-import { SCALE, SCALE_FEM } from '../core/points.js?v=3cc82ec2';
-import { PRIZES } from '../core/winners.js?v=3cc82ec2';
+import { SCALE, SCALE_FEM } from '../core/points.js?v=28edbee2';
+import { PRIZES } from '../core/winners.js?v=28edbee2';
 
 const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal'];
 
@@ -30,4 +30,31 @@ export function pointsHTML() {
   return `<div class="ptsall">${table('Taula general: scratch masculí i HCP', SCALE, 20, 35)}${table('Taula del scratch femení', SCALE_FEM, 8, 15)}<p>A partir del ${SCALE.length + 1}è a la taula general i del ${SCALE_FEM.length + 1}è al femení, 0 punts.</p></div>`;
 }
 
-export const rulesHTML = () => `<ol class="rules">${RULES.map((r) => `<li><h3>${r.t}</h3>${r.p.map((x) => `<p>${x}</p>`).join('')}${r.l ? `<ul>${r.l.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${r.n ? `<ol class="rn">${r.n.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}${r.html ? r.html() : ''}${r.end ? `<p>${r.end}</p>` : ''}</li>`).join('')}</ol><h3 class="annex">Annex. Taules de punts</h3>${pointsHTML()}`;
+const listHTML = (rules) => `<ol class="rules">${rules.map((r) => `<li><h3>${r.t}</h3>${r.p.map((x) => `<p>${x}</p>`).join('')}${r.l ? `<ul>${r.l.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${r.n ? `<ol class="rn">${r.n.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}${r.html ? r.html() : ''}${r.end ? `<p>${r.end}</p>` : ''}</li>`).join('')}</ol>`;
+export const rulesHTML = () => `${listHTML(RULES)}<h3 class="annex">Annex. Taules de punts</h3>${pointsHTML()}`;
+
+/* ------------------------- MATCH PLAY ------------------------- */
+// Premis en vals de la botiga: 1r, 2n, 3r, 4t i cadascun dels quatre eliminats a quarts.
+const MP_PRIZES = { Absoluta: [200, 125, 75, 50, 25], Segona: [200, 125, 75, 50, 25], Tercera: [150, 90, 50, 30], Femenina: [150, 90, 50, 30] };
+const MP_COMMITTEE = ['Imma Canal Figueras', 'Josep Pérez Saldaña', 'Tere Canal Figueras', 'Lourdes de Olid Guillén'];
+
+const MP_RULES = [
+  { t: 'Objecte', p: ['El Match Play és el primer Major de la temporada de l\'Escola de Golf HCP1 Pitch & Putt, i nomena el Campió i la Campiona Match Play del club: els guanyadors de les categories Absoluta i Femenina.', 'La participació és voluntària.'] },
+  { t: 'Categories', p: ['El torneig es juga en quatre categories:'], l: ['<b>Absoluta:</b> 36 jugadors, amb HCP plus fins a 0,4.', '<b>Segona:</b> 36 jugadors, amb HCP de 0,5 a 6,4.', '<b>Tercera:</b> 18 jugadors, amb HCP de 6,5 a 21,0.', '<b>Femenina:</b> 18 jugadores, sense límit d\'HCP.'] },
+  { t: 'Inscripció', p: ['El torneig és obert. S\'obrirà un llistat per a cada categoria i les places s\'adjudicaran per ordre d\'inscripció fins que s\'omplin. No hi ha places reservades ni caps de sèrie de l\'any anterior.'] },
+  { t: 'Bombos i sorteig', p: ['Els inscrits de cada categoria s\'ordenen per HCP i es reparteixen en tres bombos iguals. A l\'Absoluta i a la Segona, els 12 millors HCP formen el bombo 1, els 12 següents el bombo 2 i els 12 últims el bombo 3. A la Tercera i a la Femenina, els bombos són de 6.', 'El sorteig es fa en directe al club i assigna a cada participant tres rivals, un de cada bombo.'] },
+  { t: 'Fase lliga', p: ['Cada participant juga tres partits, un per jornada. Tots els resultats de la categoria sumen en una única classificació:'], l: ['<b>Victòria:</b> 3 punts.', '<b>Empat:</b> 1 punt.', '<b>Derrota:</b> 0 punts.'], end: 'Els empats a punts es resolen, per aquest ordre, per diferència d\'ups, ups a favor i nombre de victòries.' },
+  { t: 'Quadre final', p: ['La classificació de la fase lliga decideix l\'accés al quadre d\'eliminatòries:'], l: ['<b>Absoluta i Segona:</b> de l\'1r al 8è passen directes a vuitens de final; del 9è al 24è juguen el play-in; del 25è al 36è queden eliminats.', '<b>Tercera i Femenina:</b> de l\'1r al 4t passen directes a quarts de final; del 5è al 12è juguen el play-in; del 13è al 18è queden eliminats.'], end: 'Els encreuaments segueixen l\'ordre de la classificació, de manera que els dos primers només es poden trobar a la final. Els perdedors de les semifinals juguen pel tercer lloc.' },
+  { t: 'Sistema de joc', p: ['Tots els partits es juguen a 18 forats match play.', 'A la fase lliga, un partit igualat al forat 18 acaba en empat. Al quadre final es continua a mort sobtada, començant de nou pel forat 1 i seguint pels forats successius, fins que un dels dos guanyi un forat.'] },
+  { t: 'Dates', p: ['Cada jornada i cada ronda té un termini per jugar-se, que es publicarà a la web. Els dos jugadors s\'han de posar d\'acord per jugar el partit dins d\'aquest termini. Si no es juga, el Comitè de Competició valorarà la situació i en decidirà la resolució.', 'Les semifinals i les finals de totes les categories es juguen un mateix cap de setmana, que s\'anunciarà més endavant.'] },
+  { t: 'Trofeus i premis', html: () => mpPrizesHTML(), p: ['Els tres primers de cada categoria reben medalla d\'or, de plata i de bronze. Els premis són vals per a la botiga d\'HCP1:'], end: 'El premi de quarts de final és per a cadascun dels quatre jugadors eliminats en aquesta ronda. Els premis es lliuren el mateix dia de la final.' },
+  { t: 'Preu', p: ['No hi ha quota d\'inscripció. Cada jugador o jugadora paga només el green fee de cada partit:'], html: () => '<table class="prizes"><thead><tr><th></th><th>Abonats</th><th>No abonats</th></tr></thead><tbody><tr><td>Preu per partit</td><td>6 €</td><td>12 €</td></tr><tr><td>Dissabte o diumenge al matí</td><td>9 €</td><td>15 €</td></tr></tbody></table>' },
+  { t: 'Comitè de Competició', p: ['El Comitè de Competició resol qualsevol incidència i les situacions no previstes en aquest reglament, i es reserva el dret d\'interpretació i la decisió final. El formen:'], l: MP_COMMITTEE },
+  { t: 'Acceptació', p: ['La participació en el torneig implica l\'acceptació íntegra d\'aquest reglament.'] },
+];
+
+function mpPrizesHTML() {
+  const cats = Object.keys(MP_PRIZES);
+  return `<table class="prizes mpz"><thead><tr><th></th>${cats.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${['1º', '2º', '3º', '4º', 'Quarts'].map((l, i) => `<tr><td>${l}</td>${cats.map((c) => `<td>${MP_PRIZES[c][i] ? `${MP_PRIZES[c][i]} €` : '–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+export const mpRulesHTML = () => listHTML(MP_RULES);
