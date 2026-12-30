@@ -1,13 +1,13 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=28edbee2';
-import { makeDraw, validateDraw } from '../core/draw.js?v=28edbee2';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=28edbee2';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=28edbee2';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=28edbee2';
-import { signups, signupsReady, onSignups } from './signup.js?v=28edbee2';
-import { DRAFT } from '../core/seasons.js?v=28edbee2';
-import { mpRulesHTML } from './rules.js?v=28edbee2';
-import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=28edbee2';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=34f5529f';
+import { makeDraw, validateDraw } from '../core/draw.js?v=34f5529f';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=34f5529f';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=34f5529f';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=34f5529f';
+import { signups, signupsReady, onSignups } from './signup.js?v=34f5529f';
+import { DRAFT } from '../core/seasons.js?v=34f5529f';
+import { mpRulesHTML } from './rules.js?v=34f5529f';
+import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=34f5529f';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
