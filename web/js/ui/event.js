@@ -1,7 +1,7 @@
 // Taula de resultats d'una prova, per a la pestanya Resultats de la pàgina del torneig.
-import { h, fullNameHTML, shortName, fmtHcp, fmtInt, parClass, parNum, stableford } from '../core/util.js?v=3d53c462';
-import { posLabel } from '../core/points.js?v=3d53c462';
-import { playerLink } from './player.js?v=3d53c462';
+import { h, fullNameHTML, shortName, fmtHcp, fmtInt, parClass, parNum, stableford } from '../core/util.js?v=2a153ae9';
+import { posLabel } from '../core/points.js?v=2a153ae9';
+import { playerLink } from './player.js?v=2a153ae9';
 
 export const eventLink = (year, i, tab) => `#prova-${year}-${i + 1}${tab ? `-${tab}` : ''}`;
 

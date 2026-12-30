@@ -1323,5 +1323,20 @@ img.av { object-fit: cover; }
 @media (min-width: 601px) and (max-width: 1000px) { .pl-list > * { min-height: 44px; line-height: 1.3; } .pl-list .nm .fn, .pl-list .nm .sn { display: block; } }
 @media (max-width: 380px) { .dr-ctrl > div, .dr-adm > div { gap: 5px; } .dr-ctrl .dr-b, .dr-adm .dr-b { flex: 1 1 auto; padding: 0 4px; gap: 4px; font-size: 11px; } }
 /* Classificació: els números pesen tant com la ratxa */
-#v-matchplay .rank.mp .row td.n:not(.pts) { color: var(--ink); font-weight: 600; }
+#v-matchplay .rank.mp .row td.n:not(.pts) { color: var(--ink); font-weight: 500; }
 #v-matchplay .stk i { font-size: 11.5px; font-weight: 600; opacity: .85; } @media (max-width: 600px) { #v-matchplay .stk i { font-size: 10.5px; } }
+
+/* Bombos que es van omplint */
+.pl-none, .pl-note { margin: 0; padding: 14px var(--hd-x); font-size: 13px; color: var(--ink-2); } .pl-none { padding-block: 11px; } .pl-note { border-top: 1px solid #c9d2e8; background: #eef2fb; }
+
+/* El camp: forat a dalt, metres i HCP a sota */
+#v-race .ti-hs h3 { margin: 0; color: var(--navy); font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; } .ti-hs li { padding: 14px 12px 15px; } .ti-hs p { align-items: baseline; margin-top: 9px; } .ti-hs b { margin: 0; font-size: 24px; } .ti-hs b small { font-size: 13px; } .ti-hs p > small { font-size: 11.5px; }
+@media (max-width: 1099px) { .ti-hs li { padding: 11px 9px 12px; } .ti-hs b { font-size: 21px; } .ti-hs p { margin-top: 7px; } }
+@media (min-width: 761px) and (max-width: 1099px) { .ti-hs p { display: block; } .ti-hs p > small { display: block; margin-top: 5px; } }
+@media (max-width: 360px) { .ti-hs li { padding-inline: 8px; } .ti-hs b { font-size: 18px; } .ti-hs b small { font-size: 11px; } .ti-hs p > small { font-size: 10.5px; } }
+
+/* Informació del torneig, una mida més gran */
+#v-race .ti-cards .ti-c h3, #v-race .ti-dt h3 { font-size: 15px; } #v-race .ti-cards .ti-c p, #v-race .ti-cards .ti-c .ti-go, #v-race .ti-dt p, #v-race .ti-dt p span { font-size: 14px; } #v-race .ti-cards .ti-c p small { font-size: 12.5px; }
+#v-race .ti-cards .ti-c { padding-top: 19px; padding-bottom: 20px; } .ti-c > svg { width: 22px; height: 22px; } .ti-c p > span:first-child:not(:last-child) { flex-basis: 90px; } .ti-holes i { min-width: 26px; font-size: 12.5px; line-height: 26px; }
+#v-race .ti-date { width: 52px; height: 52px; } #v-race .ti-date b { font-size: 19px; } .ti-w .ti-day h3 { font-size: 15px; } .ti-w .ti-day p, .ti-w .ti-day dl { font-size: 13.5px; } .ti-w .ti-day dt { width: 46px; } .ti-w .ti-day > b { font-size: 24px; } .ti-w .ti-src { font-size: 11.5px; }
+@media (max-width: 600px) { #v-race .ti-cards .ti-c { padding-top: 15px; padding-bottom: 15px; } }

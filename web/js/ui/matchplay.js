@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=3d53c462';
-import { makeDraw, validateDraw } from '../core/draw.js?v=3d53c462';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=3d53c462';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=3d53c462';
-import { markDup, canDraw, minPlayers } from '../core/roster.js?v=3d53c462';
-import { DRAFT } from '../core/seasons.js?v=3d53c462';
-import { mpRulesHTML } from './rules.js?v=3d53c462';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=3d53c462';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=2a153ae9';
+import { makeDraw, validateDraw } from '../core/draw.js?v=2a153ae9';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=2a153ae9';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=2a153ae9';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=2a153ae9';
+import { DRAFT } from '../core/seasons.js?v=2a153ae9';
+import { mpRulesHTML } from './rules.js?v=2a153ae9';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=2a153ae9';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
@@ -57,9 +57,12 @@ function setRoster(s) {
   s.sample = s.draw ? !!s.draw.sample : !list.length;
   s.players = markDup(players);
   s.byId = new Map(players.map((p) => [p.id, p]));
-  s.pots = pots || mpPots(players);
+  s.pots = pots || (canDraw(players.length, s.conf.count) ? mpPots(players) : fillPots(players, s.conf.count));
   if (!s.draw) s.show = null;
 }
+
+// Bombos mentre s'hi apunta gent: el 1 s'omple amb els millors HCP, després el 2 i el 3; qui entra amb millor HCP empeny els altres avall.
+const fillPots = (players, n) => [0, 1, 2].map((i) => players.slice(i * n / 3, (i + 1) * n / 3).map((p) => p.id));
 
 // En entrar a la secció s'obre la pestanya de la fase actual.
 export function openMatchPlay() { stopAuto(); ui.tab = null; render(); }
@@ -368,10 +371,10 @@ function renderEntries() {
 const LOCK = !DRAFT; // a la web pública el sorteig només es mira: cap botó
 
 function renderDraw() {
-  if (noDraw()) { $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<p class="empty">El sorteig del Match Play encara no s'ha fet. Els bombos i els emparellaments sortiran aquí quan es faci, en directe al club.</p></div>`; bindCats(); return; }
   const s = cat(), d = activeDraw(), sh = ensureShow();
   if (LOCK) {
-    $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<div class="pl-cols">${s.pots.map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', `<ol class="pl-list">${ids.map((id) => `<li>${rowHTML(s.byId.get(id))}</li>`).join('')}</ol>`)).join('')}</div></div>`;
+    const size = s.conf.count / 3, pots = d ? s.pots : fillPots(s.players, s.conf.count);
+    $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<div class="pl-cols">${pots.map((ids, i) => colHTML(`Bombo ${i + 1}`, d ? 'HCP' : `${ids.length} de ${size}`, ids.length ? `<ol class="pl-list">${ids.map((id) => `<li>${rowHTML(s.byId.get(id))}</li>`).join('')}</ol>` : '<p class="pl-none">Encara no hi ha ningú</p>')).join('')}</div>${d ? '' : '<p class="pl-note">Els bombos s\'omplen per HCP a mesura que la gent s\'apunta. El sorteig es farà en directe al club.</p>'}</div>`;
     bindCats(); fitNames(); return;
   }
   const out = new Set(sh.revealed.map((x) => x.id));
@@ -393,7 +396,7 @@ function renderDraw() {
       <div><button class="dr-b" id="drUndo" type="button" ${sh.history.length ? '' : 'disabled'}>${icon.undo}Desfer</button>
       <button class="dr-b" id="drReset" type="button" ${sh.revealed.length ? '' : 'disabled'}>${icon.reset}Reiniciar</button></div>
     </div>
-    <div class="pl-cols">${s.pots.map((ids, i) => colHTML(`Bombo ${i + 1}`, `${ids.filter((id) => !out.has(id)).length} de ${ids.length}`, `<div class="pl-list${i === potIdx && open ? ' on' : ''}">${ids.map((id) => { const o = out.has(id); return `<button type="button" class="${o ? 'out' : ''}${cur?.id === id ? ' cur' : ''}" data-pick="${id}" ${!open || sh.auto || (o ? waiting : i !== potIdx || waiting) ? 'disabled' : ''}>${rowHTML(s.byId.get(id))}</button>`; }).join('')}</div>`)).join('')}</div>
+    <div class="pl-cols">${s.pots.map((ids, i) => colHTML(`Bombo ${i + 1}`, `${ids.filter((id) => !out.has(id)).length} de ${open ? ids.length : s.conf.count / 3}`, `<div class="pl-list${i === potIdx && open ? ' on' : ''}">${ids.map((id) => { const o = out.has(id); return `<button type="button" class="${o ? 'out' : ''}${cur?.id === id ? ' cur' : ''}" data-pick="${id}" ${!open || sh.auto || (o ? waiting : i !== potIdx || waiting) ? 'disabled' : ''}>${rowHTML(s.byId.get(id))}</button>`; }).join('')}</div>`)).join('')}</div>
     <div class="dr-adm"><span>${!can ? 'Activa «Gestió», a dalt de tot, per confirmar, repetir o esborrar el sorteig.' : s.pending ? (finished ? 'Sorteig complet. En confirmar-lo es creen els partits.' : 'Encara no està desat: si surts abans de confirmar-lo, es perd.') : s.draw ? 'Sorteig desat. Si el repeteixes o l\'esborres, es perden els resultats.' : ''}</span>
       <div>${s.pending ? `<button class="dr-b main" id="drPub" type="button" ${can ? '' : 'disabled'}>Confirmar</button>` : ''}
       <button class="dr-b" id="drNew" type="button" ${can && canDraw(s.players.length, s.conf.count) ? '' : 'disabled'}>${icon.shuffle}${d ? 'Repetir' : 'Preparar'}</button>
