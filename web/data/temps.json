@@ -1,24 +1,24 @@
 {
  "dies": {
   "2027-01-02": {
-   "min": 8,
+   "min": 7,
    "max": 16,
-   "vent": 35,
+   "vent": 30,
    "dir": 270,
-   "prob": 35,
+   "prob": 55,
    "sim": "lightrain",
-   "text": "Molt ennuvolat i pluja feble"
+   "text": "Cobert i pluja feble"
   },
   "2027-01-03": {
-   "min": 5,
+   "min": 4,
    "max": 14,
-   "vent": 10,
-   "dir": 225,
-   "prob": 75,
+   "vent": 0,
+   "dir": null,
+   "prob": 65,
    "sim": "lightrain",
    "text": "Intervals de núvols i pluja feble"
   }
  },
  "font": "AEMET",
- "hora": "2026-12-30T18:07+01:00"
+ "hora": "2026-12-30T21:07+01:00"
 }
