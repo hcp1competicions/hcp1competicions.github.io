@@ -1,13 +1,13 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=ccbe352a';
-import { makeDraw, validateDraw } from '../core/draw.js?v=ccbe352a';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=ccbe352a';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=ccbe352a';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=ccbe352a';
-import { signups, signupsReady, onSignups } from './signup.js?v=ccbe352a';
-import { DRAFT } from '../core/seasons.js?v=ccbe352a';
-import { mpRulesHTML } from './rules.js?v=ccbe352a';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=ccbe352a';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=8731a0d5';
+import { makeDraw, validateDraw } from '../core/draw.js?v=8731a0d5';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=8731a0d5';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=8731a0d5';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=8731a0d5';
+import { signups, signupsReady, onSignups } from './signup.js?v=8731a0d5';
+import { DRAFT } from '../core/seasons.js?v=8731a0d5';
+import { mpRulesHTML } from './rules.js?v=8731a0d5';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=8731a0d5';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
@@ -172,7 +172,7 @@ function render() {
   <div class="top"><div class="wrap">
     <div class="sec-head">
       <div class="kicker light">Enfrontaments directes</div>
-      <h1>HCP1 Match Play <em>2027</em></h1>
+      <h1>Match Play de HCP1</h1>
       <p>Tres jornades de fase lliga i quadre final.</p>
     </div>
   </div></div>
@@ -203,7 +203,7 @@ function zone(pos, count) {
 
 function renderLeague(tab) {
   const s = cat(), body = $('#mpBody', root);
-  const none = `<p class="empty">El Match Play 2027 encara no té ${tab === 'taula' ? 'resultats. La classificació sortirà' : 'partits. Les tres jornades sortiran'} aquí després del sorteig.</p>`;
+  const none = `<p class="empty">El Match Play encara no té ${tab === 'taula' ? 'resultats. La classificació sortirà' : 'partits. Les tres jornades sortiran'} aquí després del sorteig.</p>`;
   if (tab === 'taula') {
     body.innerHTML = `<div class="panel race-panel">${catBar(`<div class="legend"><span><i class="z-direct"></i>${s.conf.count === 36 ? 'Vuitens' : 'Quarts'}</span><span><i class="z-playin"></i>Play-in</span><span><i class="z-out"></i>Eliminats</span></div>`)}
       ${s.players.length ? '<table class="rank mp" id="mpTable"></table>' : none}</div>
@@ -344,7 +344,7 @@ function activeDraw() { const s = cat(); return s.pending || s.draw; }
 function ensureShow() { const s = cat(); if (!s.show || s.show.draw !== activeDraw()) s.show = { draw: activeDraw(), revealed: [], auto: false, history: [] }; return s.show; }
 
 function renderDraw() {
-  if (noDraw()) { $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<p class="empty">El sorteig del Match Play 2027 encara no s'ha fet. Els bombos i els emparellaments sortiran aquí quan es faci, en directe al club.</p></div>`; bindCats(); return; }
+  if (noDraw()) { $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<p class="empty">El sorteig del Match Play encara no s'ha fet. Els bombos i els emparellaments sortiran aquí quan es faci, en directe al club.</p></div>`; bindCats(); return; }
   const s = cat(), d = activeDraw(), sh = ensureShow();
   const v = d && validateDraw(s.pots, d.matches);
   const out = new Set(sh.revealed.map((x) => x.id));
