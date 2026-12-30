@@ -1,16 +1,18 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=8aa59d4a';
-import { makeDraw, validateDraw } from '../core/draw.js?v=8aa59d4a';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=8aa59d4a';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=8aa59d4a';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=8aa59d4a';
-import { signups, signupsReady, onSignups } from './signup.js?v=8aa59d4a';
-import { DRAFT } from '../core/seasons.js?v=8aa59d4a';
-import { mpRulesHTML } from './rules.js?v=8aa59d4a';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=8aa59d4a';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=660abf99';
+import { makeDraw, validateDraw } from '../core/draw.js?v=660abf99';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=660abf99';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=660abf99';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=660abf99';
+import { DRAFT } from '../core/seasons.js?v=660abf99';
+import { mpRulesHTML } from './rules.js?v=660abf99';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=660abf99';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
+// Inscrits, per ordre d'inscripció: data/matchplay-inscrits.json, que surt del full de recepció (inscrits_mp.py).
+let entries = {};
+const inscribed = (s) => (entries[s.conf.id] || []).map((p) => ({ id: p.id, name: shortName(p.name), last2: p.c2 || '', hcp: p.hcp }));
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
 let root;
 
@@ -38,24 +40,20 @@ export function initMatchPlay(el) {
   }
   render();
   onAdmin(() => render());
-  onSignups(() => { MP_CATS.forEach((c) => setRoster(store[c.id])); if (save.state !== 'loading') { render(); window.dispatchEvent(new Event('mp-loaded')); } });
   loadSaved();
 }
 
-// Jugadors de la categoria. Un sorteig fet conserva els seus, encara que després canviï la llista
-// (només s'hi actualitza el nom). Sense sorteig, surten de les inscripcions; i mentre no n'hi ha cap,
-// de la llista de prova del rànquing.
+// Jugadors de la categoria. Un sorteig fet conserva els seus. Sense sorteig, surten dels inscrits (els que passen
+// de les places, a la llista d'espera); i mentre no n'hi ha cap, a la web completa, de la llista de prova.
 function setRoster(s) {
   if (s.pending) return;
-  const list = signups();
+  const list = inscribed(s);
   let players, pots;
-  if (s.draw?.players) {
-    const now = new Map(list.map((r) => [r.id, r]));
-    players = s.draw.players.map((p) => (now.has(p.id) ? { ...toPlayer(now.get(p.id)), hcp: p.hcp } : { ...p }));
+  if (s.draw) {
+    players = s.draw.players.map((p) => ({ ...p }));
     pots = s.draw.pots;
-  } else if (!s.draw && list.length) {
-    players = arrange(list).cats[s.conf.id].players.map(toPlayer);
-  } else players = DRAFT ? mpPlayers(s.conf) : [];
+  } else if (list.length) players = list.slice(0, s.conf.count).sort((a, b) => a.hcp - b.hcp);
+  else players = DRAFT ? mpPlayers(s.conf) : [];
   s.sample = s.draw ? !!s.draw.sample : !list.length;
   s.players = markDup(players);
   s.byId = new Map(players.map((p) => [p.id, p]));
@@ -113,10 +111,11 @@ async function loadSaved() {
   const timer = setTimeout(() => { late = true; save.state = 'off'; saveNote('off'); render(); }, 10000);
   try {
     let docs, db = null;
+    entries = await (await fetch('data/matchplay-inscrits.json', { cache: 'no-cache' })).json().catch(() => ({}));
     if (DRAFT) {
       db = window.claude?.use ? await window.claude.use('db') : null;
       if (!db) throw new Error('sense base de dades');
-      const [snap] = await Promise.all([db.collection('matchplay').get(), signupsReady]);
+      const snap = await db.collection('matchplay').get();
       if (snap.metadata?.fromCache) throw new Error('només memòria cau');
       docs = snap.docs.map((d) => [d.id, d.data()]);
     } else docs = Object.entries(await (await fetch('data/matchplay.json', { cache: 'no-cache' })).json()); // {categoria: sorteig desat}
@@ -137,6 +136,7 @@ async function loadSaved() {
   } catch (e) {
     if (late) return;
     save.state = 'off'; save.note = 'off';
+    MP_CATS.forEach((c) => setRoster(store[c.id]));
   } finally { clearTimeout(timer); }
   render();
   window.dispatchEvent(new Event('mp-loaded'));
@@ -180,11 +180,10 @@ function render() {
   </div></div>
   <div class="wrap">
     <div class="subtabs" role="tablist">
-      ${[['taula', 'Classificació'], ['partits', 'Partits'], ['quadre', 'Quadre<span class="nv"> final</span>'], ['regles', 'Reglament'], ['sorteig', 'Sorteig']].map(([id, l]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
+      ${[['taula', 'Classificació'], ['partits', 'Partits'], ['quadre', 'Quadre<span class="nv"> final</span>'], ['inscrits', 'Inscrits'], ['regles', 'Reglament'], ['sorteig', 'Sorteig']].map(([id, l]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
     </div>
     ${s.sim ? `<div class="mp-sim"><span><b>Simulació.</b> Els resultats que faltaven són inventats i no es desen.</span><button class="btn sm" id="mpEndSim" type="button">Treure la simulació</button></div>` : ''}
     ${state.admin && !s.sim ? `<div class="mp-save" id="mpSave" role="status">${SAVE_TEXT[save.note || save.state]}</div>` : ''}
-    ${tab === 'quadre' || (tab === 'sorteig' && !(noDraw() && save.state !== 'loading')) ? `<div class="panel race-panel mp-cats">${catBar()}</div>` : ''}
     <div id="mpBody"></div>
   </div>`;
   bindCats();
@@ -193,6 +192,7 @@ function render() {
   if (tab === 'regles') $('#mpBody', root).innerHTML = `<div class="panel rules-box"><h2>Reglament 2027</h2>${mpRulesHTML()}</div>`;
   else if (save.state === 'loading') $('#mpBody', root).innerHTML = '<div class="panel"><p class="empty">Carregant el Match Play…</p></div>';
   else if (tab === 'taula' || tab === 'partits') renderLeague(tab);
+  else if (tab === 'inscrits') renderEntries();
   else if (tab === 'sorteig') renderDraw();
   else renderBracket();
 }
@@ -206,18 +206,18 @@ function zone(pos, count) {
 function renderLeague(tab) {
   const s = cat(), body = $('#mpBody', root);
   const none = `<p class="empty">El Match Play encara no té ${tab === 'taula' ? 'resultats. La classificació sortirà' : 'partits. Les tres jornades sortiran'} aquí després del sorteig.</p>`;
+  const show = s.players.length && !noDraw();
   if (tab === 'taula') {
     body.innerHTML = `<div class="panel race-panel">${catBar(`<div class="legend"><span><i class="z-direct"></i>${s.conf.count === 36 ? 'Vuitens' : 'Quarts'}</span><span><i class="z-playin"></i>Play-in</span><span><i class="z-out"></i>Eliminats</span></div>`)}
-      ${s.players.length ? '<table class="rank mp" id="mpTable"></table>' : none}</div>
-    <div class="legend-box"><b>Desempat</b> Punts, diferència d'ups, ups a favor i victòries.</div>`;
-    bindCats(); if (s.players.length) renderStandings();
+      ${show ? '<table class="rank mp" id="mpTable"></table>' : none}</div>`;
+    bindCats(); if (show) renderStandings();
     return;
   }
   if (!s.draw) { body.innerHTML = `<div class="panel race-panel">${catBar()}${none}</div>`; bindCats(); return; }
   body.innerHTML = `<div class="panel race-panel mp-cal">${catBar()}
       <div class="ti-seg mp-rd"><div class="seg" role="group" aria-label="Jornada">${[1, 2, 3].map((v) => `<button type="button" data-round="${v}">Jornada ${v}</button>`).join('')}</div></div>
       <div id="mpFix" class="mp-cols"></div>
-      ${state.admin ? `<div class="note">Toca el nom del guanyador i tria el resultat. <button class="btn sm" id="mpFill">Simular resultats pendents</button> <button class="btn sm ghost" id="mpClear">Esborrar tots els resultats</button></div>` : ''}</div>`;
+      ${state.admin ? `<div class="note"><button class="btn sm" id="mpFill">Simular resultats pendents</button> <button class="btn sm ghost" id="mpClear">Esborrar tots els resultats</button></div>` : ''}</div>`;
   bindCats();
   $$('[data-round]', root).forEach((b) => (b.onclick = () => { ui.round = +b.dataset.round; pickRound(); fitNames(); }));
   $('#mpFill', root)?.addEventListener('click', () => simulate(s));
@@ -237,7 +237,7 @@ function pickRound() {
 // al mòbil, primer el segon cognom, perquè el nom es pugui llegir.
 function fitNames() {
   const order = window.innerWidth <= 600 ? ['.ln2', '.fn'] : ['.fn', '.ln2'];
-  $$('.b-p .nm, #mpTable .pl, .fx-a, .fx-b', root).forEach((el) => {
+  $$('.b-p .nm, #mpTable .pl, .fx-a, .fx-b, .pl-list .nm', root).forEach((el) => {
     const parts = order.map((q) => $(q, el)).filter(Boolean);
     parts.forEach((x) => { x.dataset.full ||= x.textContent; x.textContent = x.dataset.full; });
     for (const x of parts) {
@@ -345,53 +345,66 @@ function stopAuto() { clearTimeout(autoTimer); autoTimer = null; if (cat()?.show
 function activeDraw() { const s = cat(); return s.pending || s.draw; }
 function ensureShow() { const s = cat(); if (!s.show || s.show.draw !== activeDraw()) s.show = { draw: activeDraw(), revealed: [], auto: false, history: [] }; return s.show; }
 
+// Un jugador en una fila: el nom ben visible i l'HCP a la dreta. Igual als inscrits i als bombos.
+const rowHTML = (p) => `<span class="nm">${fullNameHTML(p)}</span><small>${fmtHcp(p.hcp)}</small>`;
+const colHTML = (title, right, body) => `<section class="pl-col"><div class="fix-j"><span>${title}</span><small>${right}</small></div>${body}</section>`;
+
+function renderEntries() {
+  const s = cat(), all = inscribed(s), n = s.conf.count, free = Math.max(0, n - all.length);
+  const inn = markDup(all.slice(0, n)).sort((a, b) => a.hcp - b.hcp), wait = all.slice(n), full = !free;
+  const byId = new Map(inn.map((p) => [p.id, p]));
+  const list = (ps) => `<ol class="pl-list">${ps.map((p) => `<li>${rowHTML(p)}</li>`).join('')}</ol>`;
+  // Plena, els inscrits surten repartits en bombos; mentrestant, en tres columnes seguides per HCP.
+  const third = Math.ceil(inn.length / 3);
+  $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}
+    <div class="pl-sum"><span><b>${all.length}</b> ${all.length === 1 ? 'inscrit' : 'inscrits'}</span><span class="${free >= 10 ? 'pf-ok' : free ? 'pf-few' : 'pf-no'}">${free ? `<b>${free}</b> ${free === 1 ? 'plaça lliure' : 'places lliures'}` : `<b>Complet</b>`}</span><span class="pl-of">${n} places</span></div>
+    ${!all.length ? '<p class="empty">Encara no hi ha cap inscrit en aquesta categoria.</p>'
+      : full ? `<div class="pl-cols">${mpPots(inn).map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', list(ids.map((id) => byId.get(id))))).join('')}</div>`
+      : `<div class="pl-cols flow">${[0, 1, 2].map((i) => inn.slice(i * third, (i + 1) * third)).filter((x) => x.length).map((x) => colHTML('Jugador', 'HCP', list(x))).join('')}</div>`}
+    ${wait.length ? `<div class="fix-j"><span>Llista d'espera</span><small>${wait.length}</small></div>${list(wait)}` : ''}</div>`;
+  bindCats(); fitNames();
+}
+
+const LOCK = !DRAFT; // a la web pública el sorteig només es mira: cap botó
+
 function renderDraw() {
   if (noDraw()) { $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<p class="empty">El sorteig del Match Play encara no s'ha fet. Els bombos i els emparellaments sortiran aquí quan es faci, en directe al club.</p></div>`; bindCats(); return; }
   const s = cat(), d = activeDraw(), sh = ensureShow();
-  const v = d && validateDraw(s.pots, d.matches);
+  if (LOCK) {
+    $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<div class="pl-cols">${s.pots.map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', `<ol class="pl-list">${ids.map((id) => `<li>${rowHTML(s.byId.get(id))}</li>`).join('')}</ol>`)).join('')}</div></div>`;
+    bindCats(); fitNames(); return;
+  }
   const out = new Set(sh.revealed.map((x) => x.id));
   const potIdx = s.pots.findIndex((p) => p.some((id) => !out.has(id)));
-  const cur = sh.revealed[sh.revealed.length - 1];
-  const waiting = cur && cur.shown < 3;
+  const last = sh.revealed.at(-1), waiting = last && last.shown < 3;
+  const cur = sh.view ? { id: sh.view, shown: 3 } : last;
   const open = !!d || canDraw(s.players.length, s.conf.count); // prou inscrits per sortejar
-  const finished = !open || (potIdx === -1 && !waiting);
+  const finished = !open || (potIdx === -1 && !waiting), fixed = !!s.draw && !s.pending;
+  const can = state.admin;
   $('#mpBody', root).innerHTML = `
-  <div class="draw">
-    <div class="draw-top">
-      <div class="draw-id"><span class="tag ${s.draw && !s.pending ? 'real' : 'demo'}">${s.pending ? 'Sorteig sense confirmar' : s.draw ? 'Sorteig confirmat' : 'Sorteig pendent de fer'}</span>
-        ${d ? `<span>Codi de sorteig <b>${h(d.seed)}</b></span>` : ''}</div>
-      <div class="draw-ctrl">
-        <button class="btn primary" id="drAuto" ${finished ? 'disabled' : ''}>${sh.auto ? icon.pause + 'Pausa' : icon.play + (s.draw && !s.pending ? 'Tornar a veure el sorteig' : sh.revealed.length ? 'Continuar sol' : 'Començar el sorteig')}</button>
-        <button class="btn" id="drNext" ${finished ? 'disabled' : ''}>${waiting ? 'Mostrar rival' : 'Següent jugador'}</button>
-        <button class="btn" id="drUndo" ${sh.history.length ? '' : 'disabled'}>${icon.undo}Desfer</button>
-        <button class="btn" id="drReset" ${sh.revealed.length ? '' : 'disabled'}>${icon.reset}Reiniciar presentació</button>
-      </div>
+  <div class="panel race-panel dr">${catBar(`<span class="dr-st${fixed ? ' ok' : ''}">${s.pending ? 'Sense confirmar' : s.draw ? 'Sorteig confirmat' : 'Pendent de fer'}</span>`)}
+    <div class="dr-stage" aria-live="polite">
+      ${cur ? stageHTML(cur) : !open ? `<div class="dr-0"><b>${s.players.length} de ${s.conf.count} inscrits</b>El sorteig es podrà fer amb la categoria plena, o amb ${minPlayers(s.conf.count) === 24 ? '24 o 30' : '12'} jugadors.</div>` : `<div class="dr-0"><b>Sorteig ${h(s.conf.label.toLowerCase())}</b>Automàtic, o a mà tocant un nom del bombo ${potIdx + 1}.</div>`}
     </div>
-    <div class="pots">
-      ${s.pots.map((p, i) => `<div class="pot${i === potIdx ? ' active' : ''}"><div class="pot-h"><b>Bombo ${i + 1}</b><span>${p.filter((id) => !out.has(id)).length} de ${p.length}</span></div>
-        <div class="balls">${p.map((id) => { const pl = s.byId.get(id); const o = out.has(id); return `<button type="button" class="ball${o ? ' out' : ''}" data-pick="${id}" ${o || !open || i !== potIdx || waiting ? 'disabled' : ''}><span>${fullNameHTML(pl)}</span><small>${fmtHcp(pl.hcp)}</small></button>`; }).join('')}</div></div>`).join('')}
+    <div class="dr-ctrl">
+      <div><button class="dr-b main" id="drAuto" type="button" ${finished ? 'disabled' : ''}>${sh.auto ? icon.pause + 'Pausa' : icon.play + 'Automàtic'}</button>
+      <button class="dr-b" id="drNext" type="button" ${finished ? 'disabled' : ''}>${waiting ? 'Mostrar rival' : 'Treure jugador'}</button>
+      <button class="dr-b" id="drAll" type="button" ${finished ? 'disabled' : ''}>Tot de cop</button></div>
+      <div><button class="dr-b" id="drUndo" type="button" ${sh.history.length ? '' : 'disabled'}>${icon.undo}Desfer</button>
+      <button class="dr-b" id="drReset" type="button" ${sh.revealed.length ? '' : 'disabled'}>${icon.reset}Reiniciar</button></div>
     </div>
-    <div class="stage" aria-live="polite">
-      ${cur ? stageHTML(cur) : !open ? `<div class="stage-empty"><b>${s.players.length} ${s.players.length === 1 ? 'inscrit' : 'inscrits'} de ${s.conf.count}</b>El sorteig es podrà fer amb la categoria plena, o amb ${minPlayers(s.conf.count) === 24 ? '24 o 30' : '12'} jugadors. <a href="#inscripcions">Anar a inscripcions</a></div>` : `<div class="stage-empty"><b>Tria una papereta del bombo ${potIdx + 1}</b>o prem «Següent jugador» per extreure-la a l'atzar. Primer es buida el bombo 1, després el 2 i el 3.</div>`}
-    </div>
-    ${finished && s.pending ? `<div class="draw-done"><div><b>Sorteig complet</b><span>${state.admin ? 'Confirma\'l i es crearan els partits i la classificació.' : 'Activa «Gestió», a dalt de tot, per confirmar-lo i crear els partits.'}</span></div>${state.admin ? '<button class="btn primary" id="drPub2" type="button">Confirmar el sorteig</button>' : ''}</div>` : ''}
-    <div class="draw-foot">
-      <div class="verify"><b>${!v ? 'Com funciona' : v.ok ? icon.check + 'Sorteig verificat' : 'Sorteig amb errors'}</b>
-        <ul>${(v?.checks || []).map(([l, ok]) => `<li class="${ok ? 'ok' : 'ko'}">${l}</li>`).join('')}</ul>
-        <p>${v ? 'El mateix codi reprodueix exactament els mateixos emparellaments.' : 'Cada jugador es troba amb un rival de cada bombo. En confirmar el sorteig es creen els partits i la classificació, i d\'aquí surt el quadre final.'}</p></div>
-      <div class="draw-admin"${DRAFT ? '' : ' hidden'}>
-        <b>Gestió del sorteig</b>
-        <p>${!state.admin ? 'Activa «Gestió» a la capçalera per confirmar o repetir el sorteig.' : s.pending ? 'Si surts o recarregues abans de confirmar-lo, aquest sorteig es perd.' : s.draw?.sample && signups().length ? 'Aquest sorteig és amb la llista de prova. Esborra\'l per fer servir les inscripcions.' : s.draw ? 'Pots repetir-lo, o esborrar-lo per deixar la categoria a punt per al dia del sorteig.' : 'Comença el sorteig i confirma\'l quan estigui complet.'}</p>
-        <div class="row-b"><button class="btn" id="drNew" ${state.admin && canDraw(s.players.length, s.conf.count) ? '' : 'disabled'}>${icon.shuffle}${d ? 'Repetir el sorteig' : 'Generar el sorteig'}</button>
-        <button class="btn green" id="drPub" ${state.admin && s.pending ? '' : 'disabled'}>Confirmar el sorteig</button>
-        ${s.pending ? `<button class="btn ghost" id="drDiscard" ${state.admin ? '' : 'disabled'}>Descartar</button>` : s.draw ? `<button class="btn ghost" id="drDel" ${state.admin ? '' : 'disabled'}>Esborrar el sorteig</button>` : ''}</div>
-      </div>
-    </div>
+    <div class="pl-cols">${s.pots.map((ids, i) => colHTML(`Bombo ${i + 1}`, `${ids.filter((id) => !out.has(id)).length} de ${ids.length}`, `<div class="pl-list${i === potIdx && open ? ' on' : ''}">${ids.map((id) => { const o = out.has(id); return `<button type="button" class="${o ? 'out' : ''}${cur?.id === id ? ' cur' : ''}" data-pick="${id}" ${!open || sh.auto || (o ? waiting : i !== potIdx || waiting) ? 'disabled' : ''}>${rowHTML(s.byId.get(id))}</button>`; }).join('')}</div>`)).join('')}</div>
+    <div class="dr-adm"><span>${!can ? 'Activa «Gestió», a dalt de tot, per confirmar, repetir o esborrar el sorteig.' : s.pending ? (finished ? 'Sorteig complet. En confirmar-lo es creen els partits.' : 'Encara no està desat: si surts abans de confirmar-lo, es perd.') : s.draw ? 'Sorteig desat. Si el repeteixes o l\'esborres, es perden els resultats.' : ''}</span>
+      <div>${s.pending ? `<button class="dr-b main" id="drPub" type="button" ${can ? '' : 'disabled'}>Confirmar</button>` : ''}
+      <button class="dr-b" id="drNew" type="button" ${can && canDraw(s.players.length, s.conf.count) ? '' : 'disabled'}>${icon.shuffle}${d ? 'Repetir' : 'Preparar'}</button>
+      ${s.pending ? `<button class="dr-b" id="drDiscard" type="button" ${can ? '' : 'disabled'}>Descartar</button>` : s.draw ? `<button class="dr-b red" id="drDel" type="button" ${can ? '' : 'disabled'}>Esborrar</button>` : ''}</div></div>
   </div>`;
-  $$('[data-pick]', root).forEach((b) => (b.onclick = () => { stopAuto(); pick(b.dataset.pick); }));
+  bindCats(); fitNames();
+  $$('[data-pick]', root).forEach((b) => (b.onclick = () => { stopAuto(); if (out.has(b.dataset.pick)) { sh.view = b.dataset.pick; renderDraw(); } else pick(b.dataset.pick); toStage(); }));
+  $('#drAll', root).onclick = () => { stopAuto(); needDraw(); drawAll(); };
   $('#drNext', root).onclick = () => { stopAuto(); step(); };
   $('#drAuto', root).onclick = () => { if (sh.auto) { stopAuto(); renderDraw(); } else { needDraw(); ensureShow().auto = true; renderDraw(); autoTick(); } };
-  $('#drUndo', root).onclick = () => { stopAuto(); const last = sh.history.pop(); if (last === 'pick') sh.revealed.pop(); else if (last === 'rival') sh.revealed[sh.revealed.length - 1].shown--; renderDraw(); };
+  $('#drUndo', root).onclick = () => { stopAuto(); sh.revealed = sh.history.pop(); sh.view = null; renderDraw(); };
   $('#drReset', root).onclick = () => { stopAuto(); s.show = null; renderDraw(); };
   $('#drNew', root).onclick = () => { stopAuto(); s.pending = newDraw(s); s.show = null; renderDraw(); };
   $('#drDiscard', root)?.addEventListener('click', () => { stopAuto(); s.pending = null; s.show = null; setRoster(s); render(); });
@@ -399,8 +412,7 @@ function renderDraw() {
     const ok = () => { s.draw = { ...s.pending, players: s.players, pots: s.pots, sample: s.sample }; s.pending = null; s.results = {}; s.ko = {}; s.sim = null; s.show = null; ui.tab = null; ui.round = null; persist(s); render(); window.scrollTo(0, 0); };
     if (s.draw) confirmBox('Confirmar el sorteig', 'Aquest sorteig substituirà l\'anterior. El calendari es tornarà a crear i els resultats d\'aquesta categoria s\'esborraran.', 'Confirmar', ok); else ok();
   };
-  $('#drPub', root).onclick = confirmDraw;
-  $('#drPub2', root)?.addEventListener('click', confirmDraw);
+  $('#drPub', root)?.addEventListener('click', confirmDraw);
   $('#drDel', root)?.addEventListener('click', () => confirmBox('Esborrar el sorteig', 'S\'esborraran el sorteig, els partits i tots els resultats d\'aquesta categoria.', 'Esborrar', () => { stopAuto(); s.draw = null; s.results = {}; s.ko = {}; s.sim = null; s.show = null; ui.tab = null; setRoster(s); persist(s); render(); }));
 }
 
@@ -416,16 +428,27 @@ function stageHTML(cur) {
   const s = cat(), d = activeDraw(), p = s.byId.get(cur.id);
   const ms = d.matches.filter((m) => m.a === cur.id || m.b === cur.id);
   const rivals = ms.map((m) => { const o = m.a === cur.id ? m.b : m.a; return { o, round: m.round, pot: s.pots.findIndex((x) => x.includes(o)) }; }).sort((a, b) => a.pot - b.pot);
-  return `<div class="stage-p"><small>Bombo ${s.pots.findIndex((x) => x.includes(cur.id)) + 1} · HCP ${fmtHcp(p.hcp)}</small><div class="big">${pName(p)}</div></div>
-  <div class="stage-r">${rivals.map((r, i) => i < cur.shown
-    ? `<div class="rival in"><small>Bombo ${r.pot + 1}</small><b>${pName(s.byId.get(r.o))}</b></div>`
-    : `<div class="rival"><small>Bombo ${r.pot + 1}</small><b>?</b></div>`).join('')}</div>`;
+  return `<div class="dr-p${cur.shown ? '' : ' new'}"><small>Bombo ${s.pots.findIndex((x) => x.includes(cur.id)) + 1} · HCP ${fmtHcp(p.hcp)}</small><b>${fullNameHTML(p)}</b></div>
+  <div class="dr-r">${rivals.map((r, i) => `<div class="${i < cur.shown ? 'in' : ''}${i === cur.shown - 1 ? ' new' : ''}"><small>Bombo ${r.pot + 1}</small><b>${i < cur.shown ? fullNameHTML(s.byId.get(r.o)) : '?'}</b></div>`).join('')}</div>`;
+}
+
+// Cada pas guarda com estava tot, per poder-lo desfer.
+const mark = (sh) => { sh.view = null; sh.history.push(sh.revealed.map((x) => ({ ...x }))); };
+// Al mòbil els bombos queden sota: en tocar un nom, es torna a dalt per veure qui ha sortit.
+function toStage() { const el = $('.dr-stage', root), top = el.getBoundingClientRect().top, bar = $('.hdr')?.offsetHeight || 0; if (top < bar) window.scrollBy({ top: top - bar - 8, behavior: 'smooth' }); }
+function drawAll() {
+  const s = cat(), sh = ensureShow();
+  mark(sh);
+  const out = new Set(sh.revealed.map((x) => x.id));
+  sh.revealed.forEach((x) => (x.shown = 3));
+  s.pots.flat().filter((id) => !out.has(id)).forEach((id) => sh.revealed.push({ id, shown: 3 }));
+  renderDraw();
 }
 
 function pick(id) {
   needDraw();
   const sh = ensureShow();
-  sh.revealed.push({ id, shown: 0 }); sh.history.push('pick');
+  mark(sh); sh.revealed.push({ id, shown: 0 });
   renderDraw();
 }
 
@@ -434,7 +457,7 @@ function step() {
   needDraw();
   const s = cat(), sh = ensureShow();
   const cur = sh.revealed[sh.revealed.length - 1];
-  if (cur && cur.shown < 3) { cur.shown++; sh.history.push('rival'); renderDraw(); return true; }
+  if (cur && cur.shown < 3) { mark(sh); cur.shown++; renderDraw(); return true; }
   const out = new Set(sh.revealed.map((x) => x.id));
   const pot = s.pots.find((p) => p.some((id) => !out.has(id)));
   if (!pot) return false;
@@ -447,7 +470,7 @@ function autoTick() {
   const sh = cat().show;
   if (!sh?.auto) return;
   const cur = sh.revealed[sh.revealed.length - 1];
-  const delay = !cur || cur.shown === 3 ? 2600 : cur.shown === 0 ? 1300 : 1000;
+  const delay = !cur || cur.shown === 3 ? 1500 : cur.shown === 0 ? 700 : 500;
   autoTimer = setTimeout(() => { if (!step()) { stopAuto(); renderDraw(); return; } autoTick(); }, sh.revealed.length ? delay : 300);
 }
 
@@ -469,21 +492,17 @@ function koFinal(s) { const { b } = koSlots(s); const f = b.rounds[b.rounds.leng
 
 function renderBracket() {
   const s = cat();
-  const total = matches(s).length, done = played(s);
   const closed = leagueDone(s);
   const { b } = koSlots(s);
   const names = b.format.rounds;
   $('#mpBody', root).innerHTML = `
-  <div class="panel"><div class="panel-h"><div><h2>Quadre final ${closed || !done ? '' : '<span class="tag demo">Provisional</span>'}</h2>
-    <div class="sub">${closed ? 'Fase lliga tancada · quadre confirmat' : !s.draw ? 'S\'omplirà amb la classificació quan s\'hagi fet el sorteig i es juguin els partits.' : !done ? 'S\'omplirà amb la classificació a mesura que es juguin els partits.' : `Projecció segons la classificació actual · fase lliga ${done} de ${total} partits. No es confirma fins que es tanquin tots els resultats.`}</div></div>
-    ${state.admin && s.draw && !closed ? '<button class="btn sm" id="koFill">Simular resta de la fase lliga</button>' : ''}
-    <div class="legend"><span><i class="z-direct"></i>Classificats directes</span><span><i class="z-playin"></i>Play-in</span></div></div>
+  <div class="panel race-panel mp-ko">${catBar(state.admin && s.draw && !closed ? '<button class="btn sm" id="koFill">Simular resta de la fase lliga</button>' : '')}
     <div class="bracket-wrap scroll"><div class="bracket" style="--cols:${b.rounds.length}">
       ${b.rounds.map((round, ri) => `<div class="b-col"><div class="b-h">${names[ri]}</div><div class="b-ms">${round.map((m) => koMatch(m, closed, ri)).join('')}</div></div>`).join('')}
       <svg class="b-lines" aria-hidden="true"></svg>
     </div></div>
-  </div>
-  <div class="legend-box"><b>Play-in</b> ${s.conf.count === 36 ? '9è contra 24è, 10è contra 23è… El 1r juga contra el guanyador del 16è–17è.' : '5è contra 12è… El 1r juga contra el guanyador del 8è–9è.'} Si una eliminatòria arriba empatada al forat 18, es continua al 19, 20, 21… fins que hi hagi guanyador.${state.admin && closed ? ' Toca un nom per marcar-lo com a guanyador.' : ''}</div>`;
+  </div>`;
+  bindCats();
   $('#koFill', root)?.addEventListener('click', () => simulate(s));
   $$('[data-ko]', root).forEach((btn) => (btn.onclick = () => { const [id, side] = btn.dataset.ko.split(':'); const prev = s.ko[id]; s.ko[id] = { winner: side, score: prev?.score || '1 UP' }; clearDownstream(s, id); persist(s); renderBracket(); }));
   $$('[data-kos]', root).forEach((sel) => (sel.onchange = () => { s.ko[sel.dataset.kos].score = sel.value; persist(s); renderBracket(); }));

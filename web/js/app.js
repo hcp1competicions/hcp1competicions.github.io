@@ -1,8 +1,8 @@
 // Race to HCP1, versió pública. Les adreces, a race.js.
-import { initRace, showRace, isRaceHash } from './ui/race.js?v=8aa59d4a';
-import { initMatchPlay, openMatchPlay } from './ui/matchplay.js?v=8aa59d4a';
-import { initHonor, refreshHonor } from './ui/honor.js?v=8aa59d4a';
-import { hideTip } from './ui/shared.js?v=8aa59d4a';
+import { initRace, showRace, isRaceHash } from './ui/race.js?v=660abf99';
+import { initMatchPlay, openMatchPlay } from './ui/matchplay.js?v=660abf99';
+import { initHonor, refreshHonor } from './ui/honor.js?v=660abf99';
+import { hideTip } from './ui/shared.js?v=660abf99';
 
 const el = (v) => document.getElementById('v-' + v);
 function go() {
