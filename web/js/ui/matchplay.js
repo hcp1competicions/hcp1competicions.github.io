@@ -1,13 +1,13 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=f143bede';
-import { makeDraw, validateDraw } from '../core/draw.js?v=f143bede';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=f143bede';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=f143bede';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=f143bede';
-import { signups, signupsReady, onSignups } from './signup.js?v=f143bede';
-import { DRAFT } from '../core/seasons.js?v=f143bede';
-import { mpRulesHTML } from './rules.js?v=f143bede';
-import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=f143bede';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=ccbe352a';
+import { makeDraw, validateDraw } from '../core/draw.js?v=ccbe352a';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=ccbe352a';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=ccbe352a';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=ccbe352a';
+import { signups, signupsReady, onSignups } from './signup.js?v=ccbe352a';
+import { DRAFT } from '../core/seasons.js?v=ccbe352a';
+import { mpRulesHTML } from './rules.js?v=ccbe352a';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=ccbe352a';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
@@ -246,17 +246,30 @@ function fitNames() {
 }
 document.fonts?.ready.then(() => root && fitNames());
 
+// Pujades i baixades: les posicions d'ara comparades amb les d'abans de l'últim partit.
+// L'últim és el resultat apuntat més tard; si cap no porta l'hora, el darrer del calendari.
+function moves(s, rows) {
+  const done = matches(s).filter((m) => s.results[m.id]);
+  if (done.length < 2) return new Map();
+  const last = done.reduce((x, m) => ((s.results[m.id].at || 0) >= (s.results[x.id].at || 0) ? m : x));
+  const { [last.id]: _, ...before } = s.results;
+  const was = new Map(standings(s.players, matches(s), before).map((x) => [x.id, x.pos]));
+  return new Map(rows.map((x) => [x.id, was.get(x.id) - x.pos]));
+}
+// Una correcció conserva l'hora del resultat, perquè no passi per ser l'últim partit.
+const setResult = (s, id, r) => { s.results[id] = { ...r, at: s.results[id]?.at || Date.now() }; };
+
 function renderStandings() {
   const s = cat();
-  const rows = standings(s.players, matches(s), s.results), started = played(s) > 0;
+  const rows = standings(s.players, matches(s), s.results), started = played(s) > 0, mv = moves(cat(), rows);
   const t = $('#mpTable', root);
-  t.innerHTML = `<colgroup><col class="c-pos"><col><col class="c-pts"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-dif"><col class="c-rx"></colgroup><thead><tr><th class="pos">Pos</th><th class="player">Jugador</th><th class="n pts">Pts</th><th class="n x">PJ</th><th class="n x">PG</th><th class="n x">PE</th><th class="n x">PP</th><th class="n">Dif</th><th class="rx">Ratxa</th></tr></thead><tbody>
+  t.innerHTML = `<colgroup><col class="c-pos"><col class="c-mv"><col><col class="c-pts"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-st c-x"><col class="c-dif"><col class="c-rx"></colgroup><thead><tr><th class="pos">Pos</th><th class="mv"><span class="sr">Canvi de posició</span></th><th class="player">Jugador</th><th class="n pts">Pts</th><th class="n x">PJ</th><th class="n x">PG</th><th class="n x">PE</th><th class="n x">PP</th><th class="n">Dif</th><th class="rx">Ratxa</th></tr></thead><tbody>
   ${rows.map((r, i) => {
     const p = s.byId.get(r.id), open = ui.open === r.id;
     return `<tr class="row${i % 2 ? ' alt' : ''}" data-id="${r.id}" tabindex="0" aria-expanded="${open}"><td class="pos"><span class="zb ${started ? zone(r.pos, s.conf.count) : ''}">${started ? r.pos : '–'}</span></td>
-      <td class="player"><div class="pl">${pName(p)}</div></td><td class="n pts">${r.pts}</td><td class="n x">${r.pj}</td><td class="n x">${r.pg}</td><td class="n x">${r.pe}</td><td class="n x">${r.pp}</td>
+      <td class="mv">${moveHTML(mv.get(r.id) || 0)}</td><td class="player"><div class="pl">${pName(p)}</div></td><td class="n pts">${r.pts}</td><td class="n x">${r.pj}</td><td class="n x">${r.pg}</td><td class="n x">${r.pe}</td><td class="n x">${r.pp}</td>
       <td class="n">${r.dif > 0 ? '+' + r.dif : r.dif}</td><td class="rx">${streakHTML(r.id)}</td></tr>
-      ${open ? `<tr class="detail"><td colspan="9">${rivalsHTML(r.id, r)}</td></tr>` : ''}`;
+      ${open ? `<tr class="detail"><td colspan="10">${rivalsHTML(r.id, r)}</td></tr>` : ''}`;
   }).join('')}</tbody>`;
   $$('tr.row', t).forEach((tr) => {
     const go = () => { ui.open = ui.open === tr.dataset.id ? null : tr.dataset.id; renderStandings(); };
@@ -296,8 +309,8 @@ function renderFixtures() {
     return `<section class="mp-col" data-j="${rd}"><div class="fix-j"><span>Jornada ${rd}</span><small>${done} de ${ms.length} jugats</small></div>${ms.map((m, i) => fixRow(m, i % 2)).join('')}</section>`;
   }).join('');
   pickRound();
-  $$('[data-win]', el).forEach((b) => (b.onclick = () => { const [id, side] = b.dataset.win.split(':'); const prev = s.results[id]; s.results[id] = { winner: side, score: prev && prev.winner !== 'as' ? prev.score : '1 UP' }; refreshLeague(); }));
-  $$('[data-as]', el).forEach((b) => (b.onclick = () => { s.results[b.dataset.as] = { winner: 'as', score: 'AS' }; refreshLeague(); }));
+  $$('[data-win]', el).forEach((b) => (b.onclick = () => { const [id, side] = b.dataset.win.split(':'); const prev = s.results[id]; setResult(s, id, { winner: side, score: prev && prev.winner !== 'as' ? prev.score : '1 UP' }); refreshLeague(); }));
+  $$('[data-as]', el).forEach((b) => (b.onclick = () => { setResult(s, b.dataset.as, { winner: 'as', score: 'AS' }); refreshLeague(); }));
   $$('[data-score]', el).forEach((sel) => (sel.onchange = () => { const id = sel.dataset.score; if (sel.value === '') delete s.results[id]; else s.results[id].score = sel.value; refreshLeague(); }));
   fitNames();
 }
