@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=5bbfaeed';
-import { makeDraw, validateDraw } from '../core/draw.js?v=5bbfaeed';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=5bbfaeed';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=5bbfaeed';
-import { markDup, canDraw, minPlayers } from '../core/roster.js?v=5bbfaeed';
-import { DRAFT } from '../core/seasons.js?v=5bbfaeed';
-import { mpRulesHTML } from './rules.js?v=5bbfaeed';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=5bbfaeed';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=9eaba16f';
+import { makeDraw, validateDraw } from '../core/draw.js?v=9eaba16f';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=9eaba16f';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=9eaba16f';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=9eaba16f';
+import { DRAFT } from '../core/seasons.js?v=9eaba16f';
+import { mpRulesHTML } from './rules.js?v=9eaba16f';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=9eaba16f';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
@@ -360,10 +360,10 @@ function renderEntries() {
   // Plena, els inscrits surten repartits en bombos; mentrestant, en tres columnes seguides per HCP.
   const third = Math.ceil(inn.length / 3);
   $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}
-    <div class="pl-sum"><span><b>${all.length}</b> ${all.length === 1 ? 'inscrit' : 'inscrits'}</span><span class="${free >= 10 ? 'pf-ok' : free ? 'pf-few' : 'pf-no'}">${free ? `<b>${free}</b> ${free === 1 ? 'plaça lliure' : 'places lliures'}` : `<b>Complet</b>`}</span><span class="pl-of">${n} places</span></div>
+    <div class="fix-j"><span>${all.length} ${all.length === 1 ? 'inscrit' : 'inscrits'}</span><small>${free ? `${free} ${free === 1 ? 'plaça lliure' : 'places lliures'}` : 'Complet'}</small></div>
     ${!all.length ? '<p class="empty">Encara no hi ha cap inscrit en aquesta categoria.</p>'
-      : full ? `<div class="pl-cols">${mpPots(inn).map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', list(ids.map((id) => byId.get(id))))).join('')}</div>`
-      : `<div class="pl-cols flow">${[0, 1, 2].map((i) => inn.slice(i * third, (i + 1) * third)).filter((x) => x.length).map((x) => colHTML('Jugador', 'HCP', list(x))).join('')}</div>`}
+      : full ? `<div class="pl-cols sub">${mpPots(inn).map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', list(ids.map((id) => byId.get(id))))).join('')}</div>`
+      : `<div class="pl-cols sub flow">${[0, 1, 2].map((i) => inn.slice(i * third, (i + 1) * third)).filter((x) => x.length).map((x) => colHTML('Jugador', 'HCP', list(x))).join('')}</div>`}
     ${wait.length ? `<div class="fix-j"><span>Llista d'espera</span><small>${wait.length}</small></div>${list(wait)}` : ''}</div>`;
   bindCats(); fitNames();
 }

@@ -1345,3 +1345,8 @@ img.av { object-fit: cover; }
 @media (max-width: 350px) { #v-race .ti-cards .ti-c p { font-size: 13px; } }
 @media (min-width: 1000px) and (max-width: 1100px), (min-width: 601px) and (max-width: 760px), (max-width: 374px) { #v-race .ti-cards .ti-c p { gap: 6px; font-size: 13px; } #v-race .ti-cards .ti-c p small { margin-left: 0; font-size: 11px; } .ti-c.ti-k-modalitats p > span:first-child:not(:last-child) { flex-basis: 64px; } .ti-c.ti-k-premis p > span:first-child:not(:last-child) { flex-basis: 50px; } #v-race .ti-cards .ti-c { gap: 9px; } }
 @media (min-width: 601px) and (max-width: 760px), (max-width: 374px) { #v-race .ti-cards .ti-c { padding-left: 14px; padding-right: 10px; } }
+
+/* Inscrits: capçalera blau cel com a tot arreu i subcapçalera clara, com a El camp */
+#v-matchplay .pl-cols.sub .fix-j { background: #eef2fb; border-bottom-color: var(--line); font-size: 12px !important; font-weight: 600 !important; }
+/* Informació: les línies soles, amb la lletra dels noms de cada dada */
+.ti-c p > span:only-child { color: var(--ink-2); font-weight: 400; } #v-race .ti-cards .ti-c .ti-go { font-weight: 400; }
