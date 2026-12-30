@@ -1,18 +1,18 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=9d7dad6d';
-import { makeDraw, validateDraw } from '../core/draw.js?v=9d7dad6d';
-import { standings, buildBracket, SCORES, KO_SCORES, MP_SIGN, mpWhen, mpDatesHTML } from '../core/matchplay.js?v=9d7dad6d';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=9d7dad6d';
-import { markDup, canDraw, minPlayers } from '../core/roster.js?v=9d7dad6d';
-import { DRAFT } from '../core/seasons.js?v=9d7dad6d';
-import { mpRulesHTML } from './rules.js?v=9d7dad6d';
-import { $, $$, state, onAdmin, confirmBox, openModal, icon, moveHTML } from './shared.js?v=9d7dad6d';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=6d9d131d';
+import { makeDraw, validateDraw } from '../core/draw.js?v=6d9d131d';
+import { standings, buildBracket, SCORES, KO_SCORES, MP_SIGN, mpWhen, mpDatesHTML } from '../core/matchplay.js?v=6d9d131d';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=6d9d131d';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=6d9d131d';
+import { DRAFT } from '../core/seasons.js?v=6d9d131d';
+import { mpRulesHTML } from './rules.js?v=6d9d131d';
+import { $, $$, state, onAdmin, confirmBox, openModal, icon, moveHTML } from './shared.js?v=6d9d131d';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
 // Inscrits, per ordre d'inscripció: data/matchplay-inscrits.json, que surt del full de recepció (inscrits_mp.py).
 let entries = {};
-const inscribed = (s) => (entries[s.conf.id] || []).map((p) => ({ id: p.id, name: shortName(p.name), last2: p.c2 || '', hcp: p.hcp }));
+const inscribed = (s) => (entries[s.conf.id] || []).map((p) => ({ id: p.id, name: shortName(p.name), last2: p.c2 || '', hcp: p.hcp, quan: p.quan }));
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
 let root;
 
@@ -363,18 +363,17 @@ function ensureShow() { const s = cat(); if (!s.show || s.show.draw !== activeDr
 const rowHTML = (p) => `<span class="nm">${fullNameHTML(p)}</span><small>${fmtHcp(p.hcp)}</small>`;
 const colHTML = (title, right, body) => `<section class="pl-col"><div class="fix-j"><span>${title}</span><small>${right}</small></div>${body}</section>`;
 
+// Data i hora d'inscripció: "30/12/2026 13:04"; al mòbil vertical, sense l'any.
+const whenHTML = (t) => { const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(t || ''); return m ? `${m[3]}/${m[2]}<i>/${m[1]}</i> <b>${m[4]}</b>` : '–'; };
+
+// Una sola llista a tota l'amplada, per ordre d'inscripció. Els bombos ja són a la pestanya Sorteig.
 function renderEntries() {
-  const s = cat(), all = inscribed(s), n = s.conf.count, free = Math.max(0, n - all.length);
-  const inn = markDup(all.slice(0, n)).sort((a, b) => a.hcp - b.hcp), wait = all.slice(n), full = !free;
-  const byId = new Map(inn.map((p) => [p.id, p]));
-  const list = (ps) => `<ol class="pl-list">${ps.map((p) => `<li>${rowHTML(p)}</li>`).join('')}</ol>`;
-  // Plena, els inscrits surten repartits en bombos; mentrestant, en tres columnes seguides per HCP.
-  const third = Math.ceil(inn.length / 3);
+  const s = cat(), all = markDup(inscribed(s)), n = s.conf.count, free = Math.max(0, n - all.length), wait = all.slice(n);
+  const list = (ps) => `<ol class="pl-list en">${ps.map((p) => `<li><time>${whenHTML(p.quan)}</time>${rowHTML(p)}</li>`).join('')}</ol>`;
   $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}
     <div class="fix-j"><span>${all.length} ${all.length === 1 ? 'inscrit' : 'inscrits'}</span><small>${free ? `${free} ${free === 1 ? 'plaça lliure' : 'places lliures'}` : 'Complet'}</small></div>
     ${!all.length ? `<p class="empty">${signState() === 'aviat' ? 'Les inscripcions s\'obren el dilluns 4 de gener.' : 'Encara no hi ha cap inscrit en aquesta categoria.'}</p>`
-      : full ? `<div class="pl-cols sub">${mpPots(inn).map((ids, i) => colHTML(`Bombo ${i + 1}`, 'HCP', list(ids.map((id) => byId.get(id))))).join('')}</div>`
-      : `<div class="pl-cols sub flow">${[0, 1, 2].map((i) => inn.slice(i * third, (i + 1) * third)).filter((x) => x.length).map((x) => colHTML('Jugador', 'HCP', list(x))).join('')}</div>`}
+      : `<div class="pl-cols sub en"><div class="fix-j"><span>Data i hora</span><span>Jugador</span><small>HCP</small></div>${list(all.slice(0, n))}</div>`}
     ${wait.length ? `<div class="fix-j"><span>Llista d'espera</span><small>${wait.length}</small></div>${list(wait)}` : ''}</div>`;
   bindCats(); fitNames();
 }
