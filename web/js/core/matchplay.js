@@ -17,8 +17,8 @@ export const MP_DATES = [
 export const mpWhen = (k) => MP_DATES.find((x) => x.k === k)?.curt || '';
 export const mpDatesHTML = () => `<table class="prizes mpd"><thead><tr><th>Fase</th><th>Dates</th></tr></thead><tbody>${MP_DATES.map((x) => `<tr><td>${x.t}</td><td>${x.d}</td></tr>`).join('')}</tbody></table>`;
 
-export const SCORES = ['1 UP', '2 UP', '2&1', '3&2', '4&3', '5&4', '6&5', '7&6', '8&7', '9&8', '10&8'];
-export const KO_SCORES = ['1 UP', '2&1', '3&2', '4&3', '5&4', '6&5', '7&6', '8&7', '9&8', '10&8', '19è forat', '20è forat', '21è forat', '22è forat'];
+export const SCORES = ['1 UP', '2 UP', '2&1', '3&2', '4&3', '5&4', '6&5', '7&6', '8&7', '9&8', '10&8', 'W.O.'];
+export const KO_SCORES = ['1 UP', '2&1', '3&2', '4&3', '5&4', '6&5', '7&6', '8&7', '9&8', '10&8', '19è forat', '20è forat', '21è forat', '22è forat', 'W.O.'];
 
 export function margin(score) {
   if (!score || score === 'AS') return 0;
@@ -26,7 +26,7 @@ export function margin(score) {
   if (up) return +up[1];
   const and = score.match(/^(\d+)&/);
   if (and) return +and[1];
-  return 1; // forats extra: 1 up
+  return 1; // forats extra i W.O.: 1 up
 }
 
 // result: {winner:'a'|'b'|'as', score}
