@@ -19,6 +19,7 @@ if dies:
         hs = [(dt.datetime.fromisoformat(x['time'].replace('Z', '+00:00')).astimezone(TZ), x['data']) for x in serie]
         hs = [(t, x) for t, x in hs if t.date() == d and 7 <= t.hour <= 18]
         if len(hs) < 2: continue
+        if len(hs) > 6: hs = [p for p in hs if p[0].hour >= 8]  # amb dades cada hora, de 8 a 18 exactes
         det = [x['instant']['details'] for _, x in hs]
         temps = [v['air_temperature'] for v in det]
         for _, x in hs:
@@ -34,7 +35,8 @@ if dies:
         out[d.isoformat()] = {'min': round(min(temps)), 'max': round(max(temps)), 'vent': round(vent['wind_speed'] * 3.6), 'dir': round(vent.get('wind_from_direction', 0)),
                               'pluja': round(sum(p['details'].get('precipitation_amount', 0) for p in pas), 1), 'prob': round(max([v for v in prob if v is not None], default=0)), 'sim': sim}
 vell = json.load(open(OUT)) if os.path.exists(OUT) else {}
-if vell.get('dies') == out: print('Sense canvis')
+# Amb torneig a la vista es desa sempre, perquè l'hora de la web sigui la de l'última consulta.
+if not out and not vell.get('dies'): print('Sense canvis')
 else:
     json.dump({'dies': out, 'hora': dt.datetime.now(TZ).isoformat(timespec='minutes')}, open(OUT, 'w'), indent=1)
 print(json.dumps(out))

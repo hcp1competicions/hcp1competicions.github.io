@@ -1,9 +1,9 @@
 // Pàgina d'un torneig, pendent o jugat (#prova-<any>-<número>[-<pestanya>]): informació, el camp, inscrits, live, resultats i palmarès (guanyadors de cada any).
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=9eaba16f';
-import { backHTML } from './shared.js?v=9eaba16f';
-import { resultsHTML } from './event.js?v=9eaba16f';
-import { DRAFT } from '../core/seasons.js?v=9eaba16f';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=27712f8b';
+import { backHTML } from './shared.js?v=27712f8b';
+import { resultsHTML } from './event.js?v=27712f8b';
+import { DRAFT } from '../core/seasons.js?v=27712f8b';
 
 const TABS = [['info', 'Info<span class="nv">rmació</span>'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['res', 'Resultats'], ['past', 'Palmarès']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -20,7 +20,7 @@ const WIND = ['del nord', 'del nord-est', 'de l\'est', 'del sud-est', 'del sud',
 
 function weatherHTML(ev, w) {
   const card = (body) => `<aside class="ti-w">${head('Previsió del temps')}${body}</aside>`;
-  if (!w?.dies) return DRAFT ? card('<p>La previsió només surt a la web pública.</p>') : '';
+  if (!w?.dies) return DRAFT ? card('<p>La previsió és a la web pública, on s\'actualitza sola.</p>') : '';
   const days = [...new Set([ev.start, ev.date])].filter((d) => w.dies[d]).map((d) => [d, w.dies[d]]);
   if (!days.length) return card('<p>Sortirà aquí una setmana abans del torneig.</p>');
   return card(`${days.map(([d, x]) => {
