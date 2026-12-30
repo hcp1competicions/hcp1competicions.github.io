@@ -1,13 +1,13 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=2af25cf7';
-import { makeDraw, validateDraw } from '../core/draw.js?v=2af25cf7';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=2af25cf7';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=2af25cf7';
-import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=2af25cf7';
-import { signups, signupsReady, onSignups } from './signup.js?v=2af25cf7';
-import { DRAFT } from '../core/seasons.js?v=2af25cf7';
-import { mpRulesHTML } from './rules.js?v=2af25cf7';
-import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=2af25cf7';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng } from '../core/util.js?v=f143bede';
+import { makeDraw, validateDraw } from '../core/draw.js?v=f143bede';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=f143bede';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=f143bede';
+import { arrange, toPlayer, markDup, canDraw, minPlayers } from '../core/roster.js?v=f143bede';
+import { signups, signupsReady, onSignups } from './signup.js?v=f143bede';
+import { DRAFT } from '../core/seasons.js?v=f143bede';
+import { mpRulesHTML } from './rules.js?v=f143bede';
+import { $, $$, state, onAdmin, confirmBox, icon } from './shared.js?v=f143bede';
 
 const store = {};
 const ui = { cat: 'absoluta', tab: null, round: null, open: null }; // round null: la primera jornada amb partits pendents. tab null: la que toca segons la fase
@@ -20,6 +20,7 @@ const matches = (s) => s.draw?.matches || [];
 const played = (s) => Object.keys(s.results).length;
 const leagueDone = (s) => !!s.draw && played(s) === matches(s).length;
 const phaseTab = (s) => (!s.draw ? (DRAFT ? 'sorteig' : 'taula') : leagueDone(s) ? 'quadre' : 'taula');
+const noDraw = () => !DRAFT && !cat().draw; // a la web pública, sorteig pendent
 const curTab = () => ui.tab || phaseTab(cat());
 
 // Dos jugadors amb el mateix nom i cognoms porten l'hàndicap al costat.
@@ -181,14 +182,14 @@ function render() {
     </div>
     ${s.sim ? `<div class="mp-sim"><span><b>Simulació.</b> Els resultats que faltaven són inventats i no es desen.</span><button class="btn sm" id="mpEndSim" type="button">Treure la simulació</button></div>` : ''}
     ${state.admin && !s.sim ? `<div class="mp-save" id="mpSave" role="status">${SAVE_TEXT[save.note || save.state]}</div>` : ''}
-    ${tab === 'quadre' || tab === 'sorteig' ? `<div class="panel race-panel mp-cats">${catBar()}</div>` : ''}
+    ${tab === 'quadre' || (tab === 'sorteig' && !(noDraw() && save.state !== 'loading')) ? `<div class="panel race-panel mp-cats">${catBar()}</div>` : ''}
     <div id="mpBody"></div>
   </div>`;
   bindCats();
   $$('[data-tab]', root).forEach((b) => (b.onclick = () => { ui.tab = b.dataset.tab; stopAuto(); render(); }));
   $('#mpEndSim', root)?.addEventListener('click', () => endSim(s));
   if (tab === 'regles') $('#mpBody', root).innerHTML = `<div class="panel rules-box"><h2>Reglament 2027</h2>${mpRulesHTML()}</div>`;
-  else if (save.state === 'loading') $('#mpBody', root).innerHTML = '<div class="mp-empty"><p>Carregant el Match Play…</p></div>';
+  else if (save.state === 'loading') $('#mpBody', root).innerHTML = '<div class="panel"><p class="empty">Carregant el Match Play…</p></div>';
   else if (tab === 'taula' || tab === 'partits') renderLeague(tab);
   else if (tab === 'sorteig') renderDraw();
   else renderBracket();
@@ -202,7 +203,7 @@ function zone(pos, count) {
 
 function renderLeague(tab) {
   const s = cat(), body = $('#mpBody', root);
-  const none = `<div class="mp-empty in"><h2>${tab === 'taula' ? 'Encara no hi ha classificació' : 'Encara no hi ha partits'}</h2><p>${tab === 'taula' ? 'Sortirà quan s\'hagi fet el sorteig.' : 'Les tres jornades sortiran quan s\'hagi fet el sorteig.'}</p></div>`;
+  const none = `<p class="empty">El Match Play 2027 encara no té ${tab === 'taula' ? 'resultats. La classificació sortirà' : 'partits. Les tres jornades sortiran'} aquí després del sorteig.</p>`;
   if (tab === 'taula') {
     body.innerHTML = `<div class="panel race-panel">${catBar(`<div class="legend"><span><i class="z-direct"></i>${s.conf.count === 36 ? 'Vuitens' : 'Quarts'}</span><span><i class="z-playin"></i>Play-in</span><span><i class="z-out"></i>Eliminats</span></div>`)}
       ${s.players.length ? '<table class="rank mp" id="mpTable"></table>' : none}</div>
@@ -330,7 +331,7 @@ function activeDraw() { const s = cat(); return s.pending || s.draw; }
 function ensureShow() { const s = cat(); if (!s.show || s.show.draw !== activeDraw()) s.show = { draw: activeDraw(), revealed: [], auto: false, history: [] }; return s.show; }
 
 function renderDraw() {
-  if (!DRAFT && !cat().draw) { $('#mpBody', root).innerHTML = '<div class="mp-empty"><h2>Encara no s\'ha fet el sorteig</h2><p>Es farà en directe al club. Aquí hi sortiran els tres bombos i els emparellaments.</p></div>'; return; }
+  if (noDraw()) { $('#mpBody', root).innerHTML = `<div class="panel race-panel">${catBar()}<p class="empty">El sorteig del Match Play 2027 encara no s'ha fet. Els bombos i els emparellaments sortiran aquí quan es faci, en directe al club.</p></div>`; bindCats(); return; }
   const s = cat(), d = activeDraw(), sh = ensureShow();
   const v = d && validateDraw(s.pots, d.matches);
   const out = new Set(sh.revealed.map((x) => x.id));
