@@ -1,9 +1,9 @@
 // Pàgina d'un torneig, pendent o jugat (#prova-<any>-<número>[-<pestanya>]): informació, el camp, inscrits, live, resultats i palmarès (guanyadors de cada any).
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=2a153ae9';
-import { backHTML } from './shared.js?v=2a153ae9';
-import { resultsHTML } from './event.js?v=2a153ae9';
-import { DRAFT } from '../core/seasons.js?v=2a153ae9';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=5bbfaeed';
+import { backHTML } from './shared.js?v=5bbfaeed';
+import { resultsHTML } from './event.js?v=5bbfaeed';
+import { DRAFT } from '../core/seasons.js?v=5bbfaeed';
 
 const TABS = [['info', 'Info<span class="nv">rmació</span>'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['res', 'Resultats'], ['past', 'Palmarès']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -55,8 +55,8 @@ function infoTab({ ev, t, weather, over }) {
   }).join('');
   // Sis caselles iguals: títol i un parell de línies, cada una amb el nom a l'esquerra i la dada al costat.
   const rows = (l) => l.map(([k, v, note]) => `<p><span>${k}</span>${v ? `<span>${v}${note ? ` <small>${note}</small>` : ''}</span>` : ''}</p>`).join('');
-  const tile = (k, label, l) => (over && !l?.length ? '' : `<div class="ti-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${l?.length ? rows(l) : '<p><span>Per confirmar</span></p>'}</div></div>`);
-  const text = (l) => l?.map((x) => x.map(h));
+  const tile = (k, label, l) => (over && !l?.length ? '' : `<div class="ti-c ti-k-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><div><h3>${label}</h3>${l?.length ? rows(l) : '<p><span>Per confirmar</span></p>'}</div></div>`);
+  const text = (l) => l?.map((x) => x.map((v) => h(v).replace(/[Ii]nferior, superior/, (m) => `<span class="ti-lg">${m}</span><span class="ti-sm">${m[0]}nf., sup.</span>`)));
   const cards = [
     tile('preu', 'Preu', t.preu && [['Abonats', h(t.preu.abonats)], ['No abonats', h(t.preu.general)]]),
     tile('modalitats', 'Modalitats', text(t.modalitats)),

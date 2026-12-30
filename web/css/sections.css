@@ -1337,6 +1337,11 @@ img.av { object-fit: cover; }
 
 /* Informació del torneig, una mida més gran */
 #v-race .ti-cards .ti-c h3, #v-race .ti-dt h3 { font-size: 15px; } #v-race .ti-cards .ti-c p, #v-race .ti-cards .ti-c .ti-go, #v-race .ti-dt p, #v-race .ti-dt p span { font-size: 14px; } #v-race .ti-cards .ti-c p small { font-size: 12.5px; }
-#v-race .ti-cards .ti-c { padding-top: 19px; padding-bottom: 20px; } .ti-c > svg { width: 22px; height: 22px; } .ti-c p > span:first-child:not(:last-child) { flex-basis: 90px; } .ti-holes i { min-width: 26px; font-size: 12.5px; line-height: 26px; }
-#v-race .ti-date { width: 52px; height: 52px; } #v-race .ti-date b { font-size: 19px; } .ti-w .ti-day h3 { font-size: 15px; } .ti-w .ti-day p, .ti-w .ti-day dl { font-size: 13.5px; } .ti-w .ti-day dt { width: 46px; } .ti-w .ti-day > b { font-size: 24px; } .ti-w .ti-src { font-size: 11.5px; }
-@media (max-width: 600px) { #v-race .ti-cards .ti-c { padding-top: 15px; padding-bottom: 15px; } }
+#v-race .ti-cards .ti-c { padding-top: 14px; padding-bottom: 14px; } .ti-c h3 { margin-bottom: 6px; } .ti-c p + p { margin-top: 3px; } .ti-c p > span:first-child:not(:last-child) { flex-basis: 90px; } .ti-holes i { line-height: 22px; min-width: 22px; }
+.ti-w .ti-day h3 { font-size: 15px; } .ti-w .ti-day p, .ti-w .ti-day dl { font-size: 13.5px; } .ti-w .ti-day dt { width: 46px; } .ti-w .ti-day > b { font-size: 24px; } .ti-w .ti-src { font-size: 11.5px; }
+.ti-sm { display: none; } .ti-k-premis p { white-space: nowrap; } @media (max-width: 1240px) { .ti-lg { display: none; } .ti-sm { display: inline; } }
+@media (max-width: 1240px) { #v-race .ti-cards .ti-c p small { margin-left: 3px; } .ti-k-modalitats p { white-space: nowrap; } } @media (max-width: 600px) { .ti-c p > span:first-child:not(:last-child) { flex-basis: 84px; } } @media (min-width: 601px) and (max-width: 760px) { #v-race .ti-cards .ti-c p { font-size: 13px; } }
+@media (max-width: 600px) { #v-race .ti-cards .ti-c { padding-top: 11px; padding-bottom: 11px; } }
+@media (max-width: 350px) { #v-race .ti-cards .ti-c p { font-size: 13px; } }
+@media (min-width: 1000px) and (max-width: 1100px), (min-width: 601px) and (max-width: 760px), (max-width: 374px) { #v-race .ti-cards .ti-c p { gap: 6px; font-size: 13px; } #v-race .ti-cards .ti-c p small { margin-left: 0; font-size: 11px; } .ti-c.ti-k-modalitats p > span:first-child:not(:last-child) { flex-basis: 64px; } .ti-c.ti-k-premis p > span:first-child:not(:last-child) { flex-basis: 50px; } #v-race .ti-cards .ti-c { gap: 9px; } }
+@media (min-width: 601px) and (max-width: 760px), (max-width: 374px) { #v-race .ti-cards .ti-c { padding-left: 14px; padding-right: 10px; } }
