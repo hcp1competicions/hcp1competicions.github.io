@@ -9,7 +9,7 @@
 //   J2: P1A–P2A · P2B–P3A · P3B–P1B
 //   J3: P1A–P3A · P1B–P2B · P2A–P3B
 
-import { rng, shuffle } from './util.js?v=34f5529f';
+import { rng, shuffle } from './util.js?v=2af25cf7';
 
 export function makeDraw(pots, seed) {
   if (pots.length !== 3) throw new Error('Calen 3 bombos');

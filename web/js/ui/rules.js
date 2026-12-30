@@ -1,8 +1,8 @@
 // Reglament de la Race 2027. El mateix text surt a la web i al PDF del club.
-import { SCALE, SCALE_FEM } from '../core/points.js?v=34f5529f';
-import { PRIZES } from '../core/winners.js?v=34f5529f';
+import { SCALE, SCALE_FEM } from '../core/points.js?v=2af25cf7';
+import { PRIZES } from '../core/winners.js?v=2af25cf7';
 
-const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Josep Pérez Saldaña'];
+const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal'];
 
 export const RULES = [
   { t: 'Objecte', p: ['La Race to HCP1 és l\'ordre de mèrit anual de l\'Escola de Golf HCP1 Pitch & Putt. Té per objecte distingir els millors jugadors i jugadores de la temporada i fomentar la participació i la regularitat als tornejos del club.', 'Els guanyadors de les classificacions scratch masculina i scratch femenina reben el títol de Millor Jugador i Millor Jugadora de l\'Any.'] },
@@ -36,7 +36,6 @@ export const rulesHTML = () => `${listHTML(RULES)}<h3 class="annex">Annex. Taule
 /* ------------------------- MATCH PLAY ------------------------- */
 // Premis en vals de la botiga: 1r, 2n, 3r, 4t i cadascun dels quatre eliminats a quarts.
 const MP_PRIZES = { Absoluta: [200, 125, 75, 50, 25], Segona: [200, 125, 75, 50, 25], Tercera: [150, 90, 50, 30], Femenina: [150, 90, 50, 30] };
-const MP_COMMITTEE = ['Imma Canal Figueras', 'Josep Pérez Saldaña', 'Tere Canal Figueras', 'Lourdes de Olid Guillén'];
 
 const MP_RULES = [
   { t: 'Objecte', p: ['El Match Play és el primer Major de la temporada de l\'Escola de Golf HCP1 Pitch & Putt, i nomena el Campió i la Campiona Match Play del club: els guanyadors de les categories Absoluta i Femenina.', 'La participació és voluntària.'] },
@@ -49,7 +48,7 @@ const MP_RULES = [
   { t: 'Dates', p: ['Cada jornada i cada ronda té un termini per jugar-se, que es publicarà a la web. Els dos jugadors s\'han de posar d\'acord per jugar el partit dins d\'aquest termini. Si no es juga, el Comitè de Competició valorarà la situació i en decidirà la resolució.', 'Les semifinals i les finals de totes les categories es juguen un mateix cap de setmana, que s\'anunciarà més endavant.'] },
   { t: 'Trofeus i premis', html: () => mpPrizesHTML(), p: ['Els tres primers de cada categoria reben medalla d\'or, de plata i de bronze. Els premis són vals per a la botiga d\'HCP1:'], end: 'El premi de quarts de final és per a cadascun dels quatre jugadors eliminats en aquesta ronda. Els premis es lliuren el mateix dia de la final.' },
   { t: 'Preu', p: ['No hi ha quota d\'inscripció. Cada jugador o jugadora paga només el green fee de cada partit:'], html: () => '<table class="prizes"><thead><tr><th></th><th>Abonats</th><th>No abonats</th></tr></thead><tbody><tr><td>Preu per partit</td><td>6 €</td><td>12 €</td></tr><tr><td>Dissabte o diumenge al matí</td><td>9 €</td><td>15 €</td></tr></tbody></table>' },
-  { t: 'Comitè de Competició', p: ['El Comitè de Competició resol qualsevol incidència i les situacions no previstes en aquest reglament, i es reserva el dret d\'interpretació i la decisió final. El formen:'], l: MP_COMMITTEE },
+  { t: 'Comitè de Competició', p: ['El Comitè de Competició resol qualsevol incidència i les situacions no previstes en aquest reglament, i es reserva el dret d\'interpretació i la decisió final. El formen:'], l: COMMITTEE },
   { t: 'Acceptació', p: ['La participació en el torneig implica l\'acceptació íntegra d\'aquest reglament.'] },
 ];
 

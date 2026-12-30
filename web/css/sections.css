@@ -1281,3 +1281,5 @@ img.av { object-fit: cover; }
 @media (min-width: 1000px) { #v-matchplay .rank.mp .row td { height: 51px; } }
 @media (min-width: 1000px) and (max-width: 1099px) { #v-matchplay .rank.mp tr :is(th, td).player { padding-left: calc(7% + 8px); } }
 @media (max-width: 350px) { #v-matchplay .rank.mp tr :is(th, td).player { padding-left: 10px; } #v-matchplay .rank.mp td.player { font-size: 11.5px; } }
+/* Ratxa: lletra normal, com la resta de xifres; només el color la distingeix */
+#v-matchplay .stk i { font-weight: 400; }
