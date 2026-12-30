@@ -1322,3 +1322,6 @@ img.av { object-fit: cover; }
 @media (max-width: 350px) { #v-matchplay .subtabs button { font-size: 9.6px; letter-spacing: -.01em; } }
 @media (min-width: 601px) and (max-width: 1000px) { .pl-list > * { min-height: 44px; line-height: 1.3; } .pl-list .nm .fn, .pl-list .nm .sn { display: block; } }
 @media (max-width: 380px) { .dr-ctrl > div, .dr-adm > div { gap: 5px; } .dr-ctrl .dr-b, .dr-adm .dr-b { flex: 1 1 auto; padding: 0 4px; gap: 4px; font-size: 11px; } }
+/* Classificació: els números pesen tant com la ratxa */
+#v-matchplay .rank.mp .row td.n:not(.pts) { color: var(--ink); font-weight: 600; }
+#v-matchplay .stk i { font-size: 11.5px; font-weight: 600; opacity: .85; } @media (max-width: 600px) { #v-matchplay .stk i { font-size: 10.5px; } }

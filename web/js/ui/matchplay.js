@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=660abf99';
-import { makeDraw, validateDraw } from '../core/draw.js?v=660abf99';
-import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=660abf99';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=660abf99';
-import { markDup, canDraw, minPlayers } from '../core/roster.js?v=660abf99';
-import { DRAFT } from '../core/seasons.js?v=660abf99';
-import { mpRulesHTML } from './rules.js?v=660abf99';
-import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=660abf99';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=3d53c462';
+import { makeDraw, validateDraw } from '../core/draw.js?v=3d53c462';
+import { standings, buildBracket, SCORES, KO_SCORES } from '../core/matchplay.js?v=3d53c462';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=3d53c462';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=3d53c462';
+import { DRAFT } from '../core/seasons.js?v=3d53c462';
+import { mpRulesHTML } from './rules.js?v=3d53c462';
+import { $, $$, state, onAdmin, confirmBox, icon, moveHTML } from './shared.js?v=3d53c462';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};
@@ -466,11 +466,12 @@ function step() {
   return true;
 }
 
+// Ritme de sala: surt el jugador (3,5 s), cada rival (3 s) i, amb els tres a la vista, 5 s abans del següent.
 function autoTick() {
   const sh = cat().show;
   if (!sh?.auto) return;
   const cur = sh.revealed[sh.revealed.length - 1];
-  const delay = !cur || cur.shown === 3 ? 1500 : cur.shown === 0 ? 700 : 500;
+  const delay = !cur || cur.shown === 3 ? 5000 : cur.shown === 0 ? 3500 : 3000;
   autoTimer = setTimeout(() => { if (!step()) { stopAuto(); renderDraw(); return; } autoTick(); }, sh.revealed.length ? delay : 300);
 }
 
