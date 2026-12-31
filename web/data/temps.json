@@ -3,22 +3,22 @@
   "2027-01-02": {
    "min": 8,
    "max": 17,
-   "vent": 35,
+   "vent": 25,
    "dir": 270,
    "prob": 65,
    "sim": "lightrain",
    "text": "Intervals de núvols i pluja feble"
   },
   "2027-01-03": {
-   "min": 3,
-   "max": 14,
-   "vent": 15,
-   "dir": 270,
-   "prob": 35,
+   "min": 4,
+   "max": 13,
+   "vent": 5,
+   "dir": 180,
+   "prob": 25,
    "sim": "partlycloudy",
    "text": "Intervals de núvols"
   }
  },
  "font": "AEMET",
- "hora": "2026-12-31T18:10+01:00"
+ "hora": "2026-12-31T20:59+01:00"
 }
