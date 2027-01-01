@@ -1,9 +1,9 @@
 // Reglament de la Race 2027. El mateix text surt a la web i al PDF del club.
-import { SCALE, SCALE_FEM } from '../core/points.js?v=7d1fc385';
-import { PRIZES } from '../core/winners.js?v=7d1fc385';
-import { mpDatesHTML } from '../core/matchplay.js?v=7d1fc385';
+import { SCALE, SCALE_FEM } from '../core/points.js?v=d24c5493';
+import { PRIZES } from '../core/winners.js?v=d24c5493';
+import { mpDatesHTML } from '../core/matchplay.js?v=d24c5493';
 
-const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal'];
+const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal', 'Josep Pérez Saldaña'];
 
 export const RULES = [
   { t: 'Objecte', p: ['La Race to HCP1 és l\'ordre de mèrit anual de l\'Escola de Golf HCP1 Pitch & Putt. Té per objecte distingir els millors jugadors i jugadores de la temporada i fomentar la participació i la regularitat als tornejos del club.', 'Els guanyadors de les classificacions scratch masculina i scratch femenina reben el títol de Millor Jugador i Millor Jugadora de l\'Any.'] },
