@@ -1,24 +1,24 @@
 {
  "dies": {
   "2027-01-02": {
-   "min": 8,
-   "max": 17,
-   "vent": 35,
+   "min": 7,
+   "max": 18,
+   "vent": 25,
    "dir": 270,
    "prob": 10,
    "sim": "partlycloudy",
    "text": "Intervals de núvols"
   },
   "2027-01-03": {
-   "min": 4,
-   "max": 14,
+   "min": 5,
+   "max": 13,
    "vent": 15,
    "dir": 0,
    "prob": 35,
-   "sim": "partlycloudy",
-   "text": "Intervals de núvols"
+   "sim": "cloudy",
+   "text": "Ennuvolat"
   }
  },
  "font": "AEMET",
- "hora": "2027-01-01T18:04+01:00"
+ "hora": "2027-01-01T21:00+01:00"
 }
