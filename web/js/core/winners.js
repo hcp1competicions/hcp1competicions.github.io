@@ -1,5 +1,5 @@
 // Guanyadors de la temporada: desempats i premis no acumulatius.
-import { hcpValue } from './util.js?v=d24c5493';
+import { hcpValue } from './util.js?v=23ea5095';
 
 // Premis per lloc: 5, 3 i 5 premiats. Quins seran encara s'ha de confirmar.
 // "months" només ordena quin premi és millor, de l'1r lloc a l'últim.

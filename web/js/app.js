@@ -1,12 +1,12 @@
 // Race to HCP1, versió pública. Les adreces, a race.js.
-import { initRace, showRace, isRaceHash } from './ui/race.js?v=d24c5493';
-import { initMatchPlay, openMatchPlay } from './ui/matchplay.js?v=d24c5493';
-import { initHonor, refreshHonor } from './ui/honor.js?v=d24c5493';
-import { hideTip } from './ui/shared.js?v=d24c5493';
+import { initRace, showRace, isRaceHash } from './ui/race.js?v=23ea5095';
+import { initMatchPlay, openMatchPlay } from './ui/matchplay.js?v=23ea5095';
+import { initHonor, refreshHonor } from './ui/honor.js?v=23ea5095';
+import { hideTip } from './ui/shared.js?v=23ea5095';
 
 const el = (v) => document.getElementById('v-' + v);
 function go() {
-  const v = ['matchplay', 'honor'].find((x) => location.hash === '#' + x) || 'race';
+  const v = ['honor'].find((x) => location.hash === '#' + x) || 'race';
   hideTip();
   if (v === 'honor') refreshHonor(); else if (v === 'matchplay') openMatchPlay(); else showRace(isRaceHash(location.hash) ? location.hash : '#race');
   ['race', 'matchplay', 'honor'].forEach((x) => el(x).classList.toggle('on', x === v));
