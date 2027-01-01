@@ -1408,3 +1408,6 @@ img.av { object-fit: cover; }
 .cclb .pill.under { background: #dc3b42; } .cclb .pill.even { background: #4a8c55; } .cclb .pill.over { background: var(--navy-2); }
 .card-tot small { white-space: nowrap; }
 @media (max-width: 350px) { table.prizes th, table.prizes td { font-size: 10.5px; padding-left: 4px; padding-right: 4px; } }
+@media (max-width: 600px) { #v-race :not(.ti) > .subtabs { justify-content: flex-start; flex-wrap: nowrap; gap: 4px; } #v-race :not(.ti) > .subtabs button { padding-left: 10px; padding-right: 10px; } }
+@media (max-width: 380px) { #v-race :not(.ti) > .subtabs button { padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 600px) { #v-race .ti .subtabs button[aria-selected=true]::after { left: 2px; right: 2px; } }
