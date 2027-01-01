@@ -1,7 +1,7 @@
 // Reglament de la Race 2027. El mateix text surt a la web i al PDF del club.
-import { SCALE, SCALE_FEM } from '../core/points.js?v=f35557e6';
-import { PRIZES } from '../core/winners.js?v=f35557e6';
-import { mpDatesHTML } from '../core/matchplay.js?v=f35557e6';
+import { SCALE, SCALE_FEM } from '../core/points.js?v=7d1fc385';
+import { PRIZES } from '../core/winners.js?v=7d1fc385';
+import { mpDatesHTML } from '../core/matchplay.js?v=7d1fc385';
 
 const COMMITTEE = ['Imma Canal Figueras', 'Tere Canal Figueras', 'Lourdes de Olid Guillén', 'Sergi Andrés Canal'];
 
@@ -14,7 +14,7 @@ export const RULES = [
   { t: 'Classificació general', p: ['La classificació general s\'obté sumant els punts de totes les proves disputades, sense descartar cap resultat. Durant la temporada, els jugadors amb els mateixos punts comparteixen posició.'] },
   { t: 'Desempat final', p: ['Si en acabar la temporada hi ha un empat a punts, es resol amb els criteris següents, per aquest ordre:'], n: ['Més proves puntuables disputades.', 'HCP amb què cada jugador ha disputat la seva última prova: a les classificacions scratch, el més alt; a la de HCP, el més baix.', 'Més victòries i, successivament, més segons i més tercers llocs.'] },
   { t: 'Resultats i reclamacions', p: ['Són vàlids els resultats de la classificació oficial publicada per la federació. Si se\'n rectifica algun dins del termini de reclamació, els punts es tornen a calcular.', 'Les reclamacions s\'han de presentar al Comitè de Competició abans que comenci la prova puntuable següent. Passat aquest termini, els resultats de la prova són definitius.', 'Els resultats de l\'última prova de la temporada es poden reclamar fins que comenci la primera prova de la temporada següent.'] },
-  { t: 'Premis', html: () => prizesHTML(), p: ['Els premis consisteixen en abonaments de l\'Escola de Golf HCP1 Pitch & Putt:'], end: 'Els premis es lliuren a la primera prova de la temporada següent.' },
+  { t: 'Premis', html: () => prizesHTML(), p: ['Tenen premi els cinc primers classificats de l\'scratch masculí, les tres primeres de l\'scratch femení i els cinc primers de l\'HCP indistint. Els premis estan pendents de confirmar i es publicaran en aquest mateix reglament.'], end: 'Els premis es lliuren a la primera prova de la temporada següent.' },
   { t: 'Premis no acumulatius', p: ['Cada jugador o jugadora pot rebre un únic premi, el de més valor dels que li corresponguin. El premi que quedi vacant passa al següent classificat.', 'Si els dos premis tenen el mateix valor, s\'atorga el de la classificació scratch.'] },
   { t: 'Comitè de Competició', p: ['El Comitè de Competició vetlla pel compliment d\'aquest reglament i en resol les incidències, les reclamacions i les situacions no previstes. Les seves decisions són definitives. El formen:'], l: COMMITTEE },
   { t: 'Acceptació', p: ['La participació en una prova puntuable implica l\'acceptació íntegra d\'aquest reglament.'] },

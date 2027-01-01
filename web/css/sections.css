@@ -1407,3 +1407,4 @@ img.av { object-fit: cover; }
 .cclb .pill { max-width: 64px; font-size: 18px; } @media (max-width: 1000px) { .cclb .pill { max-width: 56px; font-size: 16.5px; } } @media (max-width: 600px) { .cclb .pill { max-width: 40px; font-size: 15px; } } @media (max-width: 380px) { .cclb .pill { max-width: 36px; font-size: 14px; } }
 .cclb .pill.under { background: #dc3b42; } .cclb .pill.even { background: #4a8c55; } .cclb .pill.over { background: var(--navy-2); }
 .card-tot small { white-space: nowrap; }
+@media (max-width: 350px) { table.prizes th, table.prizes td { font-size: 10.5px; padding-left: 4px; padding-right: 4px; } }

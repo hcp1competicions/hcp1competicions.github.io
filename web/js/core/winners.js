@@ -1,8 +1,10 @@
 // Guanyadors de la temporada: desempats i premis no acumulatius.
-import { hcpValue } from './util.js?v=f35557e6';
+import { hcpValue } from './util.js?v=7d1fc385';
 
-// Premis per lloc. "months" ordena quin premi és millor.
-const year = { months: 12, label: 'Abonament anual' }, half = { months: 6, label: 'Semestre gratuït' }, quarter = { months: 3, label: 'Trimestre gratuït' }, two = { months: 2, label: '2 mesos gratuïts' }, one = { months: 1, label: '1 mes gratuït' };
+// Premis per lloc: 5, 3 i 5 premiats. Quins seran encara s'ha de confirmar.
+// "months" només ordena quin premi és millor, de l'1r lloc a l'últim.
+const LABEL = 'Per confirmar';
+const [year, half, quarter, two, one] = [12, 6, 3, 2, 1].map((months) => ({ months, label: LABEL }));
 export const PRIZES = { scratch: [year, half, quarter, two, one], femenina: [year, quarter, one], handicap: [year, half, quarter, two, one] };
 
 // Empat a punts: més proves jugades; després, al scratch el handicap més alt i al handicap el més baix; i, si cal, més victòries, segons i tercers llocs.
