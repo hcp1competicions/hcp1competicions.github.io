@@ -3,22 +3,22 @@
   "2027-01-02": {
    "min": 8,
    "max": 17,
-   "vent": 30,
+   "vent": 25,
    "dir": 270,
-   "prob": 75,
-   "sim": "lightrain",
-   "text": "Intervals de núvols i pluja feble"
+   "prob": 30,
+   "sim": "partlycloudy",
+   "text": "Núvols alts"
   },
   "2027-01-03": {
    "min": 4,
-   "max": 13,
-   "vent": 5,
-   "dir": 180,
+   "max": 14,
+   "vent": 10,
+   "dir": 0,
    "prob": 30,
-   "sim": "partlycloudy",
-   "text": "Intervals de núvols"
+   "sim": "lightrain",
+   "text": "Intervals de núvols i pluja feble"
   }
  },
  "font": "AEMET",
- "hora": "2027-01-01T06:21+01:00"
+ "hora": "2027-01-01T09:23+01:00"
 }
