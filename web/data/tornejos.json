@@ -52,14 +52,7 @@
    "Sorteig de premis",
    "Aperitiu"
   ],
-  "inscrits": [
-   {
-    "id": "h029",
-    "name": "Sergi ANDRES",
-    "c2": "CANAL",
-    "dia": "Dissabte matí"
-   }
-  ],
+  "inscrits": [],
   "live": [
    {
     "nom": "",
