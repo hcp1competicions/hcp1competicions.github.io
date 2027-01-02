@@ -11,14 +11,14 @@
   },
   "2027-01-03": {
    "min": 5,
-   "max": 13,
+   "max": 12,
    "vent": 10,
-   "dir": 180,
-   "prob": 55,
-   "sim": "lightrain",
-   "text": "Intervals de núvols i pluja feble"
+   "dir": 135,
+   "prob": 5,
+   "sim": "cloudy",
+   "text": "Molt ennuvolat"
   }
  },
  "font": "AEMET",
- "hora": "2027-01-02T06:08+01:00"
+ "hora": "2027-01-02T09:09+01:00"
 }
