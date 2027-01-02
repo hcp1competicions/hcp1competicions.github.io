@@ -3,7 +3,7 @@
   "2027-01-02": {
    "min": 7,
    "max": 18,
-   "vent": 20,
+   "vent": 15,
    "dir": 270,
    "prob": 10,
    "sim": "partlycloudy",
@@ -13,12 +13,12 @@
    "min": 5,
    "max": 12,
    "vent": 10,
-   "dir": 135,
+   "dir": 180,
    "prob": 5,
    "sim": "cloudy",
    "text": "Molt ennuvolat"
   }
  },
  "font": "AEMET",
- "hora": "2027-01-02T09:09+01:00"
+ "hora": "2027-01-02T11:55+01:00"
 }
