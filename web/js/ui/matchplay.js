@@ -1,12 +1,12 @@
 // HCP1 Match Play Championship: classificació, calendari, sorteig i quadre final.
-import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=75052642';
-import { makeDraw, validateDraw } from '../core/draw.js?v=75052642';
-import { standings, buildBracket, SCORES, KO_SCORES, MP_SIGN, mpWhen, mpDatesHTML } from '../core/matchplay.js?v=75052642';
-import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=75052642';
-import { markDup, canDraw, minPlayers } from '../core/roster.js?v=75052642';
-import { DRAFT } from '../core/seasons.js?v=75052642';
-import { mpRulesHTML } from './rules.js?v=75052642';
-import { $, $$, state, onAdmin, confirmBox, openModal, icon, moveHTML } from './shared.js?v=75052642';
+import { h, nameHTML, fullNameHTML, isJr, oneNameHTML, fmtHcp, rng, shortName } from '../core/util.js?v=d9ffb0da';
+import { makeDraw, validateDraw } from '../core/draw.js?v=d9ffb0da';
+import { standings, buildBracket, SCORES, KO_SCORES, MP_SIGN, mpWhen, mpDatesHTML } from '../core/matchplay.js?v=d9ffb0da';
+import { MP_CATS, mpPlayers, samplePlayers, mpPots, randomResult } from '../core/demo.js?v=d9ffb0da';
+import { markDup, canDraw, minPlayers } from '../core/roster.js?v=d9ffb0da';
+import { DRAFT } from '../core/seasons.js?v=d9ffb0da';
+import { mpRulesHTML } from './rules.js?v=d9ffb0da';
+import { $, $$, state, onAdmin, confirmBox, openModal, icon, moveHTML } from './shared.js?v=d9ffb0da';
 
 const MP_YEARS = ['2027']; // el Match Play comença el 2027; cada temporada nova s'afegeix aquí amb les seves dades
 const store = {};

@@ -59,7 +59,17 @@
     "c2": "CANAL",
     "dia": "Dissabte matí"
    }
-  ]
+  ],
+  "live": [
+   {
+    "nom": "",
+    "url": "https://pitch.cat/lluis/DetallCompet26a.php?id=45156&mod=IN&vol=1",
+    "web": "https://pitch.cat/calendari/torneig.php?id=45156&online=IN&volta=1",
+    "alt": 2950,
+    "inici": "2027-01-02 09:30"
+   }
+  ],
+  "liveWeb": "https://hcp1competicions.github.io/#prova-2027-1-live"
  },
  "guanyadors": {
   "Trofeu de Reis": {

@@ -1,9 +1,9 @@
 // Pàgina d'un torneig, pendent o jugat (#prova-<any>-<número>[-<pestanya>]): informació, el camp, inscrits, live, resultats i palmarès (guanyadors de cada any).
 // Les dades són a data/tornejos.json ("tots" per a cada torneig i una entrada per la data del primer dia) i la previsió, a data/temps.json.
-import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=75052642';
-import { backHTML } from './shared.js?v=75052642';
-import { resultsHTML } from './event.js?v=75052642';
-import { DRAFT } from '../core/seasons.js?v=75052642';
+import { h, fullNameHTML, fmtHcp, fmtWeekend, parNum, parClass, stableford, toPar } from '../core/util.js?v=d9ffb0da';
+import { backHTML } from './shared.js?v=d9ffb0da';
+import { resultsHTML } from './event.js?v=d9ffb0da';
+import { DRAFT } from '../core/seasons.js?v=d9ffb0da';
 
 const TABS = [['info', 'Info<span class="nv">rmació</span>'], ['camp', 'El camp'], ['field', 'Inscrits'], ['live', 'Live'], ['res', 'Resultats'], ['past', 'Palmarès']];
 const CAMP = 'https://maps.app.goo.gl/odhdBjkeF4pqK9Uc7';
@@ -115,16 +115,17 @@ function courseTab({ t }) {
 // (/lluis/DetallCompet…) i alt, l'alçada de la taula. L'alçada real no es pot llegir i a l'iPhone les files són més
 // altes: s'hi deixa un 15 % de marge.
 // scrolling="no" és per a la nitidesa: el Safari pinta a part els iframes que es poden moure i, en ampliar-los, surten borrosos.
-const LV = { x: 8, y: 218, w: 665, slack: 1.15 };
+const LV = { x: 8, y: 218, w: 665, slack: 1.15, none: 225 };
 // Abans de tenir l'enllaç, un missatge; amb l'enllaç, punt vermell i es refresca sola; quan s'acaba (diumenge a les 20 h, o quan ja hi ha
 // els resultats, o amb "acabat": true a tornejos.json) queda la classificació final de la federació, sense punt ni refresc.
 const nowMadrid = () => new Date().toLocaleString('sv', { timeZone: 'Europe/Madrid' }).slice(0, 16);
 const isOver = (ev, t) => ev.played || !!t.acabat || (!!ev.date && nowMadrid() >= `${ev.date} 20:00`);
 function liveTab({ ev, t, over }) {
+  if (!t.live?.length && t.liveWeb && !over) return `<p class="ti-none">El live es pot seguir a la <a href="${h(t.liveWeb)}" target="_blank" rel="noopener">web oficial ↗</a></p>`; // còpies de Claude: no hi pot entrar cap web de fora
   if (!t.live?.length) return `<p class="ti-none">${over ? 'D\'aquest torneig no hi ha classificació en directe.' : 'El live estarà disponible quan comenci el torneig.'}</p>`;
   return `<div class="ti-stack">${t.live.map((l) => `<section class="ti-box">${head(h(l.nom || ev.name), over ? 'Acabat' : '<i class="lv-dot"></i>En directe')}
     <p class="ti-count"><span>${over ? 'Classificació final de la federació' : 'Resultats provisionals'}</span><a href="${h(l.web)}" target="_blank" rel="noopener">pitch.cat ↗</a></p>
-    <div class="lv"${over ? '' : ' data-on'} data-lv="${h(l.url)}" data-alt="${+l.alt}"></div></section>`).join('')}</div>`;
+    <div class="lv"${over ? '' : ' data-on'} data-lv="${h(l.url)}" data-alt="${+l.alt}"${l.inici ? ` data-inici="${h(l.inici)}"` : ''}></div></section>`).join('')}</div>`;
 }
 let lvStop = null;
 export function mountLive(root) {
@@ -133,7 +134,7 @@ export function mountLive(root) {
   if (!boxes.length) return;
   const draw = (box) => {
     // Amplada sencera al mòbil vertical; ampliada fins a 1,1 en horitzontal i 1,35 a l'ordinador.
-    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.1 : 1.35), H = Math.round(box.dataset.alt * LV.slack);
+    const k = Math.min(box.clientWidth / LV.w, innerWidth < 1000 ? 1.1 : 1.35), H = Math.round((nowMadrid() < (box.dataset.inici || '') ? LV.none : box.dataset.alt) * LV.slack); // abans de "inici" només hi ha el quadre "Sense dades"
     if (!box.firstChild) box.innerHTML = `<div><iframe src="${h(box.dataset.lv)}" title="Classificació de la federació" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>`;
     const d = box.firstChild;
     d.style.cssText = `width:${LV.w * k}px;height:${H * k}px`;
@@ -143,7 +144,7 @@ export function mountLive(root) {
   boxes.forEach((b) => { draw(b); ro.observe(b); });
   // Es recarrega cada 2 minuts mentre es mira i el torneig no s'ha acabat.
   const on = boxes.filter((b) => 'on' in b.dataset);
-  const id = on.length && setInterval(() => { if (!document.hidden) on.forEach((b) => { b.querySelector('iframe').src = b.dataset.lv; }); }, 120000);
+  const id = on.length && setInterval(() => { if (!document.hidden) on.forEach((b) => { draw(b); b.querySelector('iframe').src = b.dataset.lv; }); }, 120000);
   lvStop = () => { ro.disconnect(); clearInterval(id); };
 }
 
