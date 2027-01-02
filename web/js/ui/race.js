@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=78c7ab1e';
-import { posLabel } from '../core/points.js?v=78c7ab1e';
-import { YEARS } from '../core/seasons.js?v=78c7ab1e';
-import { rulesHTML } from './rules.js?v=78c7ab1e';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=78c7ab1e';
-import { eventLink } from './event.js?v=78c7ab1e';
-import { tourneyHTML, mountLive } from './tourney.js?v=78c7ab1e';
-import { seasonWinners, byMerit } from '../core/winners.js?v=78c7ab1e';
-import { signups, onSignups } from './signup.js?v=78c7ab1e';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=78c7ab1e';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=7e0d1f41';
+import { posLabel } from '../core/points.js?v=7e0d1f41';
+import { YEARS } from '../core/seasons.js?v=7e0d1f41';
+import { rulesHTML } from './rules.js?v=7e0d1f41';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=7e0d1f41';
+import { eventLink } from './event.js?v=7e0d1f41';
+import { tourneyHTML, mountLive } from './tourney.js?v=7e0d1f41';
+import { seasonWinners, byMerit } from '../core/winners.js?v=7e0d1f41';
+import { signups, onSignups } from './signup.js?v=7e0d1f41';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=7e0d1f41';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -95,6 +95,8 @@ function pastWinners(name) {
 
 // El torneig amb inscripcions obertes: el primer pendent que no porti "tancat": true a tornejos.json.
 const isClosed = (e) => !!tourneys[e.start]?.tancat;
+// S'està jugant: del primer dia a l'últim, mentre no hi hagi resultats.
+const isOn = (e) => !e.played && !!e.start && e.start <= today() && e.date >= today();
 const nextEvent = (evs) => evs.find((e) => !e.played && !isClosed(e) && (!e.date || e.date >= today()));
 
 function renderTourney(ev) {
@@ -274,26 +276,26 @@ document.fonts?.ready.then(fitTitles);
 // Calendari en dues pestanyes: pròxims i jugats, sempre del primer torneig de l'any a l'últim. Sense cap de pendent, s'obre a jugats.
 function calendarHTML(evs) {
   const soon = evs.filter((e) => !e.played), done = evs.filter((e) => e.played), view = ui.cal || (soon.length ? 'soon' : 'done'), list = view === 'soon' ? soon : done;
-  const next = nextEvent(evs);
+  const next = nextEvent(evs), mark = evs.find(isOn) || next;
   return `<div class="seg cal-seg" role="group" aria-label="Tornejos">${[['soon', 'Pròxims'], ['done', 'Jugats']].map(([k, l]) => `<button type="button" data-cal="${k}" aria-pressed="${k === view}">${l}</button>`).join('')}</div>
     ${list.length ? `<div class="sched ${view}">
       <div class="sc-row sc-h" aria-hidden="true"><span>Prova</span><span>Data</span><span>Torneig</span>${view === 'done' ? CAL_CATS.map((c) => `<span>${c.short}</span>`).join('') : '<span>Places lliures</span>'}<span></span></div>
-      <ol id="raceCal">${list.map((e) => eventRow(e, e === next)).join('')}</ol>
+      <ol id="raceCal">${list.map((e) => eventRow(e, e === next, e === mark)).join('')}</ol>
     </div>` : `<p class="empty">${view === 'soon' ? `No queden tornejos pendents el ${ui.year}.` : `Encara no s'ha jugat cap torneig el ${ui.year}.`}</p>`}`;
 }
 // Avui, com a AAAA-MM-DD.
 const today = () => new Date().toLocaleDateString('sv', { timeZone: 'Europe/Madrid' });
 
 // La inscripció d'un torneig s'obre quan s'acaba l'anterior: el botó només surt al següent.
-function eventRow(e, isNext) {
+function eventRow(e, isNext, isMark) {
   const champ = (c) => {
     const p = e.played && champion(e, c.id);
     return `<div class="sc-c"><small>${c.short}</small>${p ? `<a class="pl" href="${playerLink(p.id)}">${oneName(p)}</a>` : '<div class="pl"><span class="sc-no">–</span></div>'}</div>`;
   };
-  return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}"${isNext ? ' aria-current="true"' : ''}>
+  return `<li class="sc-row${e.played ? '' : isMark ? ' nextev' : isNext ? '' : ' pend'}"${isMark ? ' aria-current="true"' : ''}>
     <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? dateHTML(e) : ''}</span><a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>
     ${e.played ? CAL_CATS.map(champ).join('') : `<div class="pl-box"${e.start ? ` data-places="${e.start}"` : ''}>${placesHTML(e)}</div>`}
-    ${e.played ? `<a class="btn sc-b" href="${eventLink(ui.year, e.i, 'res')}" aria-label="Resultats de ${h(e.name)}">${icon.podium}<span>Resultats</span></a>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : isClosed(e) ? '<span class="sc-b sc-st">Inscripcions tancades</span>' : !isNext ? '<span class="sc-b sc-st">Properament</span>' : `<button type="button" class="sc-b sc-join" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
+    ${e.played ? `<a class="btn sc-b" href="${eventLink(ui.year, e.i, 'res')}" aria-label="Resultats de ${h(e.name)}">${icon.podium}<span>Resultats</span></a>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : isClosed(e) ? `<span class="sc-b sc-st">${isOn(e) ? 'En joc' : 'Inscripcions tancades'}</span>` : !isNext ? '<span class="sc-b sc-st">Properament</span>' : `<button type="button" class="sc-b sc-join" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
 }
 
 const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar les dades. Recarrega la pàgina.' : 'Carregant…');
