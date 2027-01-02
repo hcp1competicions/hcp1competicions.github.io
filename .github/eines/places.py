@@ -25,7 +25,8 @@ def llegeix(text, abans):
 def main():
     ara = datetime.now(ZoneInfo('Europe/Madrid'))
     d = json.loads((DATA / f'race{os.environ.get("ANY") or 2027}.json').read_text(encoding='utf-8'))
-    pendents = [(dt, n) for n, dt, j in zip(d['events'], d['dates'], d['played']) if dt and not j and dt[1] >= ara.date().isoformat()]
+    tornejos = json.loads((DATA / 'tornejos.json').read_text(encoding='utf-8'))  # "tancat": ja no s'hi pot apuntar ningú
+    pendents = [(dt, n) for n, dt, j in zip(d['events'], d['dates'], d['played']) if dt and not j and dt[1] >= ara.date().isoformat() and not tornejos.get(dt[0], {}).get('tancat')]
     if not pendents:
         sys.exit('No hi ha cap torneig pendent amb data al calendari.')
     (inici, _), nom = min(pendents)

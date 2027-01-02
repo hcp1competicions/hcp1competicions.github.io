@@ -1411,3 +1411,5 @@ img.av { object-fit: cover; }
 @media (max-width: 600px) { #v-race :not(.ti) > .subtabs { justify-content: flex-start; flex-wrap: nowrap; gap: 4px; } #v-race :not(.ti) > .subtabs button { padding-left: 10px; padding-right: 10px; } }
 @media (max-width: 380px) { #v-race :not(.ti) > .subtabs button { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 600px) { #v-race .ti .subtabs button[aria-selected=true]::after { left: 2px; right: 2px; } }
+/* Sense cap xifra de places, la capçalera "Places lliures" no surt. */
+.sched.soon:not(:has(.pl-box > *)) .sc-h span:nth-child(4) { visibility: hidden; }

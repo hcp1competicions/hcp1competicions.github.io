@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=e5c64bcf';
-import { posLabel } from '../core/points.js?v=e5c64bcf';
-import { YEARS } from '../core/seasons.js?v=e5c64bcf';
-import { rulesHTML } from './rules.js?v=e5c64bcf';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=e5c64bcf';
-import { eventLink } from './event.js?v=e5c64bcf';
-import { tourneyHTML, mountLive } from './tourney.js?v=e5c64bcf';
-import { seasonWinners, byMerit } from '../core/winners.js?v=e5c64bcf';
-import { signups, onSignups } from './signup.js?v=e5c64bcf';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=e5c64bcf';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=78c7ab1e';
+import { posLabel } from '../core/points.js?v=78c7ab1e';
+import { YEARS } from '../core/seasons.js?v=78c7ab1e';
+import { rulesHTML } from './rules.js?v=78c7ab1e';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=78c7ab1e';
+import { eventLink } from './event.js?v=78c7ab1e';
+import { tourneyHTML, mountLive } from './tourney.js?v=78c7ab1e';
+import { seasonWinners, byMerit } from '../core/winners.js?v=78c7ab1e';
+import { signups, onSignups } from './signup.js?v=78c7ab1e';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=78c7ab1e';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -65,7 +65,7 @@ function showJoin(e) {
 // un torn sense xifra no surt. Es tornen a llegir cada minut.
 let places = {};
 function placesHTML(e) {
-  const x = places[e.start] || {}, slots = [['Dissabte', '9:30', x.ds], ['Dissabte', '15:00', x.tarda?.n], ['Diumenge', '9:30', x.dg]].filter(([, , n]) => Number.isInteger(n));
+  const x = isClosed(e) ? {} : places[e.start] || {}, slots = [['Dissabte', '9:30', x.ds], ['Dissabte', '15:00', x.tarda?.n], ['Diumenge', '9:30', x.dg]].filter(([, , n]) => Number.isInteger(n));
   return slots.map(([d, t, n]) => `<span class="pl-c ${n === 0 ? 'no' : n < 10 ? 'few' : 'yes'}"><span class="pl-d"><abbr title="${d}">${d.slice(0, 3)}</abbr> ${t}</span><span class="pl-n"><b>${n}</b><span> ${n === 1 ? 'lliure' : 'lliures'}</span></span></span>`).join('');
 }
 function drawPlaces() {
@@ -93,7 +93,9 @@ function pastWinners(name) {
   return out.sort((a, b) => b.year - a.year);
 }
 
-const nextEvent = (evs) => evs.find((e) => !e.played && (!e.date || e.date >= today()));
+// El torneig amb inscripcions obertes: el primer pendent que no porti "tancat": true a tornejos.json.
+const isClosed = (e) => !!tourneys[e.start]?.tancat;
+const nextEvent = (evs) => evs.find((e) => !e.played && !isClosed(e) && (!e.date || e.date >= today()));
 
 function renderTourney(ev) {
   root.innerHTML = tourneyHTML({ year: ui.year, ev, tab: ui.ttab, t: { ...tourneys.tots, ...tourneys[ev.start] }, weather, past: pastWinners(ev.name), results: ev.played && eventData(ev), open: nextEvent(cur().scratch.events) === ev, hcp: (p) => live[p.id] ?? p.hcp });
@@ -134,7 +136,7 @@ export function initRace(el) {
   document.fonts?.ready.then(() => renderTable()); // les mides dels noms depenen de la lletra
   fetch('data/handicaps.json', FRESH).then((r) => r.json()).then((d) => { live = d.hcp || {}; if (Object.keys(live).length) render(); }).catch(() => {});
   loadPlaces(); setInterval(() => { if (!document.hidden) loadPlaces(); }, 60000);
-  [['tornejos', (d) => { tourneys = d; }], ['temps', (d) => { weather = d; }]].forEach(([f, set]) => fetch(`data/${f}.json`, FRESH).then((r) => r.json()).then((d) => { set(d); if (ui.event != null) render(); }).catch(() => {}));
+  [['tornejos', (d) => { tourneys = d; }], ['temps', (d) => { weather = d; }]].forEach(([f, set]) => fetch(`data/${f}.json`, FRESH).then((r) => r.json()).then((d) => { set(d); if (ui.event != null || (f === 'tornejos' && ui.tab === 'proves' && ui.player == null)) render(); }).catch(() => {}));
   fetch('data/fotos.json', FRESH).then((r) => r.json()).then((d) => { photos = d; if (Object.keys(d).length) render(); }).catch(() => {});
   Promise.all(Object.keys(sets).map((y) => fetch(`data/race${y}.json`, FRESH).then((r) => r.json()).then((d) => { sets[y] = build(d); }).catch(() => { sets[y] = 'error'; })))
     .then(() => { if (ok('2027')?.scratch.rows.length && ui.event == null) ui.year = ui.pyear = '2027'; if (ui.auto && ui.event == null && cur()?.scratch.rows.length) ui.tab = 'taula'; addSurnames(); render(); window.dispatchEvent(new Event('mp-loaded')); });
@@ -291,7 +293,7 @@ function eventRow(e, isNext) {
   return `<li class="sc-row${e.played ? '' : isNext ? ' nextev' : ' pend'}"${isNext ? ' aria-current="true"' : ''}>
     <span class="sc-p">${e.i + 1}<sup>a</sup></span><span class="sc-d">${e.date ? dateHTML(e) : ''}</span><a class="sc-n" href="${eventLink(ui.year, e.i)}">${h(e.name)}</a>
     ${e.played ? CAL_CATS.map(champ).join('') : `<div class="pl-box"${e.start ? ` data-places="${e.start}"` : ''}>${placesHTML(e)}</div>`}
-    ${e.played ? `<a class="btn sc-b" href="${eventLink(ui.year, e.i, 'res')}" aria-label="Resultats de ${h(e.name)}">${icon.podium}<span>Resultats</span></a>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : !isNext ? '<span class="sc-b sc-st">Properament</span>' : `<button type="button" class="sc-b sc-join" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
+    ${e.played ? `<a class="btn sc-b" href="${eventLink(ui.year, e.i, 'res')}" aria-label="Resultats de ${h(e.name)}">${icon.podium}<span>Resultats</span></a>` : e.date && e.date < today() ? '<span class="sc-b sc-st">Resultats aviat</span>' : isClosed(e) ? '<span class="sc-b sc-st">Inscripcions tancades</span>' : !isNext ? '<span class="sc-b sc-st">Properament</span>' : `<button type="button" class="sc-b sc-join" data-join="${e.i}" aria-label="Inscriure-m'hi a ${h(e.name)}">Inscriure-m'hi</button>`}</li>`;
 }
 
 const emptyText = () => (sets[ui.year] === 'error' ? 'No s\'han pogut carregar les dades. Recarrega la pàgina.' : 'Carregant…');

@@ -1,9 +1,9 @@
 // Perfil d'un jugador: xifres de la temporada, millors resultats, desglossament per temporades i historial.
 // sets: { any: { scratch, femenina, handicap } }, tal com els construeix race.js.
-import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=e5c64bcf';
-import { backHTML } from './shared.js?v=e5c64bcf';
-import { posLabel } from '../core/points.js?v=e5c64bcf';
-import { eventLink } from './event.js?v=e5c64bcf';
+import { h, fullNameHTML, initials, fmtHcp, fmtInt, fmtRange, parClass, parNum, stableford } from '../core/util.js?v=78c7ab1e';
+import { backHTML } from './shared.js?v=78c7ab1e';
+import { posLabel } from '../core/points.js?v=78c7ab1e';
+import { eventLink } from './event.js?v=78c7ab1e';
 
 const LABEL = { scratch: 'Scratch masculí', femenina: 'Scratch femení', handicap: 'HCP indistint' };
 const BEST = 10; // files de "Millors resultats"

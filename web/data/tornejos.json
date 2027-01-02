@@ -13,8 +13,7 @@
   ],
   "aproximacions": [
    1,
-   9,
-   18
+   9
   ],
   "categories": [
    [
@@ -62,7 +61,8 @@
     "inici": "2027-01-02 09:30"
    }
   ],
-  "liveWeb": "https://hcp1competicions.github.io/#prova-2027-1-live"
+  "liveWeb": "https://hcp1competicions.github.io/#prova-2027-1-live",
+  "tancat": true
  },
  "guanyadors": {
   "Trofeu de Reis": {
@@ -345,5 +345,30 @@
     ]
    ]
   }
+ },
+ "2027-01-16": {
+  "hores": [
+   [
+    "Dissabte",
+    [
+     "9:30",
+     "15:00"
+    ]
+   ],
+   [
+    "Diumenge",
+    [
+     "9:30"
+    ]
+   ]
+  ],
+  "preu": {
+   "general": "25 €",
+   "abonats": "21 €"
+  },
+  "acabar": [
+   "Sorteig de premis",
+   "Aperitiu"
+  ]
  }
 }
