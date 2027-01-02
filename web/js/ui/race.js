@@ -1,14 +1,14 @@
 // Race to HCP1: capçalera, calendari, classificacions i perfil desplegable.
-import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=d9ffb0da';
-import { posLabel } from '../core/points.js?v=d9ffb0da';
-import { YEARS } from '../core/seasons.js?v=d9ffb0da';
-import { rulesHTML } from './rules.js?v=d9ffb0da';
-import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=d9ffb0da';
-import { eventLink } from './event.js?v=d9ffb0da';
-import { tourneyHTML, mountLive } from './tourney.js?v=d9ffb0da';
-import { seasonWinners, byMerit } from '../core/winners.js?v=d9ffb0da';
-import { signups, onSignups } from './signup.js?v=d9ffb0da';
-import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=d9ffb0da';
+import { h, fullNameHTML, isJr, oneNameHTML, shortName, secondInitial, hcpValue, fmtHcp, fmtInt, fmtRange, fmtWeekend } from '../core/util.js?v=e5c64bcf';
+import { posLabel } from '../core/points.js?v=e5c64bcf';
+import { YEARS } from '../core/seasons.js?v=e5c64bcf';
+import { rulesHTML } from './rules.js?v=e5c64bcf';
+import { playerHTML, findPlayer, playerLink, avatarHTML } from './player.js?v=e5c64bcf';
+import { eventLink } from './event.js?v=e5c64bcf';
+import { tourneyHTML, mountLive } from './tourney.js?v=e5c64bcf';
+import { seasonWinners, byMerit } from '../core/winners.js?v=e5c64bcf';
+import { signups, onSignups } from './signup.js?v=e5c64bcf';
+import { $, $$, openModal, showTip, hideTip, icon, moveHTML } from './shared.js?v=e5c64bcf';
 
 const CATS = [
   { id: 'scratch', label: 'Scratch masculí', short: 'Scratch masculí' },
@@ -18,7 +18,8 @@ const CATS = [
 const CAL_CATS = CATS.filter((c) => c.id !== 'handicap'); // al calendari, només els guanyadors scratch
 const PAGE = 40, FRESH = { cache: 'no-cache' }; // les dades, sempre l'última versió
 // S'obre la temporada 2027 quan ja té resultats.
-const ui = { year: YEARS[0], cat: 'scratch', tab: 'taula', q: '', open: null, all: false, hash: null, player: null, event: null, pyear: null, pchosen: null, pcat: null };
+// S'obre pel calendari mentre la temporada no té resultats; quan en té, per la classificació (ho decideix initRace en carregar les dades).
+const ui = { year: YEARS[0], cat: 'scratch', tab: 'proves', auto: true, q: '', open: null, all: false, hash: null, player: null, event: null, pyear: null, pchosen: null, pcat: null };
 const sets = Object.fromEntries(YEARS.map((y) => [y, null])); // null = carregant; 'error' = no s'ha pogut carregar
 let root, photos = {}, live = {}, tourneys = {}, weather = null;
 // Handicap actual de la federació, si l'hem consultat. És només per ensenyar-lo: els desempats van amb el de les proves (r.hcp).
@@ -136,7 +137,7 @@ export function initRace(el) {
   [['tornejos', (d) => { tourneys = d; }], ['temps', (d) => { weather = d; }]].forEach(([f, set]) => fetch(`data/${f}.json`, FRESH).then((r) => r.json()).then((d) => { set(d); if (ui.event != null) render(); }).catch(() => {}));
   fetch('data/fotos.json', FRESH).then((r) => r.json()).then((d) => { photos = d; if (Object.keys(d).length) render(); }).catch(() => {});
   Promise.all(Object.keys(sets).map((y) => fetch(`data/race${y}.json`, FRESH).then((r) => r.json()).then((d) => { sets[y] = build(d); }).catch(() => { sets[y] = 'error'; })))
-    .then(() => { if (ok('2027')?.scratch.rows.length && ui.event == null) ui.year = ui.pyear = '2027'; addSurnames(); render(); window.dispatchEvent(new Event('mp-loaded')); });
+    .then(() => { if (ok('2027')?.scratch.rows.length && ui.event == null) ui.year = ui.pyear = '2027'; if (ui.auto && ui.event == null && cur()?.scratch.rows.length) ui.tab = 'taula'; addSurnames(); render(); window.dispatchEvent(new Event('mp-loaded')); });
   onSignups(() => { if (addSurnames()) (ui.player || ui.event != null ? render : renderTable)(); });
 }
 
@@ -225,7 +226,7 @@ function render() {
   $('#raceYear', root).onchange = (e) => { Object.assign(ui, { year: e.target.value, open: null, all: false, q: '', cal: null }); render(); };
   $$('[data-cal]', root).forEach((b) => (b.onclick = () => { ui.cal = b.dataset.cal; render(); }));
   $$('[data-join]', root).forEach((b) => (b.onclick = () => showJoin(evs[+b.dataset.join])));
-  $$('[data-rtab]', root).forEach((b) => (b.onclick = () => { ui.tab = b.dataset.rtab; ui.open = null; render(); }));
+  $$('[data-rtab]', root).forEach((b) => (b.onclick = () => { ui.auto = false; ui.tab = b.dataset.rtab; ui.open = null; render(); }));
   $$('[data-cat]', root).forEach((b) => (b.onclick = () => { ui.cat = b.dataset.cat; ui.open = null; ui.all = false; $$('[data-cat]', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTable(); }));
   $('#raceQ', root)?.addEventListener('input', (e) => { ui.q = e.target.value.trim(); ui.all = false; renderTable(); });
   renderTable();
